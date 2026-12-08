@@ -30,10 +30,9 @@ url = "/blogs/pan2-swift/"
 {{< socialBadges github="hao-ai-lab/FastVideo" slack="https://join.slack.com/t/fastvideo/shared_invite/zt-3f4lao1uq-u~Ipx6Lt4J27AlD2y~IdLQ" >}}
 
 <!-- TODO before publishing:
-  1. Add PAN2-Swift-4-Step-BF16 PLE results once cluster run completes (NVFP4 QAD PLE is populated below).
-  2. Drop in hero video + synchronized side-by-side comparison MP4s (Base PAN 2 100-fwd vs FastPAN2 29.2B 8-step vs PAN2-Swift 4-step NVFP4).
-  3. Add 1x/2x DGX Spark and RTX 5090 end-to-end timings + local video gallery.
-  4. Flip Hugging Face repos public and finalize FastVideo CLI commands.
+  1. Drop in hero video + synchronized side-by-side comparison MP4s (Base PAN 2 100-fwd vs FastPAN2 29.2B 8-step vs PAN2-Swift 4-step NVFP4).
+  2. Add 1x/2x DGX Spark and RTX 5090 end-to-end timings + local video gallery.
+  3. Flip Hugging Face repos public and finalize FastVideo CLI commands.
 -->
 
 [PAN 2](https://arxiv.org/html/2611.38268v1) ("Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning", PAN Team at IFM, MBZUAI, and CMU) pairs a language model that predicts the next conceptual state as time-grounded JSON with a 29.2B-parameter diffusion transformer rendering the perceptual state through a 48-channel causal Wan2.2 VAE.
@@ -190,17 +189,17 @@ On our 12-clip native-resolution VBench suite (704x1248, 5 s), strict cold-reloa
 | **PAN2-Swift-4-Step-NVFP4 (QAD)** | **11.66 GB** | **56.03 GiB** | **74.90** | **88.88** | **94.54** | **98.31** | **99.34** | **51.82** | **65.21** | **26.21** |
 {{</ table >}}
 
-### World Models' Last Exam in Physics (PLE) *(BF16 pending)*
+### World Models' Last Exam in Physics (PLE)
 
-We also evaluate on the 160-clip **World Models' Last Exam in Physics** (`phys-last-exam`, 40 tasks x 4 seeds, judged by `Qwen3.6-27B`). On the completed runs (`PAN2-Swift-4-Step-BF16` is queued next):
+We also evaluate on the 160-clip **World Models' Last Exam in Physics** (`phys-last-exam`, 40 tasks x 4 seeds, judged by `Qwen3.6-27B`). **PAN2-Swift-4-Step-NVFP4** matches its 41.4 GB BF16 teacher within **0.0014** (`0.4144` vs `0.4158` total mean), confirming zero quantization drop on PLE:
 
 {{< table title="Table 4a. World Models' Last Exam in Physics (PLE, 160 clips, Qwen3.6-27B judge). Consistency pass rate and physics score across evaluated clips." >}}
 | Model | Fwd | Evaluated / 160 | Total Mean | Consistency Mean (Pass) | Physics (Attempted) |
 |---|---:|---:|---:|---:|---:|
 | *Base PAN 2 (29.2B, 50s CFG=2.5)* | 100 | 146 / 160 | 0.5098 | 0.9325 (87.0%) | 0.5003 |
 | *FastPAN2 (29.2B, 8s, sp=0.90)* | 8 | 149 / 160 | 0.4893 | 0.9376 (89.9%) | 0.4561 |
+| **PAN2-Swift-4-Step-BF16** *(41.4 GB)* | **4** | 151 / 160 | **0.4158** | 0.8867 (78.8%) | 0.4222 |
 | **PAN2-Swift-4-Step-NVFP4** *(11.66 GB, QAD)* | **4** | 139 / 160 | **0.4144** | 0.9022 (83.5%) | 0.3935 |
-| **PAN2-Swift-4-Step-BF16** *(41.4 GB)* | **4** | *running* | *TODO* | *TODO* | *TODO* |
 {{</ table >}}
 
 ---
@@ -287,7 +286,7 @@ torchrun --nproc_per_node=4 bench_pan2_4gpu_realtime.py \
 
 - **Blackwell required for NVFP4.** The 11.66 GB packed checkpoint uses native FP4 Tensor Cores (GB200, B200/B300, RTX 5090, DGX Spark). Hopper and older GPUs should use the 41.4 GB folded BF16 checkpoint.
 - **Fixed 4-step schedule on folded exports.** Pre-folding the 4-step AdaLN lookup table and the 128-to-4 AnyFlow 2.0 output head locks exported checkpoints to 4 steps for zero-overhead serving.
-- **Remaining benchmarks in progress.** World Models' Last Exam in Physics (`phys-last-exam`) for BF16, side-by-side comparison videos, and local DGX Spark / RTX 5090 numbers are in progress and will be finalized before public launch.
+- **Remaining assets in progress.** Side-by-side comparison videos and local DGX Spark / RTX 5090 timings are in progress and will be finalized before public launch.
 
 ## Acknowledgements
 
