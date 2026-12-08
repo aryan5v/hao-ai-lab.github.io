@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="424" viewBox="0 0 760 424" role="img" aria-labelledby="t d">
+<title id="t">PAN 2 transformer size drawn to scale: area equals disk size in GB</title>
+<desc id="d">Squares drawn strictly to scale by area. Base PAN 2 BF16 (67.4 GB, 44 blocks) shrinks to 41.4 GB folded BF16 (41 blocks, 1.6x smaller) and 11.66 GB packed NVFP4 (5.8x smaller).</desc>
+<style>
+  .bg{fill:#ffffff} .panel{fill:#f7f7f5;stroke:#e4e4e0;stroke-width:1}
+  .t1{fill:#161615} .t2{fill:#5c5c57} .t3{fill:#85857f}
+  .grid{stroke:#ecece8;stroke-width:1} .axis{stroke:#bdbdb7;stroke-width:1}
+  .dash{stroke:#a8a8a2;stroke-width:1.1;stroke-dasharray:4,4}
+  .accent{fill:#1e5f5a} .stone{fill:#a69f95} .cut{fill:#b5543c}
+  .g1{fill:#d2d1cc} .g2{fill:#8d8c86} .g3{fill:#4c4c48}
+  .kaccent{stroke:#1e5f5a} .kcut{stroke:#b5543c} .kref{stroke:#70706a}
+  .on{fill:#ffffff} .on-light{fill:#161615} .ring{fill:none;stroke:#161615}
+  .zone-bad{fill:#b5543c;opacity:0.055} .zone-stone{fill:#a69f95;opacity:0.11}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#141517} .panel{fill:#1c1d21;stroke:#2b2d33;stroke-width:1}
+    .t1{fill:#ededeb} .t2{fill:#a3a39d} .t3{fill:#767670}
+    .grid{stroke:#222429} .axis{stroke:#4a4d55} .dash{stroke:#5a5d66}
+    .accent{fill:#4db6ac} .stone{fill:#6e6a63} .cut{fill:#d9755d}
+    .g1{fill:#3b3d44} .g2{fill:#6e7078} .g3{fill:#a2a4ac}
+    .kaccent{stroke:#4db6ac} .kcut{stroke:#d9755d} .kref{stroke:#8e9099}
+    .on{fill:#111315} .on-light{fill:#ededeb} .ring{fill:none;stroke:#ededeb}
+    .zone-bad{fill:#d9755d;opacity:0.08} .zone-stone{fill:#8c877f;opacity:0.10}
+  }
+</style>
+<rect class="bg" width="760" height="424"/>
+<text class="t1" x="24" y="28" font-size="14" font-weight="650">Transformer size, drawn to scale (area = checkpoint GB)</text>
+<rect class="accent" x="24" y="42" width="10" height="10" rx="2"/><text class="t2" x="39" y="50.5" font-size="11">kept video+text (29)</text>
+<rect class="stone" x="172" y="42" width="10" height="10" rx="2"/><text class="t2" x="187" y="50.5" font-size="11">text branch frozen (12)</text>
+<rect class="cut" x="334" y="42" width="10" height="10" rx="2"/><text class="t2" x="349" y="50.5" font-size="11">removed (3)</text>
+<rect class="ring" x="436" y="42" width="10" height="10" rx="2" stroke-width="1.6"/><text class="t2" x="451" y="50.5" font-size="11">sensitive anchors</text>
+<g><title>Base PAN 2 BF16: 67.4 GB, 44 blocks, 29.2B params</title>
+<rect class="accent" x="24.0" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="24.9" y="86.9" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="34.8" y="121.4" font-size="10" font-weight="600" text-anchor="middle">0</text>
+<rect class="accent" x="48.0" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="48.9" y="86.9" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="58.8" y="121.4" font-size="10" font-weight="600" text-anchor="middle">1</text>
+<rect class="accent" x="72.1" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="73.0" y="86.9" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="82.9" y="121.4" font-size="10" font-weight="600" text-anchor="middle">2</text>
+<rect class="accent" x="96.1" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="106.9" y="121.4" font-size="10" font-weight="600" text-anchor="middle">3</text>
+<rect class="accent" x="120.2" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="131.0" y="121.4" font-size="10" font-weight="600" text-anchor="middle">4</text>
+<rect class="accent" x="144.2" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="155.0" y="121.4" font-size="10" font-weight="600" text-anchor="middle">5</text>
+<rect class="accent" x="168.3" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="179.0" y="121.4" font-size="10" font-weight="600" text-anchor="middle">6</text>
+<rect class="accent" x="192.3" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="203.1" y="121.4" font-size="10" font-weight="600" text-anchor="middle">7</text>
+<rect class="cut" x="216.4" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="227.1" y="121.4" font-size="10" font-weight="600" text-anchor="middle">8</text>
+<rect class="accent" x="240.4" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="251.2" y="121.4" font-size="10" font-weight="600" text-anchor="middle">9</text>
+<rect class="cut" x="264.5" y="86.0" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="275.2" y="121.4" font-size="10" font-weight="600" text-anchor="middle">10</text>
+<rect class="cut" x="24.0" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="34.8" y="187.5" font-size="10" font-weight="600" text-anchor="middle">11</text>
+<rect class="accent" x="48.0" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="58.8" y="187.5" font-size="10" font-weight="600" text-anchor="middle">12</text>
+<rect class="accent" x="72.1" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="82.9" y="187.5" font-size="10" font-weight="600" text-anchor="middle">13</text>
+<rect class="accent" x="96.1" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="106.9" y="187.5" font-size="10" font-weight="600" text-anchor="middle">14</text>
+<rect class="accent" x="120.2" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="131.0" y="187.5" font-size="10" font-weight="600" text-anchor="middle">15</text>
+<rect class="accent" x="144.2" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="155.0" y="187.5" font-size="10" font-weight="600" text-anchor="middle">16</text>
+<rect class="accent" x="168.3" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="179.0" y="187.5" font-size="10" font-weight="600" text-anchor="middle">17</text>
+<rect class="accent" x="192.3" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="203.1" y="187.5" font-size="10" font-weight="600" text-anchor="middle">18</text>
+<rect class="accent" x="216.4" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="227.1" y="187.5" font-size="10" font-weight="600" text-anchor="middle">19</text>
+<rect class="accent" x="240.4" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="251.2" y="187.5" font-size="10" font-weight="600" text-anchor="middle">20</text>
+<rect class="accent" x="264.5" y="152.1" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="275.2" y="187.5" font-size="10" font-weight="600" text-anchor="middle">21</text>
+<rect class="accent" x="24.0" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="34.8" y="253.7" font-size="10" font-weight="600" text-anchor="middle">22</text>
+<rect class="accent" x="48.0" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="58.8" y="253.7" font-size="10" font-weight="600" text-anchor="middle">23</text>
+<rect class="accent" x="72.1" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="82.9" y="253.7" font-size="10" font-weight="600" text-anchor="middle">24</text>
+<rect class="accent" x="96.1" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="106.9" y="253.7" font-size="10" font-weight="600" text-anchor="middle">25</text>
+<rect class="accent" x="120.2" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="131.0" y="253.7" font-size="10" font-weight="600" text-anchor="middle">26</text>
+<rect class="accent" x="144.2" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="155.0" y="253.7" font-size="10" font-weight="600" text-anchor="middle">27</text>
+<rect class="accent" x="168.3" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="179.0" y="253.7" font-size="10" font-weight="600" text-anchor="middle">28</text>
+<rect class="accent" x="192.3" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="203.1" y="253.7" font-size="10" font-weight="600" text-anchor="middle">29</text>
+<rect class="accent" x="216.4" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="227.1" y="253.7" font-size="10" font-weight="600" text-anchor="middle">30</text>
+<rect class="accent" x="240.4" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="251.2" y="253.7" font-size="10" font-weight="600" text-anchor="middle">31</text>
+<rect class="stone" x="264.5" y="218.2" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="275.2" y="253.7" font-size="10" font-weight="600" text-anchor="middle">32</text>
+<rect class="stone" x="24.0" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="34.8" y="319.8" font-size="10" font-weight="600" text-anchor="middle">33</text>
+<rect class="stone" x="48.0" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="58.8" y="319.8" font-size="10" font-weight="600" text-anchor="middle">34</text>
+<rect class="stone" x="72.1" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="82.9" y="319.8" font-size="10" font-weight="600" text-anchor="middle">35</text>
+<rect class="stone" x="96.1" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="106.9" y="319.8" font-size="10" font-weight="600" text-anchor="middle">36</text>
+<rect class="stone" x="120.2" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="131.0" y="319.8" font-size="10" font-weight="600" text-anchor="middle">37</text>
+<rect class="stone" x="144.2" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="155.0" y="319.8" font-size="10" font-weight="600" text-anchor="middle">38</text>
+<rect class="stone" x="168.3" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<text class="on" x="179.0" y="319.8" font-size="10" font-weight="600" text-anchor="middle">39</text>
+<rect class="stone" x="192.3" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="193.2" y="285.3" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="203.1" y="319.8" font-size="10" font-weight="600" text-anchor="middle">40</text>
+<rect class="stone" x="216.4" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="217.3" y="285.3" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="227.1" y="319.8" font-size="10" font-weight="600" text-anchor="middle">41</text>
+<rect class="stone" x="240.4" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="241.3" y="285.3" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="251.2" y="319.8" font-size="10" font-weight="600" text-anchor="middle">42</text>
+<rect class="stone" x="264.5" y="284.4" width="21.5" height="63.6" rx="2.8"/>
+<rect class="ring" x="265.4" y="285.3" width="19.7" height="61.8" rx="2.4" stroke-width="1.5"/>
+<text class="on" x="275.2" y="319.8" font-size="10" font-weight="600" text-anchor="middle">43</text>
+</g>
+<text class="t1" x="24.0" y="368.0" font-size="12" font-weight="650">Base PAN 2 (BF16)</text>
+<text class="t2" x="24.0" y="384.0" font-size="11">67.4 GB · 44 blocks · 29.2B</text>
+<text class="t3" x="24.0" y="399.0" font-size="10">100 forwards (50 steps + CFG)</text>
+<line class="kref" x1="298.0" x2="320.0" y1="245.3" y2="245.3" stroke-width="1.3"/>
+<path class="t2" d="M325.0 245.3 l-6 -3.5 v7 z"/>
+<text class="t3" x="312.0" y="235.3" font-size="9.5" text-anchor="middle">prune</text>
+<text class="t3" x="312.0" y="263.3" font-size="9.5" text-anchor="middle">+ fold</text>
+<g><title>Pruned + Folded BF16: 41.4 GB, 41 blocks, 20.06B active</title>
+<rect class="accent" x="334.0" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">0</text>
+<rect class="accent" x="363.7" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">1</text>
+<rect class="accent" x="393.3" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">2</text>
+<rect class="accent" x="423.0" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">3</text>
+<rect class="accent" x="452.7" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">4</text>
+<rect class="accent" x="482.3" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">5</text>
+<rect class="accent" x="512.0" y="142.5" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="525.7" y="161.9" font-size="9.2" font-weight="600" text-anchor="middle">6</text>
+<rect class="accent" x="334.0" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">7</text>
+<rect class="accent" x="363.7" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">9</text>
+<rect class="accent" x="393.3" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">12</text>
+<rect class="accent" x="423.0" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">13</text>
+<rect class="accent" x="452.7" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">14</text>
+<rect class="accent" x="482.3" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">15</text>
+<rect class="accent" x="512.0" y="177.2" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="525.7" y="196.6" font-size="9.2" font-weight="600" text-anchor="middle">16</text>
+<rect class="accent" x="334.0" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">17</text>
+<rect class="accent" x="363.7" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">18</text>
+<rect class="accent" x="393.3" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">19</text>
+<rect class="accent" x="423.0" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">20</text>
+<rect class="accent" x="452.7" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">21</text>
+<rect class="accent" x="482.3" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">22</text>
+<rect class="accent" x="512.0" y="211.8" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="525.7" y="231.2" font-size="9.2" font-weight="600" text-anchor="middle">23</text>
+<rect class="accent" x="334.0" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">24</text>
+<rect class="accent" x="363.7" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">25</text>
+<rect class="accent" x="393.3" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">26</text>
+<rect class="accent" x="423.0" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">27</text>
+<rect class="accent" x="452.7" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">28</text>
+<rect class="accent" x="482.3" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">29</text>
+<rect class="accent" x="512.0" y="246.4" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="525.7" y="265.8" font-size="9.2" font-weight="600" text-anchor="middle">30</text>
+<rect class="accent" x="334.0" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">31</text>
+<rect class="stone" x="363.7" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">32</text>
+<rect class="stone" x="393.3" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">33</text>
+<rect class="stone" x="423.0" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">34</text>
+<rect class="stone" x="452.7" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">35</text>
+<rect class="stone" x="482.3" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">36</text>
+<rect class="stone" x="512.0" y="281.0" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="525.7" y="300.4" font-size="9.2" font-weight="600" text-anchor="middle">37</text>
+<rect class="stone" x="334.0" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="347.7" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">38</text>
+<rect class="stone" x="363.7" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="377.4" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">39</text>
+<rect class="stone" x="393.3" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="407.1" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">40</text>
+<rect class="stone" x="423.0" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="436.7" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">41</text>
+<rect class="stone" x="452.7" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="466.4" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">42</text>
+<rect class="stone" x="482.3" y="315.6" width="27.5" height="32.4" rx="2.4"/>
+<text class="on" x="496.1" y="335.0" font-size="9.2" font-weight="600" text-anchor="middle">43</text>
+<rect class="panel" x="512.0" y="315.6" width="27.5" height="32.4" rx="2.4" stroke-dasharray="2,2"/>
+<text class="t3" x="525.7" y="334.6" font-size="7.5" text-anchor="middle">LUT</text>
+</g>
+<text class="t1" x="334.0" y="368.0" font-size="12" font-weight="650">Pruned + Folded BF16</text>
+<text class="t2" x="334.0" y="384.0" font-size="11">41.4 GB · 1.6× smaller</text>
+<text class="t3" x="334.0" y="399.0" font-size="10">20.06B active · 0.0 parity</text>
+<line class="kref" x1="551.5" x2="573.5" y1="293.5" y2="293.5" stroke-width="1.3"/>
+<path class="t2" d="M578.5 293.5 l-6 -3.5 v7 z"/>
+<text class="t3" x="565.5" y="283.5" font-size="9.5" text-anchor="middle">NVFP4</text>
+<text class="t3" x="565.5" y="311.5" font-size="9.5" text-anchor="middle">+ QAD</text>
+<g><title>Packed NVFP4 QAD: 11.66 GB, 41 blocks, 5.8x smaller</title>
+<rect class="accent" x="587.5" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="603.2" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="619.0" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="634.8" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="650.5" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="666.3" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="682.1" y="239.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="587.5" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="603.2" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="619.0" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="634.8" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="650.5" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="666.3" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="682.1" y="257.4" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="587.5" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="603.2" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="619.0" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="634.8" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="650.5" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="666.3" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="682.1" y="275.8" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="587.5" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="603.2" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="619.0" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="634.8" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="650.5" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="666.3" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="682.1" y="294.2" width="14.4" height="17.0" rx="1.6"/>
+<rect class="accent" x="587.5" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="603.2" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="619.0" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="634.8" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="650.5" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="666.3" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="682.1" y="312.6" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="587.5" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="603.2" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="619.0" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="634.8" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="650.5" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect class="stone" x="666.3" y="331.0" width="14.4" height="17.0" rx="1.6"/>
+<rect fill="none" class="kaccent" stroke-width="1.4" x="584.5" y="236.0" width="115.0" height="115.0" rx="4"/>
+</g>
+<rect class="panel" x="583.5" y="149.0" width="154" height="72" rx="6"/>
+<text class="t1" x="593.5" y="168.0" font-size="11" font-weight="650">5.8× smaller DiT</text>
+<text class="t2" x="593.5" y="184.0" font-size="9.8">333 NVFP4 linears</text>
+<text class="t2" x="593.5" y="198.0" font-size="9.8">17.9 MB dense rem.</text>
+<text class="t3" x="593.5" y="212.0" font-size="9.3">Fits 32 GB RTX 5090</text>
+<text class="t1" x="587.5" y="368.0" font-size="12" font-weight="650">Packed NVFP4 QAD</text>
+<text class="t2" x="587.5" y="384.0" font-size="11">11.66 GB · 5.8× smaller</text>
+<text class="t3" x="587.5" y="399.0" font-size="10">4 calls · 6 MB proj_out</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="t d">
+<title id="t">Pre-training pruning sweep across 10 PAN 2 architectures</title>
+<desc id="d">Ten zero-shot structural cuts tested on 12 native 704x1248 clips. static3_freeze32 removes 3.93B parameters at -0.01 aesthetic delta; every larger cut falls off a cliff.</desc>
+<style>
+  .bg{fill:#ffffff} .panel{fill:#f7f7f5;stroke:#e4e4e0;stroke-width:1}
+  .t1{fill:#161615} .t2{fill:#5c5c57} .t3{fill:#85857f}
+  .grid{stroke:#ecece8;stroke-width:1} .axis{stroke:#bdbdb7;stroke-width:1}
+  .dash{stroke:#a8a8a2;stroke-width:1.1;stroke-dasharray:4,4}
+  .accent{fill:#1e5f5a} .stone{fill:#a69f95} .cut{fill:#b5543c}
+  .g1{fill:#d2d1cc} .g2{fill:#8d8c86} .g3{fill:#4c4c48}
+  .kaccent{stroke:#1e5f5a} .kcut{stroke:#b5543c} .kref{stroke:#70706a}
+  .on{fill:#ffffff} .on-light{fill:#161615} .ring{fill:none;stroke:#161615}
+  .zone-bad{fill:#b5543c;opacity:0.055} .zone-stone{fill:#a69f95;opacity:0.11}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#141517} .panel{fill:#1c1d21;stroke:#2b2d33;stroke-width:1}
+    .t1{fill:#ededeb} .t2{fill:#a3a39d} .t3{fill:#767670}
+    .grid{stroke:#222429} .axis{stroke:#4a4d55} .dash{stroke:#5a5d66}
+    .accent{fill:#4db6ac} .stone{fill:#6e6a63} .cut{fill:#d9755d}
+    .g1{fill:#3b3d44} .g2{fill:#6e7078} .g3{fill:#a2a4ac}
+    .kaccent{stroke:#4db6ac} .kcut{stroke:#d9755d} .kref{stroke:#8e9099}
+    .on{fill:#111315} .on-light{fill:#ededeb} .ring{fill:none;stroke:#ededeb}
+    .zone-bad{fill:#d9755d;opacity:0.08} .zone-stone{fill:#8c877f;opacity:0.10}
+  }
+</style>
+<rect class="bg" width="760" height="316"/>
+<text class="t1" x="24" y="26" font-size="13.5" font-weight="650">Why we stopped at 20.06B: 10 zero-shot structural cuts (704×1248)</text>
+<text class="t2" x="24" y="44" font-size="11">VBench aesthetic delta vs 50-step dense PAN 2 before training. Every cut beyond 3.93B drops sharply.</text>
+<rect class="zone-bad" x="74" y="142.8" width="638" height="121.2"/>
+<line class="dash" x1="74" x2="712" y1="102.4" y2="102.4"/>
+<text class="t3" x="708" y="97.4" font-size="9.8" text-anchor="end">Dense PAN 2 baseline (0.0)</text>
+<text class="cut" x="82" y="256" font-size="10" font-weight="600">Rejected pre-training cuts (aesthetic cliff &lt; −1.0)</text>
+<line class="grid" x1="132.0" x2="132.0" y1="62" y2="264"/>
+<text class="t3" x="132.0" y="280" font-size="10" text-anchor="middle">1B</text>
+<line class="grid" x1="248.0" x2="248.0" y1="62" y2="264"/>
+<text class="t3" x="248.0" y="280" font-size="10" text-anchor="middle">2B</text>
+<line class="grid" x1="364.0" x2="364.0" y1="62" y2="264"/>
+<text class="t3" x="364.0" y="280" font-size="10" text-anchor="middle">3B</text>
+<line class="grid" x1="480.0" x2="480.0" y1="62" y2="264"/>
+<text class="t3" x="480.0" y="280" font-size="10" text-anchor="middle">4B</text>
+<line class="grid" x1="596.0" x2="596.0" y1="62" y2="264"/>
+<text class="t3" x="596.0" y="280" font-size="10" text-anchor="middle">5B</text>
+<line class="grid" x1="712.0" x2="712.0" y1="62" y2="264"/>
+<text class="t3" x="712.0" y="280" font-size="10" text-anchor="middle">6B</text>
+<line class="grid" x1="74" x2="712" y1="264.0" y2="264.0"/>
+<text class="t3" x="66" y="267.5" font-size="10" text-anchor="end">-4</text>
+<line class="grid" x1="74" x2="712" y1="223.6" y2="223.6"/>
+<text class="t3" x="66" y="227.1" font-size="10" text-anchor="end">-3</text>
+<line class="grid" x1="74" x2="712" y1="183.2" y2="183.2"/>
+<text class="t3" x="66" y="186.7" font-size="10" text-anchor="end">-2</text>
+<line class="grid" x1="74" x2="712" y1="142.8" y2="142.8"/>
+<text class="t3" x="66" y="146.3" font-size="10" text-anchor="end">-1</text>
+<line class="grid" x1="74" x2="712" y1="102.4" y2="102.4"/>
+<text class="t3" x="66" y="105.9" font-size="10" text-anchor="end">+0</text>
+<line class="grid" x1="74" x2="712" y1="62.0" y2="62.0"/>
+<text class="t3" x="66" y="65.5" font-size="10" text-anchor="end">+1</text>
+<text class="t3" x="393.0" y="300" font-size="10.2" text-anchor="middle">Parameters removed before folding (billions)</text>
+<text class="t3" x="20" y="163.0" font-size="10.2" text-anchor="middle" transform="rotate(-90 20 163.0)">VBench Aesthetic Δ (pts)</text>
+<circle class="cut" cx="140.6" cy="169.7" r="4.2" opacity="0.82"/>
+<text class="t2" x="148.6" y="173.7" font-size="9.8" text-anchor="start">sel_ff75_16</text>
+<circle class="cut" cx="202.9" cy="84.0" r="4.2" opacity="0.82"/>
+<text class="t2" x="210.9" y="88.0" font-size="9.8" text-anchor="start">sel_ff50_12 (img −2.64)</text>
+<circle class="g3" cx="249.6" cy="106.4" r="5"/>
+<text class="t1" x="257.6" y="110.4" font-size="10.2" font-weight="600" text-anchor="start">freeze32 (2.01B)</text>
+<circle class="cut" cx="327.5" cy="151.6" r="4.2" opacity="0.82"/>
+<text class="t2" x="335.5" y="155.6" font-size="9.8" text-anchor="start">freeze28</text>
+<circle class="accent" cx="471.5" cy="102.9" r="6.5"/>
+<circle fill="none" class="kaccent" stroke-width="1.8" cx="471.5" cy="102.9" r="11"/>
+<text class="t1" x="471.5" y="86.9" font-size="11" font-weight="650" text-anchor="middle">static3_freeze32 (locked)</text>
+<text class="t2" x="471.5" y="124.9" font-size="9.6" text-anchor="middle">3.93B cut · aes −0.01 · img +0.99</text>
+<circle class="cut" cx="498.7" cy="191.2" r="4.2" opacity="0.82"/>
+<text class="t2" x="490.7" y="205.2" font-size="9.8" text-anchor="end">ffctx50_freeze32</text>
+<circle class="cut" cx="510.4" cy="181.8" r="4.2" opacity="0.82"/>
+<text class="t2" x="518.4" y="185.3" font-size="9.8" text-anchor="start">static3_freeze30</text>
+<circle class="cut" cx="584.4" cy="164.9" r="4.2" opacity="0.82"/>
+<text class="t2" x="592.4" y="168.4" font-size="9.8" text-anchor="start">s3_f32_ffctx75</text>
+<circle class="cut" cx="646.7" cy="226.8" r="4.2" opacity="0.82"/>
+<text class="t2" x="638.7" y="230.3" font-size="9.8" text-anchor="end">s3_f32_18p5b</text>
+<circle class="cut" cx="662.2" cy="244.0" r="4.2" opacity="0.82"/>
+<text class="t2" x="654.2" y="248.0" font-size="9.8" text-anchor="end">combo_v1</text>
+</svg>

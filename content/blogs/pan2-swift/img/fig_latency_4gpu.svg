@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="t d">
+<title id="t">End-to-end 4x GB200 latency across 5 s, 10 s and 15 s clips</title>
+<desc id="d">PAN2-Swift 4-step NVFP4 renders 5 s in 1.43 s (3.5x RT, 2.06x vs FastPAN2), 10 s in 2.86 s (3.5x RT, 1.88x vs FastPAN2), and 15 s in 4.78 s (3.1x RT, 1.72x vs FastPAN2) on 4x GB200.</desc>
+<style>
+  .bg{fill:#ffffff} .panel{fill:#f7f7f5;stroke:#e4e4e0;stroke-width:1}
+  .t1{fill:#161615} .t2{fill:#5c5c57} .t3{fill:#85857f}
+  .grid{stroke:#ecece8;stroke-width:1} .axis{stroke:#bdbdb7;stroke-width:1}
+  .dash{stroke:#a8a8a2;stroke-width:1.1;stroke-dasharray:4,4}
+  .accent{fill:#1e5f5a} .stone{fill:#a69f95} .cut{fill:#b5543c}
+  .g1{fill:#d2d1cc} .g2{fill:#8d8c86} .g3{fill:#4c4c48}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#141517} .panel{fill:#1c1d21;stroke:#2b2d33;stroke-width:1}
+    .t1{fill:#ededeb} .t2{fill:#a3a39d} .t3{fill:#767670}
+    .grid{stroke:#222429} .axis{stroke:#4a4d55} .dash{stroke:#5a5d66}
+    .accent{fill:#4db6ac} .stone{fill:#6e6a63} .cut{fill:#d9755d}
+    .g1{fill:#3b3d44} .g2{fill:#6e7078} .g3{fill:#a2a4ac}
+  }
+</style>
+<rect class="bg" width="760" height="360"/>
+<text class="t1" x="24" y="26" font-size="13.5" font-weight="650">End-to-end speed on 4× GB200 (704×1248, 24 fps)</text>
+<rect class="g1" x="24" y="42" width="10" height="10" rx="2"/><text class="t2" x="39" y="50.5" font-size="11">FastPAN2 (29.2B, 8-step, sp=0.90)</text>
+<rect class="g3" x="248" y="42" width="10" height="10" rx="2"/><text class="t2" x="263" y="50.5" font-size="11">PAN2-Swift 4-Step BF16 (sp=0.50)</text>
+<rect class="accent" x="476" y="42" width="10" height="10" rx="2"/><text class="t1" x="491" y="50.5" font-size="11" font-weight="600">PAN2-Swift 4-Step NVFP4 (11.66 GB)</text>
+
+<!-- Grid: x=142 is 0s, 52px per second -> 10s at 662 -->
+<line class="grid" x1="142.0" x2="142.0" y1="68" y2="316"/>
+<text class="t3" x="142.0" y="332" font-size="10" text-anchor="middle">0 s</text>
+<line class="grid" x1="246.0" x2="246.0" y1="68" y2="316"/>
+<text class="t3" x="246.0" y="332" font-size="10" text-anchor="middle">2 s</text>
+<line class="grid" x1="350.0" x2="350.0" y1="68" y2="316"/>
+<text class="t3" x="350.0" y="332" font-size="10" text-anchor="middle">4 s</text>
+<line class="grid" x1="454.0" x2="454.0" y1="68" y2="316"/>
+<text class="t3" x="454.0" y="332" font-size="10" text-anchor="middle">6 s</text>
+<line class="grid" x1="558.0" x2="558.0" y1="68" y2="316"/>
+<text class="t3" x="558.0" y="332" font-size="10" text-anchor="middle">8 s</text>
+<line class="grid" x1="662.0" x2="662.0" y1="68" y2="316"/>
+<text class="t3" x="662.0" y="332" font-size="10" text-anchor="middle">10 s</text>
+<text class="t3" x="402.0" y="350" font-size="10" text-anchor="middle">Warm end-to-end seconds on same 4× GB200 node (text + DiT + 4-GPU parallel Wan2.2 VAE + host transfer; lower is better)</text>
+
+<!-- 5 s clip (121f) -->
+<text class="t1" x="130.0" y="102" font-size="11.8" text-anchor="end" font-weight="650">5 s clip (121f)</text>
+<text class="accent" x="130.0" y="118" font-size="9.8" text-anchor="end" font-weight="650">2.06× vs FastPAN2</text>
+<line class="dash" x1="402.0" x2="402.0" y1="74" y2="140"/>
+<text class="t3" x="408.0" y="86" font-size="9.3" text-anchor="start">1× RT (5 s)</text>
+<rect class="g1" x="142.0" y="76" width="153.4" height="16" rx="2.2"/>
+<text class="t2" x="302.4" y="88" font-size="10.5">2.95 s (1.7× RT · 89.9 GB/GPU)</text>
+<rect class="g3" x="142.0" y="97" width="80.4" height="16" rx="2.2"/>
+<text class="t2" x="229.4" y="109" font-size="10.5">1.55 s (3.2× RT · 74.2 GB/GPU)</text>
+<rect class="accent" x="142.0" y="118" width="74.5" height="16" rx="2.2"/>
+<text class="t1" x="223.5" y="130" font-size="10.5" font-weight="650">1.43 s (3.5× RT · 46.5 GB/GPU)</text>
+
+<!-- 10 s clip (241f) -->
+<text class="t1" x="130.0" y="186" font-size="11.8" text-anchor="end" font-weight="650">10 s clip (241f)</text>
+<text class="accent" x="130.0" y="202" font-size="9.8" text-anchor="end" font-weight="650">1.88× vs FastPAN2</text>
+<line class="dash" x1="662.0" x2="662.0" y1="158" y2="224"/>
+<text class="t3" x="656.0" y="170" font-size="9.3" text-anchor="end">1× RT (10 s)</text>
+<rect class="g1" x="142.0" y="160" width="280.3" height="16" rx="2.2"/>
+<text class="t2" x="429.3" y="172" font-size="10.5">5.39 s (1.9× RT · 91.4 GB/GPU)</text>
+<rect class="g3" x="142.0" y="181" width="175.4" height="16" rx="2.2"/>
+<text class="t2" x="324.4" y="193" font-size="10.5">3.37 s (3.0× RT · 75.9 GB/GPU)</text>
+<rect class="accent" x="142.0" y="202" width="148.9" height="16" rx="2.2"/>
+<text class="t1" x="297.9" y="214" font-size="10.5" font-weight="650">2.86 s (3.5× RT · 48.3 GB/GPU)</text>
+
+<!-- 15 s clip (361f) -->
+<text class="t1" x="130.0" y="270" font-size="11.8" text-anchor="end" font-weight="650">15 s clip (361f)</text>
+<text class="accent" x="130.0" y="286" font-size="9.8" text-anchor="end" font-weight="650">1.72× vs FastPAN2</text>
+<rect class="g1" x="142.0" y="244" width="426.5" height="16" rx="2.2"/>
+<text class="t2" x="575.5" y="256" font-size="10.5">8.20 s (1.8× RT)</text>
+<rect class="g3" x="142.0" y="265" width="290.0" height="16" rx="2.2"/>
+<text class="t2" x="439.0" y="277" font-size="10.5">5.58 s (2.7× RT · 76.8 GB/GPU)</text>
+<rect class="accent" x="142.0" y="286" width="248.4" height="16" rx="2.2"/>
+<text class="t1" x="397.4" y="298" font-size="10.5" font-weight="650">4.78 s (3.1× RT · 49.1 GB/GPU)</text>
+</svg>
