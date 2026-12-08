@@ -1,0 +1,232 @@
+<div class="pan2-anim" id="pan2-anim">
+  <div class="pa-head">
+    <div>
+      <div class="pa-title">Distillation Trajectories &amp; Streaming Block-Recon QAD</div>
+      <div class="pa-sub">Animate 100 → 8 → 4 step sampling or compare Stage 1 vs Stage 2 NVFP4 QAD.</div>
+    </div>
+    <div class="pa-modes">
+      <button type="button" class="active" data-tab="flow">Flow Race (100 → 4)</button>
+      <button type="button" data-tab="qad">Streaming Block QAD</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: FLOW TRAJECTORY RACE -->
+  <div class="pa-pane" id="pa-flow">
+    <svg viewBox="0 0 700 220" class="pa-svg" id="pa-flow-svg">
+      <line x1="60" y1="184" x2="660" y2="184" class="pa-axis"/>
+      <line x1="60" y1="26" x2="60" y2="184" class="pa-axis"/>
+      <text x="360" y="210" text-anchor="middle" class="pa-lbl">Denoising progress (base clock 1 − u, shifted σ with shift = 9.0)</text>
+      <text x="20" y="106" text-anchor="middle" transform="rotate(-90 20 106)" class="pa-lbl">Noise σ(u)</text>
+      <text x="52" y="34" text-anchor="end" class="pa-lbl">1.0</text>
+      <text x="52" y="187" text-anchor="end" class="pa-lbl">0.0</text>
+      <text x="64" y="198" class="pa-lbl">Noise x_T</text>
+      <text x="656" y="198" text-anchor="end" class="pa-lbl">Clean video x_0</text>
+
+      <path id="pa-curve" fill="none" class="pa-refcurve" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <path id="pa-line-base" fill="none" stroke="var(--pa-g1)" stroke-width="1.8"/>
+      <path id="pa-line-pdd8" fill="none" stroke="var(--pa-g3)" stroke-width="2.2"/>
+      <path id="pa-line-af2"  fill="none" stroke="var(--pa-accent)" stroke-width="2.8"/>
+      <g id="pa-dots"></g>
+      <circle id="pa-dot-base" r="4.5" fill="var(--pa-g1)"/>
+      <circle id="pa-dot-pdd8" r="5" fill="var(--pa-g3)"/>
+      <circle id="pa-dot-af2"  r="6" fill="var(--pa-accent)"/>
+    </svg>
+    <div class="pa-bars">
+      <div class="pa-bar-row"><span><b>Base PAN 2</b> (100 fwd)</span><div class="pa-track"><div class="pa-fill g1" id="pa-b-base"></div></div><b id="pa-t-base">0 / 100</b></div>
+      <div class="pa-bar-row"><span><b>FastPAN2</b> (29.2B, 8 fwd)</span><div class="pa-track"><div class="pa-fill g3" id="pa-b-pdd8"></div></div><b id="pa-t-pdd8">0 / 8</b></div>
+      <div class="pa-bar-row"><span><b>PAN2-Swift</b> (11.66 GB, 4 fwd)</span><div class="pa-track"><div class="pa-fill accent" id="pa-b-af2"></div></div><b id="pa-t-af2">0 / 4</b></div>
+    </div>
+    <div class="pa-foot">
+      <button type="button" class="pa-btn" id="pa-replay">↻ Replay</button>
+      <span class="pa-hint">10 s clip on 4× GB200: <b>PAN2-Swift 4-Step NVFP4 finishes in 2.86 s</b> (3.5× real time, <b>56.5×</b> faster than Base) vs <b>5.39 s</b> for 29.2B FastPAN2 and <b>161.83 s</b> for Base PAN 2.</span>
+    </div>
+  </div>
+
+  <!-- TAB 2: STREAMING BLOCK-RECON QAD -->
+  <div class="pa-pane" id="pa-qad" style="display:none;">
+    <svg viewBox="0 0 700 206" class="pa-svg" id="pa-qad-svg">
+      <text x="16" y="22" class="pa-subt">Frozen BF16 Teacher (50/50 T2V + I2V exact detached inputs at VSA2 sp=0.50)</text>
+      <text x="16" y="132" class="pa-subt">Trainable NVFP4 Student (4-bit weights &amp; activations, FP32 masters)</text>
+      <g id="pa-qad-blocks"></g>
+      <rect id="pa-qad-hi" x="14" y="28" width="48" height="156" rx="6" fill="none" stroke="var(--pa-fg)" stroke-width="1.8"/>
+      <text id="pa-qad-msg" x="350" y="198" text-anchor="middle" class="pa-lbl" font-weight="550"></text>
+    </svg>
+    <div class="pa-qad-compare">
+      <div class="pa-card">
+        <div class="pa-ct">Stage 1 · Streaming Block-Recon <span class="pa-tag">Shipped</span></div>
+        <div class="pa-cb">Each block receives exact teacher input (stop-grad), computes local NVFP4 MSE, backprops &amp; frees immediately. <b>1-block activation memory</b> · <code>recon −33.6%</code> · <code>endpoint drift −17.7%</code> · ~45 min.</div>
+      </div>
+      <div class="pa-card">
+        <div class="pa-ct">Stage 2 · 41-Block Joint STE Velocity <span class="pa-tag muted">Dropped</span></div>
+        <div class="pa-cb">Backpropagating straight-through gradients across all 41 quantized blocks overfits teacher-forced velocity and <b>worsens free-rollout endpoint drift</b> at 2× training cost.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.pan2-anim {
+  --pa-bg: #ffffff;
+  --pa-panel: #f7f7f5;
+  --pa-border: #e5e5e2;
+  --pa-fg: #161615;
+  --pa-muted: #666661;
+  --pa-accent: #1e5f5a;
+  --pa-stone: #a69f95;
+  --pa-g1: #c9c8c2;
+  --pa-g3: #575752;
+  --pa-on: #ffffff;
+  background: var(--pa-bg); border: 1px solid var(--pa-border); border-radius: 10px;
+  padding: 18px; margin: 1.5rem 0; color: var(--pa-fg);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif);
+}
+body.dark .pan2-anim,
+.dark .pan2-anim {
+  --pa-bg: #16171a; --pa-panel: #1d1e22; --pa-border: #2b2d33;
+  --pa-fg: #ededeb; --pa-muted: #9a9a94;
+  --pa-accent: #4db6ac; --pa-stone: #6e6a63; --pa-g1: #454850; --pa-g3: #9e9fa6; --pa-on: #111315;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light) .pan2-anim {
+    --pa-bg: #16171a; --pa-panel: #1d1e22; --pa-border: #2b2d33;
+    --pa-fg: #ededeb; --pa-muted: #9a9a94;
+    --pa-accent: #4db6ac; --pa-stone: #6e6a63; --pa-g1: #454850; --pa-g3: #9e9fa6; --pa-on: #111315;
+  }
+}
+.pa-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.pa-title { font-size:14.5px; font-weight:650; letter-spacing:-0.01em; }
+.pa-sub { font-size:12px; color:var(--pa-muted); margin-top:2px; }
+.pa-modes { display:flex; gap:6px; }
+.pa-modes button {
+  background:transparent; color:var(--pa-muted); border:1px solid var(--pa-border);
+  border-radius:6px; padding:5px 10px; font-size:11.5px; font-weight:550; cursor:pointer;
+}
+.pa-modes button:hover { color: var(--pa-fg); border-color: var(--pa-muted); }
+.pa-modes button.active { background:var(--pa-fg); color:var(--pa-bg); border-color:var(--pa-fg); }
+.pa-svg { width:100%; height:auto; display:block; background:var(--pa-panel); border:1px solid var(--pa-border); border-radius:8px; }
+.pa-axis { stroke:var(--pa-muted); stroke-width:1; opacity:0.45; }
+.pa-refcurve { stroke:var(--pa-muted); opacity:0.38; }
+.pa-lbl { font-size:10.2px; fill:var(--pa-muted); }
+.pa-subt { font-size:11.2px; fill:var(--pa-fg); font-weight:650; }
+.pa-bars { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+.pa-bar-row { display:grid; grid-template-columns:182px 1fr 74px; align-items:center; gap:8px; font-size:11.5px; }
+.pa-track { height:8px; background:var(--pa-panel); border:1px solid var(--pa-border); border-radius:4px; overflow:hidden; }
+.pa-fill { height:100%; width:0%; border-radius:4px; transition:width .08s linear; }
+.pa-fill.g1 { background:var(--pa-g1); } .pa-fill.g3 { background:var(--pa-g3); } .pa-fill.accent { background:var(--pa-accent); }
+.pa-foot { display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.pa-btn { background:var(--pa-fg); color:var(--pa-bg); border:1px solid var(--pa-fg); border-radius:6px; padding:5px 11px; font-size:11.5px; font-weight:600; cursor:pointer; }
+.pa-btn:hover { opacity: 0.85; }
+.pa-hint { font-size:11.5px; color:var(--pa-muted); }
+.pa-hint b { color: var(--pa-fg); font-weight: 600; }
+.pa-qad-compare { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+@media (max-width:600px){ .pa-qad-compare{ grid-template-columns:1fr; } .pa-bar-row{ grid-template-columns:140px 1fr 64px; } }
+.pa-card { background:var(--pa-panel); border:1px solid var(--pa-border); border-radius:8px; padding:11px 13px; font-size:11.8px; line-height:1.48; color: var(--pa-muted); }
+.pa-card b { color: var(--pa-fg); font-weight: 600; }
+.pa-ct { font-weight:650; color: var(--pa-fg); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.pa-tag { font-size:10px; font-weight:600; padding:1px 6px; border-radius:4px; border:1px solid var(--pa-border); color: var(--pa-accent); }
+.pa-tag.muted { color: var(--pa-muted); }
+</style>
+
+<script>
+(function(){
+  const shift = 9.0, M = 0.999;
+  const sigma = u => (shift * u * M) / (u * (shift - 1) + M);
+  const sx = p => 60 + p * 600;
+  const sy = s => 184 - s * 154;
+
+  let refD = "";
+  for (let i = 0; i <= 80; i++) {
+    const p = i / 80, u = 1 - p, x = sx(p), y = sy(sigma(u));
+    refD += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+  }
+  document.getElementById("pa-curve").setAttribute("d", refD);
+
+  const af2_u = [1.0, 0.7222, 0.4444, 0.1667, 0.0];
+  const af2_pts = af2_u.map(u => [sx(1 - u), sy(sigma(u))]);
+  const pdd8_pts = Array.from({length: 9}, (_, k) => [sx(k / 8), sy(sigma(1 - k / 8))]);
+  const base_pts = Array.from({length: 51}, (_, k) => [sx(k / 50), sy(sigma(1 - k / 50))]);
+
+  const toPath = pts => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  document.getElementById("pa-line-base").setAttribute("d", toPath(base_pts));
+  document.getElementById("pa-line-pdd8").setAttribute("d", toPath(pdd8_pts));
+  document.getElementById("pa-line-af2").setAttribute("d", toPath(af2_pts));
+
+  const dotsG = document.getElementById("pa-dots");
+  af2_pts.forEach(p => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); c.setAttribute("r", "3.6");
+    c.setAttribute("fill", "var(--pa-accent)");
+    dotsG.appendChild(c);
+  });
+
+  function interp(pts, frac) {
+    const f = Math.max(0, Math.min(1, frac)) * (pts.length - 1);
+    const i = Math.min(pts.length - 2, Math.floor(f));
+    const t = f - i;
+    return [pts[i][0] + t * (pts[i+1][0] - pts[i][0]), pts[i][1] + t * (pts[i+1][1] - pts[i][1])];
+  }
+
+  let raf = null, t0 = 0;
+  function runRace() {
+    if (raf) cancelAnimationFrame(raf);
+    t0 = performance.now();
+    function tick(now) {
+      const dt = (now - t0) / 1000;
+      const fAf2  = Math.min(1, dt / 1.5);
+      const fPdd8 = Math.min(1, dt / 2.6);
+      const fBase = Math.min(1, dt / 6.5);
+      const pA = interp(af2_pts, fAf2), pP = interp(pdd8_pts, fPdd8), pB = interp(base_pts, fBase);
+      document.getElementById("pa-dot-af2").setAttribute("cx", pA[0]); document.getElementById("pa-dot-af2").setAttribute("cy", pA[1]);
+      document.getElementById("pa-dot-pdd8").setAttribute("cx", pP[0]); document.getElementById("pa-dot-pdd8").setAttribute("cy", pP[1]);
+      document.getElementById("pa-dot-base").setAttribute("cx", pB[0]); document.getElementById("pa-dot-base").setAttribute("cy", pB[1]);
+
+      document.getElementById("pa-b-af2").style.width  = (fAf2 * 100).toFixed(1) + "%";
+      document.getElementById("pa-b-pdd8").style.width = (fPdd8 * 100).toFixed(1) + "%";
+      document.getElementById("pa-b-base").style.width = (fBase * 100).toFixed(1) + "%";
+      document.getElementById("pa-t-af2").textContent  = fAf2 >= 1 ? "2.86 s ✓" : `${Math.ceil(fAf2*4)} / 4`;
+      document.getElementById("pa-t-pdd8").textContent = fPdd8 >= 1 ? "5.39 s ✓" : `${Math.ceil(fPdd8*8)} / 8`;
+      document.getElementById("pa-t-base").textContent = fBase >= 1 ? "161.83 s" : `${Math.ceil(fBase*100)} / 100`;
+      if (fBase < 1) raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  document.getElementById("pa-replay").addEventListener("click", runRace);
+
+  const qG = document.getElementById("pa-qad-blocks");
+  const labels = ["b0","b4","b8","b12","b16","b20","b24","b28","b32","b36","b40"];
+  labels.forEach((lb, i) => {
+    const x = 18 + i * 61;
+    const isFrz = i >= 8;
+    qG.innerHTML += `
+      <rect x="${x}" y="34" width="44" height="34" rx="4" fill="var(--pa-bg)" stroke="var(--pa-border)" stroke-width="1.2"/>
+      <text x="${x+22}" y="55" text-anchor="middle" fill="var(--pa-fg)" font-size="10.5" font-weight="600">${lb}</text>
+      <line x1="${x+22}" y1="68" x2="${x+22}" y2="140" stroke="var(--pa-muted)" stroke-dasharray="3,3" stroke-width="1"/>
+      <text x="${x+22}" y="106" text-anchor="middle" fill="var(--pa-muted)" font-size="8.2">stop-grad</text>
+      <rect x="${x}" y="142" width="44" height="34" rx="4" fill="${isFrz ? 'var(--pa-stone)' : 'var(--pa-accent)'}"/>
+      <text x="${x+22}" y="163" text-anchor="middle" fill="var(--pa-on)" font-size="10.5" font-weight="600">${lb}</text>
+    `;
+  });
+
+  let qIdx = 0, qTimer = null;
+  function stepQad() {
+    const x = 16 + qIdx * 61;
+    document.getElementById("pa-qad-hi").setAttribute("x", x);
+    document.getElementById("pa-qad-msg").textContent =
+      `Streaming ${labels[qIdx]}: copy detached BF16 teacher input → NVFP4 student forward → local MSE backward → free activation`;
+    qIdx = (qIdx + 1) % labels.length;
+  }
+
+  document.querySelectorAll("#pan2-anim .pa-modes button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#pan2-anim .pa-modes button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.getElementById("pa-flow").style.display = tab === "flow" ? "block" : "none";
+      document.getElementById("pa-qad").style.display  = tab === "qad"  ? "block" : "none";
+      if (tab === "flow") { if (qTimer) clearInterval(qTimer); runRace(); }
+      else { if (raf) cancelAnimationFrame(raf); stepQad(); qTimer = setInterval(stepQad, 1100); }
+    });
+  });
+  runRace();
+})();
+</script>
