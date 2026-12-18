@@ -1,0 +1,253 @@
+{{- $id := .Get "id" | default "pan2-tri" -}}
+<div class="p3w-wrap" id="{{ $id }}">
+  <div class="p3w-top">
+    <div>
+      <div class="p3w-eyebrow">SYNCHRONIZED 3-WAY COMPARISON · SAME PROMPTS</div>
+      <div class="p3w-title" data-role="title"></div>
+    </div>
+    <div class="p3w-nav">
+      <button type="button" class="p3w-arrow" data-act="prev" aria-label="Previous prompt">←</button>
+      <div class="p3w-dots" data-role="dots"></div>
+      <button type="button" class="p3w-arrow" data-act="next" aria-label="Next prompt">→</button>
+    </div>
+  </div>
+
+  <div class="p3w-grid">
+    <figure class="p3w-card">
+      <figcaption class="p3w-cap"><strong>Base PAN 2</strong><span>50 steps · 100 fwd · 56.25 s</span></figcaption>
+      <div class="p3w-stage" data-slot="0"><video muted playsinline preload="metadata"></video></div>
+    </figure>
+    <figure class="p3w-card">
+      <figcaption class="p3w-cap"><strong>FastPAN2</strong><span>8 steps · 29.2B · 2.95 s</span></figcaption>
+      <div class="p3w-stage" data-slot="1"><video muted playsinline preload="metadata"></video></div>
+    </figure>
+    <figure class="p3w-card pop">
+      <figcaption class="p3w-cap pop"><strong>PAN2-Flash NVFP4</strong><span>4 calls · 11.66 GB · 1.43 s</span></figcaption>
+      <div class="p3w-stage" data-slot="2"><video muted playsinline preload="metadata"></video></div>
+    </figure>
+  </div>
+
+  <div class="p3w-bar">
+    <button type="button" class="p3w-btn primary" data-act="toggle">⏸ Pause</button>
+    <button type="button" class="p3w-btn" data-act="restart" aria-label="Restart">↺</button>
+    <input type="range" class="p3w-scrub" min="0" max="1000" value="0" step="1" aria-label="Synchronized scrubber">
+    <span class="p3w-time" data-role="time">0.00 s</span>
+    <div class="p3w-speeds">
+      <button type="button" class="p3w-spd" data-rate="0.25">0.25×</button>
+      <button type="button" class="p3w-spd" data-rate="0.5">0.5×</button>
+      <button type="button" class="p3w-spd active" data-rate="1">1×</button>
+    </div>
+    <label class="p3w-rm"><input type="checkbox" data-act="rm"> Reduced motion</label>
+  </div>
+
+  <div class="p3w-foot">
+    <div class="p3w-watch" data-role="watch"></div>
+    <div class="p3w-note" data-role="note"></div>
+  </div>
+</div>
+
+<style>
+.p3w-wrap {
+  --t-bg:#ffffff; --t-panel:#f7f7f5; --t-border:#d8d8d4; --t-fg:#111111; --t-muted:#666666; --t-pop:#E8400C;
+  background:var(--t-bg); border:1.5px solid var(--t-fg); border-radius:8px; padding:15px; margin:1.35rem 0;
+  color:var(--t-fg); font-family:var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+body.dark .p3w-wrap, .dark .p3w-wrap {
+  --t-bg:#141518; --t-panel:#1c1d22; --t-border:#2d3038; --t-fg:#ededeb; --t-muted:#9a9a94; --t-pop:#FF5A26;
+  border-color:var(--t-border);
+}
+@media (prefers-color-scheme:dark) {
+  body:not(.light) .p3w-wrap {
+    --t-bg:#141518; --t-panel:#1c1d22; --t-border:#2d3038; --t-fg:#ededeb; --t-muted:#9a9a94; --t-pop:#FF5A26;
+    border-color:var(--t-border);
+  }
+}
+.p3w-top { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:11px; }
+.p3w-eyebrow { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--t-pop); font-weight:700; }
+.p3w-title { font-family:"Iowan Old Style","Charter",Georgia,serif; font-size:1.15rem; font-weight:600; margin-top:2px; }
+.p3w-nav { display:flex; align-items:center; gap:7px; }
+.p3w-arrow { background:transparent; color:var(--t-fg); border:1px solid var(--t-border); border-radius:5px; width:28px; height:28px; cursor:pointer; font-weight:700; }
+.p3w-arrow:hover { border-color:var(--t-pop); color:var(--t-pop); }
+.p3w-dots { display:flex; gap:5px; }
+.p3w-dots button { background:transparent; color:var(--t-muted); border:1px solid var(--t-border); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:600; cursor:pointer; }
+.p3w-dots button.active { background:var(--t-pop); color:#fff; border-color:var(--t-pop); }
+.p3w-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:9px; }
+@media (max-width:740px) { .p3w-grid { grid-template-columns:1fr; } }
+.p3w-card { margin:0; background:var(--t-panel); border:1px solid var(--t-border); border-radius:6px; overflow:hidden; }
+.p3w-card.pop { border:1.5px solid var(--t-pop); }
+.p3w-cap { padding:7px 9px; border-bottom:1px solid var(--t-border); display:flex; flex-direction:column; gap:1px; }
+.p3w-cap strong { font-size:11.5px; font-weight:700; color:var(--t-fg); }
+.p3w-cap.pop strong { color:var(--t-pop); }
+.p3w-cap span { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.8px; color:var(--t-muted); }
+.p3w-stage { position:relative; aspect-ratio:16/9; background:#0d0e10; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.p3w-stage video { width:100%; height:100%; object-fit:cover; display:block; }
+.p3w-slot-ph { padding:14px; text-align:center; color:#c8c8c4; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10.5px; line-height:1.45; }
+.p3w-slot-ph b { display:block; color:#fff; margin-bottom:4px; font-size:11px; }
+.p3w-bar { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:10px; padding:7px 9px; background:var(--t-panel); border:1px solid var(--t-border); border-radius:6px; }
+.p3w-btn { background:transparent; color:var(--t-fg); border:1px solid var(--t-border); border-radius:5px; padding:4px 9px; font-size:11.5px; font-weight:600; cursor:pointer; }
+.p3w-btn.primary { background:var(--t-fg); color:var(--t-bg); border-color:var(--t-fg); min-width:72px; }
+.p3w-scrub { flex:1 1 130px; accent-color:var(--t-pop); cursor:pointer; }
+.p3w-time { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10.8px; color:var(--t-muted); min-width:54px; text-align:right; }
+.p3w-speeds { display:flex; gap:3px; }
+.p3w-spd { background:transparent; color:var(--t-muted); border:1px solid var(--t-border); border-radius:4px; padding:3px 6px; font-size:10.5px; font-weight:600; cursor:pointer; }
+.p3w-spd.active { background:var(--t-pop); color:#fff; border-color:var(--t-pop); }
+.p3w-rm { font-size:10.8px; color:var(--t-muted); display:flex; align-items:center; gap:4px; margin-left:auto; cursor:pointer; }
+.p3w-foot { margin-top:9px; font-size:12px; line-height:1.48; color:var(--t-muted); display:flex; flex-direction:column; gap:3px; }
+.p3w-watch { color:var(--t-fg); }
+.p3w-note { font-size:10.8px; opacity:.88; }
+</style>
+
+<script>
+(function(){
+  const root = document.getElementById("{{ $id }}");
+  if (!root) return;
+  const SLIDES = [
+    {
+      label: "1 · Ball in Sand",
+      title: "Impact Dynamics: Ball Dropped into Kinetic Sand (Physics-IQ)",
+      clips: [
+        { src:"media/tri_sand_pan2.mp4", poster:"media/tri_sand_pan2_poster.jpg" },
+        { src:"media/tri_sand_fastpan2.mp4", poster:"media/tri_sand_fastpan2_poster.jpg" },
+        { src:"media/tri_sand_flash.mp4", poster:"media/tri_sand_flash_poster.jpg" }
+      ],
+      watch: "<strong>What to watch:</strong> All three models continue from the exact same real-world prefix frames. Watch the gripper release, sand crater displacement, and settling dynamics in just 4 calls.",
+      note: "Matched 4× GB200 benchmark timings: Base PAN 2 56.25 s (100 fwd) · FastPAN2 2.95 s (8 fwd) · PAN2-Flash NVFP4 1.43 s (4 fwd, −43 GB/GPU)."
+    },
+    {
+      label: "2 · Mirror Ball Fall",
+      title: "Optics & Gravity: Falling Ball in Front of a Mirror (Physics-IQ)",
+      clips: [
+        { src:"media/tri_mirror_pan2.mp4", poster:"media/tri_mirror_pan2_poster.jpg" },
+        { src:"media/tri_mirror_fastpan2.mp4", poster:"media/tri_mirror_fastpan2_poster.jpg" },
+        { src:"media/tri_mirror_flash.mp4", poster:"media/tri_mirror_flash_poster.jpg" }
+      ],
+      watch: "<strong>What to watch:</strong> Track both the falling sphere and its synchronized reflection in the mirror behind it — a tough test of 3D physical consistency.",
+      note: "Seed-42 fixed-plan Physics-IQ Verified: Base 43.76 · FastPAN2 41.87 · PAN2-Flash NVFP4 42.57."
+    },
+    {
+      label: "3 · Billiards Contact",
+      title: "Momentum Transfer: White Ball Strikes Blue, Yellow Stays Still",
+      clips: [
+        { src:"media/06_contact_base.mp4", poster:"media/06_contact_base_poster.jpg" },
+        { placeholder:"[FastPAN2 8-step clip slot — drop media/tri_billiards_fastpan2.mp4]" },
+        { src:"media/06_contact_flash.mp4", poster:"media/06_contact_flash_poster.jpg" }
+      ],
+      watch: "<strong>What to watch:</strong> Watch the yellow ball. The white cue ball should strike the blue ball cleanly while the yellow ball never moves.",
+      note: "PAN 2 & PAN2-Flash shown from our 1× GB200 demo (Flash uses precomputed bridge features + FastVAE-1); FastPAN2 middle slot queued for matched render."
+    },
+    {
+      label: "4 · Tabletop Robotics",
+      title: "Manipulation: Pick Blue Cube into Tray, Leave Orange Cube Put",
+      clips: [
+        { src:"media/07_robotics_base.mp4", poster:"media/07_robotics_base_poster.jpg" },
+        { placeholder:"[FastPAN2 8-step clip slot — drop media/tri_robotics_fastpan2.mp4]" },
+        { src:"media/07_robotics_flash.mp4", poster:"media/07_robotics_flash_poster.jpg" }
+      ],
+      watch: "<strong>What to watch:</strong> Check gripper contact timing, finger release above the white tray, and whether the orange cube on the left remains untouched.",
+      note: "PAN 2 & PAN2-Flash shown from our 1× GB200 demo; FastPAN2 middle slot queued for matched render."
+    }
+  ];
+
+  const stages = [0,1,2].map(i => root.querySelector(`.p3w-stage[data-slot="${i}"]`));
+  const dotsEl = root.querySelector('[data-role="dots"]');
+  const titleEl = root.querySelector('[data-role="title"]');
+  const watchEl = root.querySelector('[data-role="watch"]');
+  const noteEl = root.querySelector('[data-role="note"]');
+  const scrub = root.querySelector('.p3w-scrub');
+  const timeEl = root.querySelector('[data-role="time"]');
+  const btnToggle = root.querySelector('[data-act="toggle"]');
+  const rmCheck = root.querySelector('[data-act="rm"]');
+  rmCheck.checked = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let cur = 0, rate = 1, raf = null, activeVids = [];
+
+  function pauseAll() {
+    activeVids.forEach(v => v.pause());
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    btnToggle.textContent = '▶ Play';
+  }
+  function tick() {
+    if (!activeVids.length) return;
+    const master = activeVids[0];
+    const dur = Math.max(0.01, master.duration || 5);
+    const t = master.currentTime || 0;
+    activeVids.slice(1).forEach(v => { if (Math.abs((v.currentTime || 0) - t) > 0.05) v.currentTime = t; });
+    scrub.value = Math.round((t / dur) * 1000);
+    timeEl.textContent = `${t.toFixed(2)} s`;
+    if (!master.paused) raf = requestAnimationFrame(tick);
+  }
+  function playAll() {
+    if (rmCheck.checked || !activeVids.length) return;
+    activeVids.forEach(v => { v.playbackRate = rate; v.currentTime = activeVids[0].currentTime; });
+    Promise.all(activeVids.map(v => v.play().catch(() => {}))).then(() => {
+      const playing = activeVids[0] && !activeVids[0].paused;
+      btnToggle.textContent = playing ? '⏸ Pause' : '▶ Play';
+      if (playing) raf = requestAnimationFrame(tick);
+    });
+  }
+
+  function loadSlide(idx) {
+    pauseAll();
+    cur = (idx + SLIDES.length) % SLIDES.length;
+    const s = SLIDES[cur];
+    titleEl.textContent = s.title;
+    watchEl.innerHTML = s.watch;
+    noteEl.textContent = s.note;
+    dotsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === cur));
+    activeVids = [];
+    s.clips.forEach((c, i) => {
+      const st = stages[i];
+      if (c.placeholder) {
+        st.innerHTML = `<div class="p3w-slot-ph"><b>Ready Slot</b>${c.placeholder}</div>`;
+      } else {
+        st.innerHTML = `<video muted playsinline preload="metadata" poster="${c.poster}" src="${c.src}"></video>`;
+        const v = st.querySelector('video');
+        activeVids.push(v);
+      }
+    });
+    if (activeVids[0]) {
+      activeVids[0].addEventListener('ended', () => {
+        if (!rmCheck.checked) { activeVids.forEach(v => { v.currentTime = 0; }); playAll(); }
+        else pauseAll();
+      });
+    }
+    scrub.value = 0; timeEl.textContent = '0.00 s';
+    if (!rmCheck.checked && activeVids.length) {
+      let ready = 0;
+      activeVids.forEach(v => v.addEventListener('canplay', () => { if (++ready === activeVids.length) playAll(); }, { once: true }));
+    }
+  }
+
+  SLIDES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = s.label;
+    b.addEventListener('click', () => loadSlide(i));
+    dotsEl.appendChild(b);
+  });
+  root.querySelector('[data-act="prev"]').addEventListener('click', () => loadSlide(cur - 1));
+  root.querySelector('[data-act="next"]').addEventListener('click', () => loadSlide(cur + 1));
+  btnToggle.addEventListener('click', () => {
+    if (rmCheck.checked) rmCheck.checked = false;
+    if (activeVids[0] && !activeVids[0].paused) pauseAll(); else playAll();
+  });
+  root.querySelector('[data-act="restart"]').addEventListener('click', () => {
+    activeVids.forEach(v => { v.currentTime = 0; }); scrub.value = 0; timeEl.textContent = '0.00 s';
+    if (!rmCheck.checked) playAll();
+  });
+  scrub.addEventListener('input', () => {
+    if (!activeVids.length) return;
+    const dur = Math.max(0.01, activeVids[0].duration || 5);
+    const t = (Number(scrub.value) / 1000) * dur;
+    activeVids.forEach(v => { v.currentTime = t; });
+    timeEl.textContent = `${t.toFixed(2)} s`;
+  });
+  root.querySelectorAll('.p3w-spd').forEach(b => b.addEventListener('click', () => {
+    rate = Number(b.dataset.rate);
+    root.querySelectorAll('.p3w-spd').forEach(x => x.classList.toggle('active', x === b));
+    activeVids.forEach(v => { v.playbackRate = rate; });
+  }));
+  rmCheck.addEventListener('change', () => { if (rmCheck.checked) pauseAll(); else playAll(); });
+
+  loadSlide(0);
+})();
+</script>

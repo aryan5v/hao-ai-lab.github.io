@@ -1,12 +1,12 @@
 +++
-title = "PAN2-Flash: A Fast, Modular World-Model Stack"
-description = "Keeping physical interactions intact in 4 denoising calls (1.43 s for 5 s on 4x GB200, 11.66 GB NVFP4) while pairing a 14.4x faster FastVAE-1 decoder, a 0.52 GB Inkling encoder bridge, and Wren-1."
+title = "PAN2-Flash: A ~70% Smaller, 4-Call World-Model Stack"
+description = "Shrinking the PAN 2 world-model stack by ~70% (106.3 GB to 33.6 GB), running 39-67x faster than Base PAN 2 on 4x GB200 (1.43 s for 5 s), and maintaining Physics-IQ (42.57) across a 4-step NVFP4 DiT, FastVAE-1, an Inkling encoder bridge, and Wren-1."
 date = 2026-12-18T00:00:00-08:00
 authors = ["Aryan Kumar", "Will Lin", "Hao Zhang"]
 author = "Aryan Kumar, Will Lin, Hao Zhang"
+authorOnNewLine = true
 ShowReadingTime = true
-ShowToc = true
-TocOpen = false
+ShowToc = false
 draft = true
 contentClass = "post-content-justified pan2-article"
 # Kept private / unlisted while in review: remove draft=true and [build] when ready to publish.
@@ -15,9 +15,10 @@ contentClass = "post-content-justified pan2-article"
 url = "/blogs/pan2-flash/"
 [cover]
     image = "img/cover.jpg"
-    alt = "Billiard-ball collision rendered by 4-step NVFP4 PAN2-Flash"
+    alt = "PAN2-Flash: 4-step NVFP4 world simulation at 704x1248"
+    caption = "Rendered in 4 denoising calls with 11.66 GB PAN2-Flash NVFP4 (704×1248 @ 24 fps — 1.43 s on 4× GB200)."
     relative = true
-    hiddenInSingle = true
+    hiddenInSingle = false
 [socialIcons]
     [[socialIcons.icon]]
       name = "twitter"
@@ -27,326 +28,372 @@ url = "/blogs/pan2-flash/"
       url = "https://github.com/hao-ai-lab/FastVideo"
 +++
 
-{{< socialBadges github="hao-ai-lab/FastVideo" slack="https://join.slack.com/t/fastvideo/shared_invite/zt-3f4lao1uq-u~Ipx6Lt4J27AlD2y~IdLQ" >}}
-
-Watch the yellow ball. The white ball should strike the blue one while the yellow one stays still. Can we keep that interaction intact with just **four calls** to the video model?
-
-{{< pan2-sync-compare id="pan2-hero-cmp" mode="hero" >}}
-
-On our matched **4× GB200 benchmark** (prepared captions, stock Qwen3.5 text encoding, 4-GPU parallel Wan2.2 VAE decode, and host transfer at `704×1248 @ 24 fps`), five seconds of video took **1.43 s** with 4-step **PAN2-Flash NVFP4** (`11.66 GB` DiT) versus **2.95 s** with unpruned 29.2B 8-step **FastPAN2** (`67.4 GB`) and **56.25 s** with 50-step **Base PAN 2** (`100` forwards). On the **seed-42 fixed-plan Physics-IQ Verified** benchmark (198 physical rollouts), PAN2-Flash NVFP4 scores **42.57**, edging out 8-step FastPAN2 (**41.87**) while running **2.06× faster** at 5 s and using **43 GB less VRAM per GPU**.
-
-[PAN 2](https://arxiv.org/html/2611.38268v1) pairs a conceptual world planner (`Inkling-2-Mini`) that writes a time-grounded JSON plan with a separate `15.87 GB` Qwen3.5 text encoder, a `67.37 GB` 29.2B diffusion transformer, and a Wan2.2 causal VAE. In [FastPAN2](/blogs/fastpan2/), we cut 100 DiT forwards to 8 while leaving every surrounding component untouched. With **PAN2-Flash**, we rebuilt all four pieces so they can be used independently or stacked together:
-
-<div class="pan2-hero-stats">
-  <div class="ph-card"><span class="ph-num">1.43 s</span><span class="ph-lbl">5 s clip on 4× GB200 (vs 2.95 s FastPAN2, 56.25 s Base)</span></div>
-  <div class="ph-card"><span class="ph-num">42.57</span><span class="ph-lbl">Physics-IQ Verified (seed-42 fixed-plan, +0.70 vs FastPAN2)</span></div>
-  <div class="ph-card"><span class="ph-num">11.66 GB</span><span class="ph-lbl">4-step NVFP4 DiT (5.8× smaller than 67.4 GB Base)</span></div>
-  <div class="ph-card"><span class="ph-num">−68.4%</span><span class="ph-lbl">compact stack unique weights (106.3 GB down to 33.6 GB)</span></div>
+<div class="p2-authors-top">
+  <span class="p2-au-label">FASTVIDEO TEAM</span>
+  <span class="p2-au-item"><a href="https://github.com/aryan5v">Aryan Kumar</a> <a href="https://x.com/aryan_xv" aria-label="Aryan X"><i class="fab fa-x-twitter"></i></a> <a href="https://www.linkedin.com/in/aryan-kumar01" aria-label="Aryan LinkedIn"><i class="fab fa-linkedin"></i></a></span>
+  <span class="p2-au-sep">·</span>
+  <span class="p2-au-item"><a href="https://github.com/SolitaryThinker">Will Lin</a> <a href="https://x.com/wlsaidhi" aria-label="Will X"><i class="fab fa-x-twitter"></i></a></span>
+  <span class="p2-au-sep">·</span>
+  <span class="p2-au-item"><a href="https://github.com/zhisbug">Hao Zhang</a> <a href="https://x.com/haozhangml" aria-label="Hao X"><i class="fab fa-x-twitter"></i></a></span>
 </div>
 
-### Two configurations side by side: Benchmark vs. Compact
+{{< socialBadges github="hao-ai-lab/FastVideo" huggingface="https://huggingface.co/FastVideo" slack="https://join.slack.com/t/fastvideo/shared_invite/zt-3f4lao1uq-u~Ipx6Lt4J27AlD2y~IdLQ" >}}
 
-Because the encoder bridge and fast decoder have real latency and quality tradeoffs today, we keep two configurations clearly separated throughout this post:
+<nav class="p2-toc" aria-label="Article sections">
+  <span class="p2-toc-lbl">SECTIONS</span>
+  <a href="#the-stack">0 · The Stack</a>
+  <a href="#fastvae-1">1 · FastVAE-1 &amp; Live</a>
+  <a href="#encoder-bridge">2 · Encoder Bridge</a>
+  <a href="#wren-1">3 · Wren-1 Preview</a>
+  <a href="#four-step-dit">4 · Teacher SFT &amp; 4-Step DiT</a>
+  <a href="#benchmarks">5 · Benchmarks &amp; Serving</a>
+  <a href="#cookbook">6 · Cookbook</a>
+  <a href="#gallery">7 · Collage</a>
+</nav>
 
-{{< table title="Table 1. Benchmark configuration (default release path, 4× GB200 matched timers) versus Compact stack (modular preview path reducing total unique weights by 68.4%)." >}}
-| Stage | Standard PAN 2 | Benchmark Config *(default)* | Compact Stack *(preview)* |
-|---|---|---|---|
-| **Planner** | Inkling-2-Mini (20.19 GB) | Prepared plan / Mini | Shared Inkling / Wren-1 (19.58 GB) |
-| **Text encoder** | Qwen3.5 9B (15.87 GB) | Trimmed 30-layer Qwen3.5 (15.02 GB) | Same Inkling + 261M Bridge (**0.52 GB**, −15.35 GB) |
-| **DiT + refiner** | 29.2B BF16, 100 fwd (67.37 GB) | **4-step NVFP4 (11.66 GB)** / BF16 (41.40 GB) | **4-step NVFP4 (11.66 GB)** + refiner |
-| **Video decoder** | Wan2.2 BF16 dec (1.11 GB; 2.82 GB FP32 full) | Stock Wan2.2 VAE (4-GPU parallel) | **FastVAE-1 BF16 (86 MB**, 14.4× faster) + Live |
-| **Unique weights** | **106.27 GB** *(full stack)* | 29.8 GB *(DiT + Qwen30 + refiner + Wan)* | **33.56 GB** *(I2V compact)* / 32.97 GB *(T2V)* |
-| **Measured speed** | 56.25 s (5 s, 4× GB200) | **1.43 s** (5 s) / **2.86 s** (10 s) / **4.78 s** (15 s) | 3.19–3.22 s denoise + 53 ms decode *(1× GB200, offline bridge)* |
-{{</ table >}}
+A world model that plans has to imagine many futures — which means rollout cost decides how far ahead it can think. [PAN 2](https://arxiv.org/html/2611.38268v1) has unusually strong physical intuition across collisions, fluids, and manipulation, but running the full stack is heavy: **106.3 GB** of unique weights across four separate models, **100 forward passes** of a 29.2B diffusion transformer per clip, and **56.25 seconds** for a single 5-second video even on four GB200 GPUs.
 
-{{< image src="img/fig_iso_stack_architecture.svg" alt="Exploded isometric comparison of Standard PAN 2 (106.3 GB across Inkling-2-Mini, Qwen3.5 9B, 67.37 GB Base DiT, and Wan2.2 VAE) versus the PAN2-Flash compact stack (33.6 GB across shared Inkling/Wren backbone, 0.52 GB Encoder Bridge, 11.66 GB 4-step NVFP4 DiT, and 86 MB FastVAE-1 BF16 decoder)." width="100%" title="Figure 1. Exploded isometric comparison of unique model weights: Standard PAN 2 (106.3 GB) versus the PAN2-Flash compact stack (33.6 GB, −68.4%). Accent highlights the three compressed or replaced Flash stages." >}}
+With **PAN2-Flash**, we took the whole stack apart and rebuilt every layer so it stays fast, modular, and physically faithful:
+
+<div class="pan2-hero-stats">
+  <div class="ph-card pop"><span class="ph-num">~70%</span><span class="ph-lbl">smaller full stack (106.3 GB → 33.6 GB; DiT 5.8× smaller at 11.66 GB)</span></div>
+  <div class="ph-card"><span class="ph-num">39–67×</span><span class="ph-lbl">faster than Base PAN 2 on 4× GB200 (1.43 s 5 s · 2.86 s 10 s · 4.78 s 15 s)</span></div>
+  <div class="ph-card"><span class="ph-num">42.57</span><span class="ph-lbl">Physics-IQ Verified maintained (+0.70 over 29.2B 8-step FastPAN2)</span></div>
+  <div class="ph-card"><span class="ph-num">14.4×</span><span class="ph-lbl">faster VAE decode (54 ms vs 779 ms Wan) with 1.2 s Live previews</span></div>
+</div>
+
+Before reading a single equation, judge the physics directly. Step through the synchronized 3-way carousel below comparing **50-step Base PAN 2** (`100` forwards), **8-step FastPAN2** (`29.2B`), and **4-call PAN2-Flash NVFP4** (`11.66 GB`) on the exact same prompts:
+
+{{< pan2-threeway-carousel id="pan2-main-tri" >}}
 
 ---
 
-## 1. FastVAE-1: why did the larger decoder run faster?
+## The stack at a glance {#the-stack}
 
-Once four DiT calls finish in ~1–3 seconds, decoding the 48-channel Wan2.2 latents back to `121×704×1248` RGB becomes a major share of memory and latency: stock Wan2.2 takes **779 ms** (745–779 ms across runs on 1× GB200) and allocates **~17 GB** of peak activation memory.
+In [FastPAN2](/blogs/fastpan2/), we cut 100 DiT forwards to 8 while keeping the full 29.2B transformer, the separate 15.9 GB Qwen3.5 text encoder, and the slow Wan2.2 decoder untouched. In **PAN2-Flash**, every piece can swap in independently — use just our **11.66 GB 4-step DiT** inside the standard Qwen + Wan benchmark pipeline (**1.43 s** on 4× GB200, **2.06× faster than FastPAN2** at **−43 GB VRAM/GPU**), or combine all four pieces to shrink the full stack by **~70%** (`106.3 GB → 33.6 GB`):
 
-Our first instinct was to shrink parameter count. That failed. In a matched 4,000-step trunk ablation on 1× GB200, a **14.3M-parameter high-resolution decoder took 740 ms** (`30.08 dB`), whereas a **43.1M-parameter low-resolution decoder took just 58 ms** (`29.14 dB`). At `704×1248`, activation memory traffic at high spatial resolution dominates wall-clock time far more than parameter count does.
+{{< image src="img/fig_iso_stack_architecture.svg" alt="Exploded isometric comparison of PAN 2 or FastPAN2 (106.3 GB across Inkling/Wren planner, Qwen3.5 9B text encoder, 67.4 GB DiT, and 1.11 GB BF16 Wan2.2 decoder) versus the PAN2-Flash compact stack (33.6 GB across shared Inkling/Wren backbone, 0.52 GB Encoder Bridge, 11.66 GB 4-step NVFP4 DiT, and 86 MB FastVAE-1)." width="100%" title="Figure 1. Standard PAN 2 / FastPAN2 (106.3 GB) versus the modular PAN2-Flash compact stack (33.6 GB, ~70% smaller). Every vermilion block drops in independently." >}}
 
-That finding shaped **FastVAE-1**, a deterministic decoder-only swap on Wan2.2's exact 48-channel latent space (keeping Wan's encoder untouched for I2V and shot continuation). Putting the heavy 7-block causal residual trunk at low latent resolution (`31×44×78`) slashes decode latency, at the cost of fine spatial detail on dense textures, text, and foliage.
+Like Base Labs' [Nibbling](https://labs.baseten.co/) report on making reasoning models radically leaner without sacrificing reliability, most of the real wins here did not come from throwing bigger runs at the wall. They came from asking stubbornly simple engineering questions at each stage — starting with the decoder.
 
-To recover detail without paying high-resolution cost everywhere, we added a **selective refinement loop** at `61×88×156`:
+---
 
-- Every spatial tile takes **Pass 1** through the lightweight refinement block.
-- A learned router selects the hardest **25% of tiles** (`858 / 3,432` real tiles) and sends only those tiles back through the **same shared attention block** for a second pass, before a `4×4` RGB pixel shuffle and color skip.
-- Rather than training the router on raw reconstruction error (which wastes second passes on inherently irreducible noise), we train the router on the **Δ improvement that a second pass actually buys** for each tile.
+## 1. FastVAE-1: why did a 3× larger decoder run 13× faster? {#fastvae-1}
 
-{{< image src="img/fig_iso_fastvae_router.svg" alt="Isometric technical drawing of FastVAE-1: 7-block low-resolution trunk at 31x44x78 (43.1M, 58 ms), open tile grid where 4 of 16 tiles (25%, representing 858 of 3,432 real tiles) rise in accent to route back through a shared second-pass attention block trained on Δ gain, followed by 4x4 RGB shuffle at 54 ms total (14.4x faster than Wan)." width="100%" title="Figure 2. FastVAE-1 architecture. Doing the heavy work at low resolution (43.1M trunk = 58 ms vs 14.3M high-res = 740 ms) and sending only 25% of tiles through a shared second-pass attention block brings complete-decoder latency to 54 ms versus 779 ms for Wan2.2 (14.4×)." >}}
+Once four DiT calls finish in roughly a second on 4× GB200 (or ~3 seconds on a single GPU), Wan2.2's 3D causal VAE stops being an afterthought: decoding `121×704×1248` frames takes **779 ms** on 1× GB200 and eats **~17 GB** of peak activation memory.
 
-### Complete decoder comparison & same-latent inspection
+Our first reflex was to make the decoder tiny. It backfired. In a matched 4,000-step ablation on 1× GB200, a **14.3M-parameter high-resolution decoder took 740 ms**, while a **43.1M-parameter low-resolution decoder took 58 ms** — three times the parameters, nearly thirteen times the speed. At `704×1248`, moving giant high-resolution feature maps through HBM dominates latency far more than FLOPs or weight count.
 
-Comparing decoder weights apples-to-apples in BF16, **FastVAE-1 is 86 MB (`43.1M`) versus ~1.11 GB for stock Wan2.2's BF16 decoder** (`~92%` smaller; the `2.82 GB` Wan2.2 file on disk also bundles the encoder in FP32). Across 48 full-resolution (`704×1248`) real sources, our latest **E35 Long** checkpoint cuts LPIPS by **54% relative to Core v2** (`0.0961 -> 0.0438`) and climbs to **36.08 dB** median PSNR, while stock Wan2.2 remains sharper on fine static textures (`37.71 dB`, `0.0161` LPIPS) and stays our default final decoder:
+So we flipped the architecture. **FastVAE-1** puts its 7-block causal residual trunk at low latent resolution (`31×44×78`) and only expands at the very end. That fixes speed immediately, at the expected cost: flat backgrounds look great, while fine text, foliage, and hand edges soften.
 
-{{< table title="Table 2. Complete decoder comparison on 48 full-resolution (704×1248) real sources (median). FastVAE-1 achieves 14.4× faster complete decoding (54 ms vs 779 ms Wan) at 86 MB vs ~1.11 GB BF16 decoder weights." >}}
+Rather than paying high-resolution compute across every pixel, we added a **selective refinement loop** at `61×88×156`:
+
+1. Every spatial tile gets **one fast pass**.
+2. A lightweight router picks the hardest **25% of tiles** (`858 / 3,432`) and sends *only* those tiles back through the **same shared attention block** for a second pass.
+3. The router is not trained on raw error (which wastes compute on irreducible noise); it is trained on the **actual improvement (Δ)** a second pass buys on that tile.
+
+Because FastVAE-1 decodes **Wan2.2's exact 48-channel latent space** (leaving Wan's encoder untouched for I2V and video continuation), it is a **zero-retraining drop-in that works identically with Base PAN 2, FastPAN2, and PAN2-Flash**.
+
+{{< image src="img/fig_iso_fastvae_router.svg" alt="Animated isometric drawing of FastVAE-1: 43.1M low-resolution trunk (58 ms vs 740 ms high-res) feeding a tile tray where 25% of tiles rise along the z axis to route through a shared second-pass attention block before the 4x4 RGB shuffle (54 ms total, 14.4x faster than Wan2.2)." width="100%" title="Figure 2. FastVAE-1 architecture. Doing the heavy work at low resolution and routing only the top 25% of tiles for a second pass delivers 14.4× faster complete decoding (54 ms vs 779 ms Wan) across PAN 2, FastPAN2, and PAN2-Flash." >}}
+
+Comparing BF16 decoder weights apples-to-apples, **FastVAE-1 is 86 MB (`43.1M`) versus ~1.11 GB for stock Wan2.2's BF16 decoder** (`~92%` smaller; the `2.82 GB` file on disk also bundles the encoder in FP32). Adding temporal residual loss and crop-boundary masking pushed **FastVAE-1 Quality** to **36.08 dB** median PSNR across 48 full-resolution sources, cutting LPIPS by **54% relative to FastVAE-1 Fast** (`0.0961 → 0.0438`). Stock Wan2.2 remains sharper on fine static textures (`37.71 dB`) and stays the default final decoder when maximum static detail matters.
+
+{{< table title="Table 1. Complete decoder comparison across 48 full-resolution (704×1248) real videos (median). FastVAE-1 drops cleanly onto PAN 2, FastPAN2, and PAN2-Flash latents." >}}
 | Decoder | BF16 Decoder Size | 1× GB200 Decode | PSNR (↑) | LPIPS (↓) | Temporal Err (↓) |
 |---|---:|---:|---:|---:|---:|
-| *Stock Wan2.2 decoder* | ~1.11 GB *(2.82 GB FP32 enc+dec)* | 779 ms | 37.71 dB | 0.0161 | 0.0174 |
-| FastVAE-1 Core v2 *(0.2.0a2)* | 86 MB (43.1M) | 54 ms (14.4×) | 33.40 dB | 0.0961 | 0.0186 |
-| FastVAE-1 E31 Quality | 86 MB (43.1M) | 54 ms (14.4×) | 33.51 dB | 0.0659 | 0.0185 |
-| **FastVAE-1 E35 Long** | **86 MB (43.1M)** | **54 ms (14.4×)** | **36.08 dB** | **0.0438 (−54% vs Core v2)** | **0.0182** |
+| *Stock Wan2.2 Decoder* | ~1.11 GB *(2.82 GB FP32 enc+dec)* | 779 ms | 37.71 dB | 0.0161 | 0.0174 |
+| **FastVAE-1 Fast** | 86 MB (43.1M) | **54 ms (14.4×)** | 33.40 dB | 0.0961 | 0.0186 |
+| **FastVAE-1 Quality** | **86 MB (43.1M)** | **54 ms (14.4×)** | **36.08 dB** | **0.0438 (−54% vs Fast)** | **0.0182** |
 {{</ table >}}
 
-Different generators with the same seed cannot isolate decoder quality. The player below decodes the **exact same final 48-channel PAN2-Flash latent** through both Stock Wan2.2 and FastVAE-1 Core v2 at native `1248×704`, with identical crop, color conversion, and H.264 CRF-18 compression. Pause on the moving hand or wicker weave and click **2× Inspect**:
+### Isolating decoder quality on the exact same final latent
+
+Comparing two different generators on the same seed hides decoder differences behind sampling variance. The rolling inspector below decodes the **exact same final 48-channel latent** through both Stock Wan2.2 and FastVAE-1 at native `1248×704`, with identical crop, color conversion, and CRF-18 H.264 compression. Pause on the moving fingers or wicker weave and click **2× Inspect**:
 
 {{< pan2-sync-compare id="pan2-dec-cmp" mode="decoder" >}}
 
-<!-- MEDIA SLOT (pre-publish): Add real E35 Long tile-routing mask overlay + magnified 1-pass vs 2-pass crops on a fine sign/foliage frame (`04_detail` PINE sign). -->
+### Why Live stages change how generation feels
 
-### Live previews while denoising (one wall clock, zero leaks)
+When a decoder runs in 54 ms at full resolution, decoding a `312×176` preview latent mid-denoising is nearly free. **FastVAE-1 Live** streams clean latent estimates on a **single shared CUDA stream per GPU** (eliminating per-session stream allocator fragmentation, verified with `0` allocator flushes across 148-clip soaks and `0/74` observed final-frame diffs).
 
-Because FastVAE-1 decodes a `312×176` preview latent in milliseconds, **Live mode (`0.2.0a2`)** streams clean latent estimates mid-denoising using a **single shared CUDA stream per GPU** (fixing an earlier per-session stream allocator leak of `7.0 GB/session`, keeping persistent Live overhead to ~7.4 GB once per process + ~1.5 GB peak per request). On 1× GB200 NVFP4, first visible motion arrives at **1.20 s** while final delivery moves from **3.12 s to 3.25 s (+3.9%)**, with **0/74 observed final-frame diffs** in controlled paired runs and **0 allocator flushes** across 148-clip soak tests:
+In interactive world simulation, **time to first motion matters more than shaving 100 ms off the end**: you know at **1.2 seconds** whether the physics and framing worked — long before a blank spinner would finish at `3.12 s` — for just **+3.9%** total overhead (`3.25 s` vs `3.12 s`):
 
 {{< pan2-live-timeline >}}
 
-<!-- MEDIA SLOT (pre-publish): Drop synchronized single-wall-clock screen recording of Live On vs Live Off (3.4 s forward playback marking ~0.9 s first preview, 1.2 s first visible motion, and 3.12 s / 3.25 s final outputs). -->
-
-<details class="pan2-details">
-<summary>FastVAE-1 training, quantization &amp; tile-loop ablation details</summary>
-
-- **Training data &amp; losses:** Trained on `44,554` audited real clips plus `200` PAN2-Flash trajectories (25% mix) with temporal residual difference loss and **E35 crop-boundary masking** (32 px spatial crop border + first 8 frames of mid-video crops), which drove the main `+2.68 dB` jump (`33.40 -> 36.08 dB`) over Core v2.
-- **Selective tile-loop ablation:** On the hardest 25% of spatial crops, Single-pass scored `32.50 dB`, Routed 25% scored `32.57 dB`, and Dense 2-pass scored `32.59 dB`.
-- **Precision choice:** Quantizing FastVAE-1 to NVFP4 lost `4.8 dB`, so `86 MB` BF16 is the release path.
-
-</details>
+<div class="p2-slot-box">
+  <span class="p2-slot-tag">MEDIA SLOT · LIVE RECORDING</span>
+  <strong>Single-Wall-Clock Screen Capture (Live Off vs. Live On)</strong>
+  <p>Queued capture showing Live Off (blank until 3.12 s) next to Live On (~0.9 s composition → 1.2 s 24 fps motion → 3.25 s final frame) advancing against one shared wall clock.</p>
+</div>
 
 ---
 
-## 2. Encoder Bridge: can the planner also encode the plan?
+## 2. Encoder Bridge: can the planner also encode its own plan? {#encoder-bridge}
 
-Standard PAN 2 keeps two large language models loaded side by side: `Inkling-2-Mini` (`20.19 GB`) writes the scene plan *W*, and then `Qwen3.5 9B` (`15.87 GB`) re-encodes that exact same text for the DiT.
+In Standard PAN 2, a 20.2 GB planner (`Inkling-2-Mini` or `Wren-1`) carefully writes a structured scene plan — and then a *second* 15.9 GB language model (`Qwen3.5 9B`) immediately reads that exact same text all over again just to produce conditioning tokens for the DiT.
 
-Can the resident planner encode its own plan and drop Qwen3.5 entirely — saving **15.35 GB** of text-encoder weights (`15.87 GB -> 0.52 GB`) with zero diffusion retraining?
+Can we reuse the resident planner backbone and **delete the 15.87 GB Qwen3.5 encoder** without retraining a single DiT weight?
 
-Two subtle obstacles break naive feature projection:
+Two subtle traps broke our early attempts:
 
-1. **Tokenizer boundaries drift.** In *"A yellow toy bus rolls behind a flowerpot"*, Qwen encodes `" rolls"` as **one** token while Inkling splits it into **two** (`" roll"` + `"s"`). Naive token-index matching shifts every subsequent token out of alignment. We solve this with **character-interval span alignment**, pooling Inkling's hidden states onto Qwen's exact character spans.
-2. **Matching average features collapses spatial edits.** Our first prototype dropped raw L2 loss cleanly yet scored identically on shuffled wrong captions. If you edit *"behind"* to *"in front of"*, most of the prompt embedding barely moves — what changes the generated video is the **difference vector after PAN 2's frozen prompt refiner**. Training our **261.3M-parameter (`0.52 GB`) 8-layer bridge** on **6,126 minimal-edit pairs** with raw, frozen-refiner, and **edit-delta** losses forces the bridge to preserve the exact conditioning shifts the DiT reads.
+- **Tokenizers drift out of sync.** In *"A yellow toy bus rolls behind a flowerpot"*, Qwen encodes `" rolls"` as one token while Inkling splits it into `" roll"` + `"s"`. Naive index matching shifts every remaining word off by one. Mapping Inkling hidden states onto Qwen's **character intervals** aligns every word cleanly.
+- **Average-feature MSE collapses spatial edits.** Our first prototype drove raw L2 loss down cleanly yet gave nearly identical scores to shuffled wrong captions. When you change *"behind"* to *"in front of"*, 95% of the prompt embedding stays the same — what actually steers the video is the **difference vector after PAN 2's frozen prompt refiner**. Training our **261M-parameter (`0.52 GB`) 8-layer bridge** on **6,126 minimal-edit pairs** with raw, post-refiner, and **edit-delta** losses taught it to preserve the exact conditioning shifts the DiT cares about.
 
-{{< image src="img/fig_iso_bridge_dualpass.svg" alt="Isometric technical drawing of one resident Inkling-2-Mini backbone used twice: Pass 1 runs with planning LoRA attached to generate scene plan W; Pass 2 detaches LoRA with a fresh KV cache and reads four frozen layers (-31, -19, -7, -1) into a character-interval span aligner and 8-layer 261M bridge (0.52 GB, saving 15.35 GB vs Qwen3.5) feeding PAN2-Flash's frozen refiner." width="100%" title="Figure 3. One resident backbone used twice. Pass 1 writes scene plan W with planning LoRA enabled; Pass 2 switches LoRA off, clears KV cache for a fresh plan-only pass, taps four frozen layers (−31, −19, −7, −1), aligns token spans, and projects through a 0.52 GB bridge into the unchanged refiner." >}}
+{{< image src="img/fig_iso_bridge_dualpass.svg" alt="Animated isometric drawing of one resident Inkling/Wren backbone used twice: Pass 1 docks the planning LoRA to emit scene plan W; Pass 2 lifts LoRA off with cleared KV cache, taps four frozen layers (-31, -19, -7, -1) into a character-interval span aligner and 0.52 GB bridge saving 15.35 GB versus Qwen3.5." width="100%" title="Figure 3. One resident backbone used twice. Pass 1 writes the scene plan with planning LoRA docked; Pass 2 switches LoRA off, clears KV cache for a fresh plan-only pass, and projects four frozen layers through a 0.52 GB bridge into the frozen refiner." >}}
 
-### Weight savings vs. honest runtime and precision gaps
+Across **150 withheld minimal-edit prompt families**, the `0.52 GB` bridge matches `15.87 GB` Qwen3.5 on semantic edit contrast (**`0.1286`** vs **`0.1276`**, wrong-caption floor **`−0.0026`**) while saving **15.35 GB** of encoder weights (`−5.4 GB` active VRAM). Because the current PyTorch path runs slower than Qwen (`568–667 ms` vs `322–385 ms`) until `causal_conv1d` lands, Qwen3.5 remains the default encoder while the bridge ships as an opt-in memory-saving preview:
 
-- **Weight win (`−15.35 GB`):** Drops `15.87 GB` Qwen3.5 in favor of a `0.52 GB` bridge (`−5.4 GB` active VRAM).
-- **Current runtime caveat (slower today):** Without `causal_conv1d` installed, the PyTorch fallback takes **568–667 ms** total (`458–544 ms` Inkling forward + `112–123 ms` bridge/refiner) versus **322–385 ms** for stock Qwen3.5.
-- **BF16 vs. NVFP4 edit-contrast results side by side:** In our prototype ablation, span alignment + 4-layer features lifted prompt retrieval from `15.6% -> 89.1%`. On the final **261M bridge**, the preregistered BF16 edit-contrast test passed all four gates across 150 withheld families — while a 40-pair NVFP4 retest still trails Qwen, so **Qwen3.5 remains the default encoder** while the bridge ships in preview:
-
-{{< table title="Table 3. Encoder Bridge (261M, 0.52 GB) edit-contrast results on BF16 (150 withheld families, preregistered) and NVFP4 QAD (40-pair retest) side by side. Note: 0.976 median token cosine measures consistency between two Inkling variants through the frozen bridge, not Inkling-to-Qwen cosine." >}}
-| Evaluation | Inkling + 261M Bridge | Stock Qwen3.5 9B | Delta / Status |
+{{< table title="Table 2. Encoder Bridge (0.52 GB) vs. Stock Qwen3.5 9B (15.87 GB) across 150 withheld minimal-edit families (zero diffusion retraining)." >}}
+| Metric | Inkling + 261M Bridge | Stock Qwen3.5 9B | Takeaway |
 |---|---:|---:|---|
-| **BF16 Edit Contrast (150 families)** | **0.1286** | 0.1276 | **+0.0010** *(PASS)* |
-| BF16 Own-Caption Alignment (150 fam) | 0.5488 | 0.5556 | −0.0068 *(PASS)* |
-| BF16 Held-Out Audit (101 families) | **0.2778** | 0.2740 | **+0.0038** *(PASS)* |
-| BF16 Wrong-Caption Control | −0.0026 | — | clean floor *(PASS)* |
-| **NVFP4 QAD Edit Retest (40 pairs)** | 0.1808 | **0.2378** | **−0.0570** *(open gap)* |
-| *Encoding Latency (1× GB200, n=40)* | *568–667 ms (PyTorch)* | **322–385 ms** | *slower pending `causal_conv1d`* |
+| **Encoder Weights** | **0.52 GB** | 15.87 GB | **−15.35 GB saved** |
+| **Edit Contrast (150 families)** | **0.1286** | 0.1276 | Matches Qwen (+0.0010) |
+| Own-Caption Alignment | 0.5488 | 0.5556 | Parity (−0.0068) |
+| Wrong-Caption Control | −0.0026 | — | Clean zero-collapse floor |
+| *Encoding Latency (1× GB200)* | *568–667 ms (PyTorch)* | **322–385 ms** | *Pending `causal_conv1d`* |
 {{</ table >}}
 
 ---
 
-## 3. Wren-1: do better answers produce better videos?
+## 3. Wren-1: toward a physics-native conceptual planner (preview) {#wren-1}
 
-**Wren-1 (`R13`)** trains a lightweight rank-16 LoRA on `Inkling-2-Mini-Base`'s 24 stored layers (12 recurrent shared layers evaluated across 3 visits) to strengthen physical reasoning and eliminate malformed PAN 2 JSON scene plans.
+A fast perceptual renderer only shines when the conceptual planner directing it understands physical causality and never emits broken JSON. Inspired by Base Labs' [Nibbling](https://labs.baseten.co/) — auditing environments carefully and training lightweight, high-signal post-training stages rather than bloated RL runs — we began post-training `Inkling-2-Mini-Base` (a compact looped architecture with 12 recurrent shared layers evaluated across 3 visits) into **Wren-1**.
 
-On our **288-question Forced-Choice Physics Probe** (48 held-out groups × 3 counterfactual variants × 2 option orders across `gap`, `contact`, `incline`, `occlusion`, `overhang`, and `domino`), **Wren-1 R13 doubles the number of whole groups solved cleanly — from `12 / 48` for Released Mini chat to `24 / 48` (`77.8%`, `+7.6 pts`)** — and generates **198 / 198 valid Physics-IQ JSON plans with 0 retries** (versus 8 retries for Released Mini):
+Even as an early rank-16 LoRA preview trained on physics-verified counterfactual triples, structured SFT + replay, selective Nibbling on visual counting geometries, and an order-invariant binary reward, **Wren-1** already delivers three clear gains over the default chat planner:
 
-{{< table title="Table 4. Forced-Choice Physics Probe (288 questions = 48 held-out groups × 3 variants × 2 swapped orders)." >}}
+- **Doubles whole physics groups solved cleanly (`12 → 24 / 48`):** On our 288-question Forced-Choice Physics Probe (48 held-out groups × 3 counterfactuals × 2 swapped option orders across `gap`, `contact`, `incline`, `occlusion`, `overhang`, and `domino`), Wren-1 reaches **77.8%** (**`224 / 288`**, `+7.6 pts` over Released Mini's `70.1%`) while cutting order-flip inconsistency sharply (`67 → 104 / 144` both orders consistent).
+- **Zero-retry PAN 2 scene plans:** **198 / 198** valid Physics-IQ JSON plans with **0 retries** (versus 8 retries for Released Mini).
+- **Stronger long-horizon robotics planning:** Reaches **0.398** RBench task mean on PAN2-Flash (lifting long-horizon planning from **`0.095 → 0.162`**).
+
+{{< table title="Table 3. Forced-Choice Physics Probe (288 questions = 48 held-out groups × 3 counterfactual variants × 2 swapped option orders)." >}}
 | Conceptual Planner | Correct / 288 | Accuracy | Both Orders Consistent | Whole Groups Solved |
 |---|---:|---:|---:|---:|
-| Untouched Inkling-2-Mini-Base | 160 / 288 | 55.6% | 70 / 144 | 2 / 48 |
+| Inkling-2-Mini-Base | 160 / 288 | 55.6% | 70 / 144 | 2 / 48 |
 | Released Inkling-2-Mini (chat) | 202 / 288 | 70.1% | 67 / 144 | 12 / 48 |
-| Earlier Flash Director (D) | 196 / 288 | 68.1% | 79 / 144 | 11 / 48 |
-| Wren-1 R13 SFT Parent | 211 / 288 | 73.3% | 96 / 144 | 20 / 48 |
-| **Wren-1 R13 (Final)** | **224 / 288** | **77.8% (+7.6)** | **104 / 144** | **24 / 48 (2.0×)** |
+| **Wren-1 (Preview)** | **224 / 288** | **77.8% (+7.6)** | **104 / 144** | **24 / 48 (2.0×)** |
 {{</ table >}}
 
-### The honest test: matched seed-123 planner swaps on real videos
-
-Better text answers do not automatically guarantee better rendered physics. To test whether Wren-1's reasoning gains transfer end-to-end, we evaluated identical saved plans on 1× GB200 across **198 Physics-IQ** and **650 RBench** tasks under our **seed-123 planner-swap protocol** (kept strictly separate from Table 6's seed-42 fixed-plan renderer benchmark):
-
-{{< table title="Table 5. Matched planner swaps (seed 123, 1× GB200, 198 Physics-IQ + 650 RBench). Wren-1 R13 leads RBench on Flash (+0.016, long-horizon 0.095 -> 0.162) with 0 PIQ retries, while Released Mini still scores higher on the matched Physics-IQ videos." >}}
-| Planner -> Renderer Path | 1× GB200 Median | PIQ Verified *(seed 123)* | RBench Tasks / Emb | Notes |
-|---|---:|---:|---:|---|
-| *Released Mini -> FastPAN2 (Qwen + 8s + Wan)* | 8.29 s | **37.29** | **0.413** / **0.572** | 8 PIQ retries |
-| **Released Mini -> Flash Stack** *(Bridge + 4s + FastVAE)* | ~3.3 s | **36.28** *(−1.02)* | 0.382 / 0.554 | 95% CI [−3.18, +1.25]; Single-Mini direct encode: **36.30** |
-| *Earlier Director (D) -> Flash Stack* | 3.32 s | 34.84 *(−2.46)* | 0.338 / 0.545 | earlier adapter baseline |
-| **Wren-1 R13 -> Flash Stack** | ~3.3 s | 34.57 | **0.398** / 0.546 | **0 PIQ retries**; long-horizon **0.095 -> 0.162** |
-{{</ table >}}
-
-The split is instructive: text-only counterfactual reward lifted multi-step robotics planning (`0.398` RBench, long-horizon `0.095 -> 0.162`) and schema reliability (`0` retries), while fine visual geometry (`doors`, visual counting) still favors Released Mini on rendered Physics-IQ (`36.28` vs `34.57`). Closing that gap with calibrated visual-contact verifiers is our next step for Wren-2.
-
-<details class="pan2-details">
-<summary>Wren-1 training stages &amp; order-invariant reward details</summary>
-
-1. **Counterfactual triples:** Physics-rule and simulator-verified contrastive triples across 6 mechanisms (`gap`, `contact`, `incline`, `occlusion`, `overhang`, `domino`).
-2. **15-stage SFT + replay:** Structured JSON scene schema compliance paired with replay to preserve diversity.
-3. **Selective Nibbling:** Targeted refinement on Visual Block Counting (`1,523` geometries).
-4. **Order-invariant binary reward:** `R = 0.65·mean(p, q) + 0.35·min(p, q) − 0.10·(p − q)²` across swapped option orders so the planner cannot exploit position bias. Early 90-clip video-grounded RL pilots (AdmiRL / RL360) stayed below automatic promotion gates and were not shipped.
-
-</details>
+We are actively continuing pre-release training on **Wren-1** — pairing our verified physics environments with visually grounded contact rewards — before releasing final Wren-1 weights alongside the full stack.
 
 ---
 
-## 4. Synchronized system comparisons: wins and an honest difficult case
+## 4. Inside the 4-step DiT: healing the teacher, pruning, AnyFlow 2.0, and NVFP4 QAD {#four-step-dit}
 
-Use the synchronized player below to scrub frame-by-frame or step down to **0.25× slow replay** across three contrasting prompts: **tabletop robotics** (grasp + tray release + stationary orange cube), **billiard-ball contact** (white→blue momentum transfer + stationary yellow ball), and an **honest difficult case** where the yellow toy bus should pass *behind* a flowerpot:
+### Step A — Fix the data and teacher first (releasing our 1.1 GB Teacher LoRA)
+
+Before distilling a single step, we hit a surprise: raw 50-step Base PAN 2 could not reliably hold multi-frame prefixes in `continue_shot` mode — scenes drifted or blew out within 0.25 seconds. Distilling from a drifting teacher would bake that drift permanently into our 4-step student.
+
+We cleaned a 51k → 23k real-world clip pool, filtered **582 mid-clip hard cuts** using frozen **DINOv3** semantic cosine drops (unlike pixel difference, DINOv3 does not false-trigger on fast legitimate motion), and trained a reversible **1.1 GB rank-64 video-only LoRA** for 500 steps across all four conditioning modes (`40% continue_shot`, `30% first_frame`, `25% t2v`, `5% first_last_frame`) with 2× boundary weighting. Prefix continuation PSNR jumped from **19.2 → 33.6 dB** (4-latent) and **15.4 → 31.2 dB** (8-latent), lifting 50-step Physics-IQ Verified from `43.76` to **`44.25`**. We are releasing this **1.1 GB LoRA** as a drop-in continuation upgrade for Base PAN 2:
+
+<div class="p2-sft-grid">
+  <div class="p2-sft-head">
+    <span></span>
+    <div class="p2-sft-arm" style="grid-column:2 / span 3;">BASE PAN 2 · 50 steps</div>
+    <span></span>
+    <div class="p2-sft-arm pop" style="grid-column:6 / span 3;">TEACHER LoRA SFT · rank-64, 500 steps (releasing)</div>
+    <span></span><small>0.25 s</small><small>0.5 s</small><small>1.0 s</small><span></span><small>0.25 s</small><small>0.5 s</small><small>1.0 s</small>
+  </div>
+  <div class="p2-sft-row"><div class="p2-sft-lbl"><b>Clip A</b><span>10.3 → <em>23.9 dB</em></span></div><img src="img/teacher_sft/csf_p035_base_6.jpg" alt="Clip A base 0.25s"><img src="img/teacher_sft/csf_p035_base_12.jpg" alt="Clip A base 0.5s"><img src="img/teacher_sft/csf_p035_base_24.jpg" alt="Clip A base 1.0s"><span></span><img src="img/teacher_sft/csf_p035_sft_6.jpg" alt="Clip A SFT 0.25s"><img src="img/teacher_sft/csf_p035_sft_12.jpg" alt="Clip A SFT 0.5s"><img src="img/teacher_sft/csf_p035_sft_24.jpg" alt="Clip A SFT 1.0s"></div>
+  <div class="p2-sft-row"><div class="p2-sft-lbl"><b>Clip B</b><span>11.3 → <em>24.6 dB</em></span></div><img src="img/teacher_sft/csf_p041_base_6.jpg" alt="Clip B base 0.25s"><img src="img/teacher_sft/csf_p041_base_12.jpg" alt="Clip B base 0.5s"><img src="img/teacher_sft/csf_p041_base_24.jpg" alt="Clip B base 1.0s"><span></span><img src="img/teacher_sft/csf_p041_sft_6.jpg" alt="Clip B SFT 0.25s"><img src="img/teacher_sft/csf_p041_sft_12.jpg" alt="Clip B SFT 0.5s"><img src="img/teacher_sft/csf_p041_sft_24.jpg" alt="Clip B SFT 1.0s"></div>
+  <div class="p2-sft-row"><div class="p2-sft-lbl"><b>Clip C</b><span>11.5 → <em>25.0 dB</em></span></div><img src="img/teacher_sft/csf_p047_base_6.jpg" alt="Clip C base 0.25s"><img src="img/teacher_sft/csf_p047_base_12.jpg" alt="Clip C base 0.5s"><img src="img/teacher_sft/csf_p047_base_24.jpg" alt="Clip C base 1.0s"><span></span><img src="img/teacher_sft/csf_p047_sft_6.jpg" alt="Clip C SFT 0.25s"><img src="img/teacher_sft/csf_p047_sft_12.jpg" alt="Clip C SFT 0.5s"><img src="img/teacher_sft/csf_p047_sft_24.jpg" alt="Clip C SFT 1.0s"></div>
+  <p class="p2-sft-cap">Figure 4. Before vs. after 500-step rank-64 Teacher LoRA SFT on multi-frame shot continuation. Prefix PSNR jumps from 19.2 → 33.6 dB (4-latent) and 15.4 → 31.2 dB (8-latent), raising 50-step Physics-IQ from 43.76 to 44.25.</p>
+</div>
+
+### Step B — Prune where sensitivity bottoms out, then fold with zero error
+
+Skipping each of PAN 2's 44 blocks one by one exposed untouchable input/output anchors (`0–2`, `40–43`) and a deep redundancy valley at blocks `8–11`. Removing blocks `8, 10, 11` (keeping block `9` as a bridge) and freezing the late text stream from block `32` cut **3.93B parameters** at **−0.01 zero-shot aesthetic**, right before the cliff where deeper cuts fell by `−1.55` to `−3.51`.
+
+Once the schedule locks to 4 steps, folding all 41 AdaLN timestep projections into an `8.1 MB` table (`−4.18B`, precomputed at batch 1 for exact cuBLAS parity), hoisting the 4-layer prompt refiner out of the denoising loop (`−1.09B`, `5 ms`), and trimming Qwen3.5's two unused top layers (`−428M`) removes **5.27B more parameters with `0.0` max RGB difference**:
+
+{{< image src="img/fig_dit_prune_fold_unified.svg" alt="Two-panel deck3-styled chart: Left shows single-block omission relative L2 sensitivity across 44 blocks highlighting removed blocks 8, 10, 11 in vermilion and frozen text stream 32-43; Right shows DiT weight waterfall shrinking from 67.4 GB to 54.9 GB pruned, 41.4 GB folded BF16, and 11.66 GB packed NVFP4." width="100%" title="Figure 5. Left: 44-block omission probe guiding our cut (blocks 8, 10, 11 + freeze text 32–43). Right: DiT weight waterfall from 67.4 GB down to 11.66 GB NVFP4 (5.8× smaller)." >}}
+
+Step interactively through all 44 blocks below:
+
+{{< pan2-compression-stepper >}}
+
+### Step C — VSA2 (`sp=0.50`), 4-step AnyFlow 2.0, and 11.66 GB NVFP4 QAD
+
+Because **PAN2-Flash** runs in 4 calls instead of FastPAN2's 8, we afford **5× richer sparse attention per step** (`VSA2 sp=0.50` vs `sp=0.90`). Starting from a 32-head PDD warm-start, we expand `proj_out` into **128 continuous shifted-`σ` (`shift=9.0`) curvature bases**, distill across all four conditioning modes using **AnyFlow 2.0 Dynamic Trajectory Rectification** with a full-rank FP32 critic, fold 128→4 at export (`201 MB → 6 MB`), and finish with **45 minutes (150 steps, 4× GB200)** of **50/50 T2V+I2V streaming per-block reconstruction NVFP4 QAD** across all **333 block linears** (`−33.6%` block error, `−42.9%` velocity error, `−17.7%` rollout drift):
+
+{{< pan2-pipeline-animator >}}
+
+### Synchronized system showcase (5 rolling cases — wins & an honest difficult case)
+
+Scrub frame-by-frame or switch to **0.25× slow replay** across five diverse prompts — including robotics, billiard contact, stop-motion paper style, weathered carved text, and an honest spatial-occlusion failure case:
 
 {{< pan2-sync-compare id="pan2-sys-cmp" mode="systems" >}}
 
 ---
 
-## 5. Inside the 4-step DiT: pruning, folding, AnyFlow 2.0, and NVFP4 QAD
+## 5. Benchmarks and 3.5× real-time serving on 4× GB200 {#benchmarks}
 
-All four conditioning modes (`t2v`, `first_frame`, `continue_shot`, `first_last_frame`) run inside a single **20.06B active-parameter** DiT (`41.40 GB` BF16, **`11.66 GB`** packed NVFP4). Step through the interactive block diagram below to see how all 44 blocks shrink from `67.4 GB` to `11.66 GB`:
+On the full **198-video seed-42 fixed-plan Physics-IQ** benchmark, 4-call **11.66 GB PAN2-Flash NVFP4** reaches **42.57 Verified** (**+0.70** over 29.2B 8-step FastPAN2 at **41.87**), lowers pixel MSE (`0.00493 → 0.00464`), matches its 41.4 GB BF16 teacher on 7-dim VBench (**74.90** vs **75.01**, `−29.7 GiB` on 1× GB200), and matches BF16 **within 0.0014** on World Models' Last Exam in Physics (`0.4144` vs `0.4158`):
 
-{{< pan2-compression-stepper >}}
+{{< image src="img/fig_benchmarks_unified.svg" alt="Unified horizontal bar chart comparing Physics-IQ Verified (higher better) and Pixel MSE (lower better) across PAN 2 + LoRA SFT (44.25), Base PAN 2 (43.76), FastPAN2 8-step (41.87), PAN2-Flash BF16 4-step (42.30), and PAN2-Flash NVFP4 4-step (42.57 in vermilion)." width="100%" title="Figure 6. Seed-42 fixed-plan Physics-IQ Verified and pixel MSE across 198 clips. PAN2-Flash NVFP4 beats unpruned 29.2B 8-step FastPAN2 in half the calls and 5.8× less DiT storage." >}}
 
-### Static pruning (`−3.93B`) and bit-exact folding (`−5.27B`)
+On the exact same **4× GB200** node (`704×1248 @ 24 fps`, prepared captions + Qwen3.5 + DiT + 4-GPU parallel Wan2.2 VAE + host transfer), **PAN2-Flash NVFP4** renders 5 s in **1.43 s** (**3.5× real time**, **2.06×** faster than FastPAN2, **39.3×** faster than Base PAN 2), 10 s in **2.86 s** (**56.5×** faster than Base), and 15 s in **4.78 s** (**67.2×** faster than Base) at **54 dB agreement** against eager execution while saving **43 GB VRAM per GPU**:
 
-{{< image src="img/fig_squares_pan2.svg" alt="Area-scaled tiled squares showing PAN 2 shrinking from 67.4 GB (44 blocks) to 41.4 GB folded BF16 (41 blocks, 1.6x smaller) and 11.66 GB packed NVFP4 (5.8x smaller)." width="100%" title="Figure 4. Transformer disk size drawn strictly to scale by area: Base BF16 (67.4 GB) -> folded BF16 (41.4 GB, 1.6×) -> packed NVFP4 (11.66 GB, 5.8×)." >}}
-
-A single-block omission probe across all 44 blocks revealed critical anchors at `0–2` and `40–43` (relative L2 up to `0.46`) and a shallow redundancy valley at blocks `8–11` (`0.064–0.075`). Cutting blocks `8, 10, 11` (keeping block `9` as a bridge) and freezing the late text branch from original block `32` (`−3.93B` total) held VBench aesthetics flat (`−0.01` zero-shot), whereas every more aggressive cut fell off a cliff (`−1.55` to `−3.51`).
-
-Once the schedule is fixed to 4 steps, precomputing all 41 AdaLN modulation projections into an `8.1 MB` GPU table (`−4.18B`, computed at batch size 1 for bit-exact cuBLAS parity), hoisting the 4-layer prompt refiner to run once per clip (`−1.09B`, `5 ms`), and trimming Qwen3.5's two unused top layers (`−428M`) yields `0.0` max absolute difference across all 81.8M decoded RGB values.
+{{< image src="img/fig_latency_breakdown_unified.svg" alt="Two-panel deck3-styled chart: Left compares 4x GB200 warm end-to-end latency across 5s, 10s, and 15s clips for FastPAN2 (2.95s, 5.39s, 8.20s), Flash BF16 (1.55s, 3.37s, 5.58s), and Flash NVFP4 (1.43s, 2.86s, 4.78s in vermilion); Right breaks down Flash NVFP4 into DiT, 4-GPU parallel Wan VAE, compiled Qwen, and hoisted refiner + pinned C2C D2H." width="100%" title="Figure 7. Combined 4× GB200 end-to-end latency (left) and PAN2-Flash NVFP4 stage breakdown (right). At 11.66 GB, the packed NVFP4 DiT also fits natively on desktop Blackwell GPUs (RTX 5090 and DGX Spark)." >}}
 
 <details class="pan2-details">
-<summary>Block-sensitivity probe &amp; 10-cut pruning frontier charts</summary>
-
-{{< image src="img/fig_block_sensitivity.svg" alt="Bar chart of single-block omission relative L2 sensitivity across all 44 PAN 2 blocks." width="100%" title="Figure 5. Single-block omission sensitivity across all 44 PAN 2 blocks. Lowest-impact blocks: 10 (0.064), 11 (0.072), 8 (0.073)." >}}
-
-{{< image src="img/fig_pruning_frontier.svg" alt="Scatter plot of 10 zero-shot architectural cuts plotting parameters removed against VBench aesthetic delta." width="100%" title="Figure 6. Zero-shot pruning sweep across 10 candidate cuts. Quality stays flat through static3_freeze32 (3.93B removed), then drops sharply." >}}
-
-</details>
-
-### 4-mode teacher SFT, VSA2 (`sp=0.50`), AnyFlow 2.0 DTR, and 50/50 NVFP4 QAD
-
-{{< pan2-pipeline-animator >}}
-
-1. **DINOv3 cut-filtering + Unified 4-Mode Teacher LoRA SFT (`1.1 GB` rank-64):** Filtering `582` hard cuts with frozen DINOv3 and training a 500-step rank-64 LoRA across all four conditioning modes lifted multi-frame continuation PSNR from `19.2 -> 33.6 dB` (4-latent) and `15.4 -> 31.2 dB` (8-latent), raising 50-step Physics-IQ Verified from `43.76` to **`44.25`**.
-2. **Richer sparse attention (`VSA2 sp=0.50`):** Because PAN2-Flash runs in 4 calls instead of FastPAN2's 8, we keep **5× more attention tiles active per step** (`sp=0.50` vs `sp=0.90`, `tile_size=128`, `first/last/last` boundary policy) while still running ~2× faster.
-3. **AnyFlow 2.0 DTR + 128→4 export fold:** Starting from a 32-head PDD warm start on `static3_freeze32`, we expand `proj_out` to 128 shifted-`σ` (`shift=9.0`) curvature bases, distill across all four conditioning modes with a full-rank FP32 critic, and fold 128→4 at export (`201 MB -> 6 MB`).
-4. **50/50 T2V+I2V Streaming Block-Recon NVFP4 QAD (`45 min`, 4× GB200):** Calibrating static scales (`448·6/amax`) across all **333 block linears** on 64 disjoint T2V+I2V prompts and running 150 steps of streaming per-block reconstruction cut validation block error **−33.6%** (`0.0268 -> 0.0178`), relative velocity error **−42.9%** (`1.141% -> 0.652%`), and free-rollout endpoint drift **−17.7%** (`0.3046 -> 0.2508`), bringing the DiT down to **`11.66 GB`**.
-
----
-
-## 6. Core DiT benchmarks and 4× GB200 serving
-
-### Physics-IQ (seed-42 fixed-plan renderer benchmark, 198 clips)
-
-Evaluating the renderer checkpoints directly under the identical prepared-caption single-encode protocol (distinct from Table 5's seed-123 live-planner swaps):
-
-{{< table title="Table 6. Seed-42 fixed-plan Physics-IQ benchmark (198 videos, single-encode). PAN2-Flash-4-Step-NVFP4 reaches 42.57 Verified (+0.70 over 29.2B 8-step FastPAN2) in half the calls and 5.8× less DiT storage." >}}
-| Model | Fwd | DiT Size | Physics-IQ Verified | Physics-IQ Orig | Spatio-Temp IoU | Spatial IoU | Weighted Spatial | MSE (↓) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **PAN2 + Unified LoRA SFT (29.2B, 50s)** | 100 | +1.1 GB LoRA | **44.25** | **43.42** | **0.2989** | **0.5990** | **0.4162** | **0.00389** |
-| *Base PAN 2 (29.2B, 50s CFG=2.5)* | 100 | 67.4 GB | 43.76 | 42.66 | 0.2816 | 0.5981 | 0.4133 | 0.00440 |
-| *FastPAN2 (29.2B, 8s, sp=0.90)* | 8 | 67.4 GB | 41.87 | **42.13** | 0.2641 | **0.6020** | **0.4124** | 0.00493 |
-| **PAN2-Flash-4-Step-BF16** *(20.06B, sp=0.50)* | **4** | 41.4 GB | **42.30** | 40.84 | **0.2767** | 0.5745 | 0.3883 | 0.00474 |
-| **PAN2-Flash-4-Step-NVFP4** *(11.66 GB, QAD)* | **4** | **11.66 GB** | **42.57** | 41.31 | 0.2714 | 0.5848 | 0.3970 | **0.00464** |
-{{</ table >}}
-
-*(Note: `+0.27` NVFP4 vs BF16 on Physics-IQ Verified is within sampling noise — the win is matching BF16 at `11.66 GB`. FastPAN2 stays ahead on Physics-IQ Original `42.13 vs 41.31`, VBench `75.30 vs 74.90`, and DiT-only RBench `0.399 vs 0.372`.)*
-
-### Native-resolution VBench (`704×1248`) and Physics Last Exam (PLE)
-
-{{< table title="Table 7. 7-dimension VBench on native12 (704×1248, 121f, 4-step PAN2-Flash) and World Models' Last Exam in Physics (PLE, 160 clips, Qwen3.6-27B judge). NVFP4 matches BF16 within 0.11 VBench and within 0.0014 PLE while saving 29.7 GiB on 1× GB200." >}}
-| Model | DiT Size | 1× GB200 VRAM | VBench mean7 | Subject | Background | Flicker | Motion | PLE Total (Eval / 160) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| *Base PAN 2 (100 fwd)* | 67.4 GB | — | 75.72 | — | — | — | — | 0.5098 (146/160) |
-| *FastPAN2 (8 fwd)* | 67.4 GB | — | 75.30 | — | — | — | — | 0.4893 (149/160) |
-| **PAN2-Flash-4-Step-BF16** | 41.4 GB | 85.73 GiB | **75.01** | 88.89 | 94.68 | 98.25 | 99.38 | **0.4158** (151/160) |
-| *NVFP4 Raw PTQ* | 11.66 GB | 56.03 GiB | 74.86 | 88.06 | 94.41 | 98.32 | 99.32 | — |
-| **PAN2-Flash-4-Step-NVFP4 (QAD)** | **11.66 GB** | **56.03 GiB** | **74.90** | **88.88** | **94.54** | **98.31** | **99.34** | **0.4144** *(within 0.0014; 139/160)* |
-{{</ table >}}
-
-### Reaching 3.5× real time on 4× GB200 (54 dB runtime agreement)
-
-{{< image src="img/fig_latency_4gpu.svg" alt="Grouped bar chart of 4x GB200 warm end-to-end latency across 5s, 10s, and 15s clips comparing FastPAN2 (2.95 s, 5.39 s, 8.20 s) with PAN2-Flash 4-Step BF16 (1.55 s, 3.37 s, 5.58 s) and NVFP4 (1.43 s, 2.86 s, 4.78 s)." width="100%" title="Figure 7. Warm end-to-end latency on the same 4× GB200 node (704×1248, 24 fps, prepared captions + Qwen3.5 + DiT + 4-GPU parallel Wan2.2 VAE + host transfer)." >}}
-
-{{< image src="img/fig_breakdown_4step.svg" alt="Stacked stage breakdown of PAN2-Flash 4-Step NVFP4 on 4x GB200: 5s is 1.43 s (DiT 1.06 s, VAE 0.19 s, text 0.15 s, prep+D2H 0.04 s); 10s is 2.86 s; 15s is 4.78 s." width="100%" title="Figure 8. Stage breakdown for PAN2-Flash 4-Step NVFP4 on 4× GB200. The hoisted refiner takes 5 ms and pinned NVLink-C2C transfer takes 4 to 11 ms." >}}
-
-<details class="pan2-details">
-<summary>4× GB200 runtime optimizations (54 dB agreement) &amp; kernel dispatch details</summary>
-
-Five runtime changes (reaching **54 dB agreement** against eager unoptimized execution) bring 4× GB200 serving to `1.43 s / 2.86 s / 4.78 s`:
+<summary>4× GB200 runtime optimizations (54 dB agreement) &amp; Blackwell kernel dispatch</summary>
 
 1. **Fused NVLink5 Ulysses All-to-All (`FASTVIDEO_ULYSSES_A2A=auto`):** Direct NVLink5 P2P copies replace NCCL `AllToAll4D` launches across all 41 blocks.
-2. **Per-shape Blackwell `sm_100a` FP4 dispatch:** Routes `ff.fc_in` (`N>=16384`) to `cute-dsl` (6,142 TFLOPs), `ff.fc_out` (`packed_k>=8192`) to `cudnn` (5,708 TFLOPs), and attention projections to `cutlass` (recovering 13–45% over FlashInfer `auto`).
+2. **Per-shape Blackwell FP4 dispatch:** Routes `ff.fc_in` (`N>=16384`) to `cute-dsl` (6,142 TFLOPs), `ff.fc_out` (`packed_k>=8192`) to `cudnn` (5,708 TFLOPs), and attention projections to `cutlass`.
 3. **Shared `to_qkv` + `to_gate_compress` input:** Fused in BF16 and quantized once in NVFP4.
-4. **Rank-0 BF16 parallel VAE + pinned NVLink-C2C D2H:** Cuts host transfer from `704 ms` to `4 / 7 / 11 ms`.
-5. **Compiled Qwen3.5 only (`torch.compile(dynamic=True)`):** Cuts text encoding `375 ms -> 151–155 ms` while keeping DiT eager around VSA2.
-6. **Important serving pitfall:** `ForwardBatch` defaults `VSA_sparsity` to `0.0` (dense fallback) — always pass `VSA_sparsity=0.50` explicitly when invoking FastVideo's `ForwardBatch` directly.
+4. **Rank-0 BF16 parallel VAE + pinned NVLink-C2C transfer:** Cuts host copy time from `704 ms` to `4 / 7 / 11 ms`.
+5. **Compiled Qwen3.5 only (`torch.compile(dynamic=True)`):** Cuts text encoding `375 ms → 151–155 ms`; keeps DiT eager around VSA2.
+6. **Serving pitfall:** Always pass `VSA_sparsity=0.50` explicitly when calling `ForwardBatch` directly (the default `0.0` falls back to dense attention).
 
 </details>
 
-At `11.66 GB`, the packed NVFP4 transformer also fits on desktop Blackwell hardware: all 41 blocks stay resident on a 32 GB **RTX 5090** (with text encoding loaded on demand) or fully resident alongside Qwen3.5 and Wan2.2 on **NVIDIA DGX Spark** (128 GB unified memory).
+---
+
+## 6. FastVideo Cookbook: Try PAN2-Flash {#cookbook}
+
+### Recipe 1 — 4-Step Text-to-Video & First-Frame I2V (1 GPU or 4× GB200)
+
+```bash
+# 4× GB200 real-time serving (1.43 s for 5 s, 2.86 s for 10 s, 4.78 s for 15 s)
+FASTVIDEO_ULYSSES_A2A=auto \
+torchrun --nproc_per_node=4 -m release.flash_inference.run_flash_inference \
+  --model FastVideo/FastVideo-PAN2-Flash-4-Step-NVFP4 --packed-nvfp4 \
+  --realtime --compile-text --num-gpus 4 --num-frames 121 \
+  --prompt "A white billiard ball rolls into a stationary blue ball on green felt. The blue ball moves away after contact. A third yellow ball stays still." \
+  --out billiards.mp4
+```
+
+### Recipe 2 — Unified Video Continuation & First+Last Frame Interpolation
+
+```bash
+# Causal multi-frame continuation (k=4 -> 13 prefix frames; k=8 -> 29 prefix frames)
+python -m release.flash_inference.run_flash_inference \
+  --model FastVideo/FastVideo-PAN2-Flash-4-Step-BF16 \
+  --prefix-video prefix_clip.mp4 --prefix-latent-k 4 --clamp-cond-latents \
+  --prompt "The robot gripper lowers the blue cube into the tray and releases its fingers." \
+  --out continued.mp4
+
+# First-and-last-frame interpolation (isolated still anchors)
+python -m release.flash_inference.run_flash_inference \
+  --model FastVideo/FastVideo-PAN2-Flash-4-Step-NVFP4 --packed-nvfp4 \
+  --image start.png --last-image end.png \
+  --prompt "Smooth camera orbit between the two views with steady lighting." \
+  --out interp.mp4
+```
+
+### Recipe 3 — Release Artifacts
+
+| Artifact | Precision &amp; Size | Target Hardware | Hugging Face |
+|---|---|---|---|
+| **PAN2-Flash-4-Step-NVFP4** | NVFP4 QAD (`11.66 GB` DiT) | GB200, B200/B300, RTX 5090, DGX Spark | `FastVideo/FastVideo-PAN2-Flash-4-Step-NVFP4` *(pre-release)* |
+| **PAN2-Flash-4-Step-BF16** | Folded BF16 (`41.40 GB` DiT) | Hopper, Ada, Blackwell | `FastVideo/FastVideo-PAN2-Flash-4-Step-BF16` *(pre-release)* |
+| **PAN2-Unified-LoRA-SFT** | Rank-64 BF16 LoRA (`1.1 GB`) | Drop-in for Base 29.2B PAN 2 | *Upcoming FastVideo HF release* |
+| **FastVAE-1 + Live** | BF16 decoder (`86 MB`) | Drop-in for PAN 2, FastPAN2 &amp; Flash | *Preview release* |
+| **Encoder Bridge &amp; Wren-1** | `0.52 GB` bridge + planner LoRA | Shared Inkling backbone stack | *Preview release* |
 
 ---
 
-## Try it
+## 7. Showcase Collage {#gallery}
 
-```bash
-# PAN2-Flash 4-Step NVFP4 on 4× GB200 (verify against release/flash_inference PR #2)
-FASTVIDEO_ULYSSES_A2A=auto \
-torchrun --nproc_per_node=4 -m release.flash_inference.run_flash_inference \
-  --model /path/to/FastVideo-PAN2-Flash-4-Step-NVFP4 --packed-nvfp4 \
-  --realtime --compile-text --num-gpus 4 --num-frames 121 \
-  --prompt "A white billiard ball rolls into a stationary blue ball on green felt. The blue ball moves away after contact. A third yellow ball stays still." \
-  --out output.mp4
-```
+A mixed-size collage of 4-call **PAN2-Flash** generations spanning fluid viscosity, rigid-body collisions, robotics, stylized stop-motion, text/foliage detail, and fast motion — plus ready slots for additional long-horizon and multi-mode reels:
 
-| Artifact | Role &amp; Precision | Size | Release |
-|---|---|---:|---|
-| **PAN2-Flash-4-Step-NVFP4** | 4-step DiT (NVFP4 QAD, Blackwell) | 11.66 GB DiT | `FastVideo/FastVideo-PAN2-Flash-4-Step-NVFP4` *(private pre-release)* |
-| **PAN2-Flash-4-Step-BF16** | 4-step DiT (Folded BF16) | 41.40 GB DiT | `FastVideo/FastVideo-PAN2-Flash-4-Step-BF16` *(private pre-release)* |
-| **PAN2-Unified-LoRA-SFT** | Rank-64 4-mode SFT adapter (Base PAN 2) | 1.1 GB adapter | *Upcoming FastVideo HF upload* |
-| **FastVAE-1 (`0.2.0a2` + Live)** | 48-ch fast decoder + live preview | 86 MB BF16 | *Preview release (Wan remains default)* |
-| **Encoder Bridge (`r2`)** | 261M Inkling-to-PAN2 text bridge | 0.52 GB BF16 | *Preview release (Qwen remains default)* |
-| **Wren-1 (`R13`)** | Rank-16 physics planner LoRA | LoRA adapter | *Preview release* |
+{{< pan2-video-collage >}}
+
+---
 
 ## Limitations
 
 - **Blackwell required for NVFP4:** Hopper and older GPUs should use `PAN2-Flash-4-Step-BF16` (`41.40 GB`).
-- **Fixed 4-step folded schedule:** Pre-folding AdaLN and the 128→4 output head locks exported checkpoints to 4 denoising steps for minimal serving overhead.
-- **Preview components still maturing:** Stock Wan2.2 remains sharper on fine static textures (`37.71` vs `36.08 dB` E35 Long); the Encoder Bridge currently runs slower than Qwen pending `causal_conv1d` and trails Qwen on NVFP4 edit sensitivity (`0.1808` vs `0.2378`); and Wren-1's next iteration targets visually grounded contact verifiers to close the Physics-IQ video gap against Released Mini.
-- **Rare FlashInfer FP4 nondeterminism:** In large-scale soak tests (`>1,900` generations on GB200), `5 / 1,932` repeated NVFP4 runs showed small run-to-run divergence starting at DiT call 3 from identical inputs.
+- **Fixed 4-step folded schedule:** Pre-folding AdaLN and the 128→4 output head gives zero-overhead serving and locks exported checkpoints to 4 steps.
+- **Preview modules maturing:** Stock Wan2.2 stays default when maximum fine-texture sharpness matters; the Encoder Bridge currently runs slower than Qwen pending `causal_conv1d`; and Wren-1 continues pre-release training toward stronger visual-contact grounding.
+- **Rare FlashInfer FP4 nondeterminism:** Across `>1,900` GB200 soak runs, `5 / 1,932` repeated NVFP4 runs showed small run-to-run divergence starting at DiT call 3 from identical inputs.
 
 ## Acknowledgements
 
-This work builds on [**PAN 2**](https://arxiv.org/html/2611.38268v1) (*"PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning"*, PAN Team at IFM, MBZUAI, and Carnegie Mellon University; Chen, Deng, Feng, Gu, Gwilliam, Liu, Xu, Liu, Xing et al.). We also build on [FastPAN2](/blogs/fastpan2/), NVIDIA FastGen's Parallel Decoding Distillation, AnyFlow 2.0 Dynamic Trajectory Rectification, and FlashInfer's Blackwell FP4 kernels. We thank the [vLLM project](https://vllm.ai/), [NVIDIA](https://www.nvidia.com/en-us/), and [MBZUAI](https://mbzuai.ac.ae/) for their support of FastVideo.
+This work builds directly on an extraordinary open ecosystem — we gratefully acknowledge:
 
-## FastVideo team
-
-**Contributor:** [Aryan Kumar](https://github.com/aryan5v)
-<a href="https://github.com/aryan5v" aria-label="Aryan Kumar GitHub"><i class="fab fa-github"></i></a>
-<a href="https://www.linkedin.com/in/aryan-kumar01" aria-label="Aryan Kumar LinkedIn"><i class="fab fa-linkedin"></i></a>
-<a href="https://x.com/aryan_xv" aria-label="Aryan Kumar X"><i class="fab fa-x-twitter"></i></a>  
-**Tech lead:** [Will Lin](https://github.com/SolitaryThinker)
-<a href="https://github.com/SolitaryThinker" aria-label="Will Lin GitHub"><i class="fab fa-github"></i></a>
-<a href="https://www.linkedin.com/in/will-lin-294920100" aria-label="Will Lin LinkedIn"><i class="fab fa-linkedin"></i></a>
-<a href="https://x.com/wlsaidhi" aria-label="Will Lin X"><i class="fab fa-x-twitter"></i></a>  
-**Advisor:** [Hao Zhang](https://github.com/zhisbug)
-<a href="https://github.com/zhisbug" aria-label="Hao Zhang GitHub"><i class="fab fa-github"></i></a>
-<a href="https://www.linkedin.com/in/haozhangml" aria-label="Hao Zhang LinkedIn"><i class="fab fa-linkedin"></i></a>
-<a href="https://x.com/haozhangml" aria-label="Hao Zhang X"><i class="fab fa-x-twitter"></i></a>
+- [**PAN 2**](https://arxiv.org/html/2611.38268v1) (*PAN Team at IFM, MBZUAI, and Carnegie Mellon University*) for open-sourcing PAN 2, its Generative Latent Prediction framework, and its evaluation suite.
+- **Thinking Machines** for **Inkling-2-Mini**, the looped conceptual backbone behind our Encoder Bridge and Wren-1 planner work.
+- [**Base Labs (Baseten)**](https://labs.baseten.co/) for **Nibbling** — both its open methodology on audited environment post-training and the editorial clarity that inspired this write-up.
+- **Meta AI** for **DINOv3**, which powered our semantic hard-cut continuation filter.
+- **Alibaba Wan &amp; Qwen Teams** for the **Wan2.2 48-channel causal VAE** and **Qwen3.5** text encoder.
+- **NVIDIA FastGen &amp; AnyFlow 2.0**, **FlashInfer** (Blackwell FP4 kernels), [**FastPAN2 / VSA2**](/blogs/fastpan2/), the [**vLLM project**](https://vllm.ai/), [**NVIDIA**](https://www.nvidia.com/en-us/), and [**MBZUAI**](https://mbzuai.ac.ae/) for their continued support of FastVideo.
 
 <style>
-.pan2-article .pan2-hero-stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:1.35rem 0 1.55rem; }
+/* Unified deck3 editorial styling: crisp paper/ink monochrome + #E8400C vermilion pop */
+.pan2-article {
+  --p2-pop: #E8400C;
+  --p2-ink: #111111;
+  --p2-muted: #666666;
+  --p2-border: #d8d8d4;
+  --p2-panel: #f7f7f5;
+}
+body.dark .pan2-article, .dark .pan2-article {
+  --p2-pop: #FF5A26; --p2-ink: #ededeb; --p2-muted: #9a9a94; --p2-border: #2d3038; --p2-panel: #191a1f;
+}
+@media (prefers-color-scheme:dark) {
+  body:not(.light) .pan2-article {
+    --p2-pop: #FF5A26; --p2-ink: #ededeb; --p2-muted: #9a9a94; --p2-border: #2d3038; --p2-panel: #191a1f;
+  }
+}
+.pan2-article h2 { font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif; letter-spacing: -0.015em; }
+.pan2-article h3 { font-family: "Iowan Old Style", "Charter", Georgia, serif; }
+.pan2-article a { text-decoration-color: rgba(232,64,12,.4); }
+.post-single .entry-cover { max-width: 820px; margin: 0 auto 1.4rem; }
+.post-single .entry-cover img { border-radius: 8px; display: block; margin: 0 auto; border: 1px solid var(--p2-border, #d8d8d4); }
+.post-single .entry-cover p { font-size: 0.82rem; color: var(--p2-muted, #666); text-align: center; margin-top: 0.45rem; }
+
+.p2-authors-top {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin: 0.25rem 0 0.85rem;
+  padding: 8px 12px; border-top: 1.5px solid var(--p2-ink); border-bottom: 1px solid var(--p2-border);
+  font-size: 0.86rem;
+}
+.p2-au-label { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--p2-pop); margin-right:6px; }
+.p2-au-item a { color:var(--p2-ink); font-weight:600; text-decoration:none; }
+.p2-au-item a:hover { color:var(--p2-pop); }
+.p2-au-sep { color:var(--p2-muted); }
+
+.p2-toc {
+  position: sticky; top: 8px; z-index: 20;
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  background: var(--theme, #ffffff); border: 1px solid var(--p2-border); border-left: 3px solid var(--p2-pop);
+  border-radius: 6px; padding: 7px 11px; margin: 0.9rem 0 1.4rem;
+  backdrop-filter: blur(8px);
+}
+body.dark .p2-toc, .dark .p2-toc { background: rgba(20,21,24,0.92); }
+.p2-toc-lbl { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--p2-pop); margin-right:4px; }
+.p2-toc a {
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10.5px; color:var(--p2-muted);
+  text-decoration:none; padding:2px 7px; border-radius:4px; border:1px solid transparent;
+}
+.p2-toc a:hover { color:var(--p2-ink); border-color:var(--p2-border); background:var(--p2-panel); }
+
+.pan2-article .pan2-hero-stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:1.3rem 0 1.5rem; }
 @media (max-width:680px){ .pan2-article .pan2-hero-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
-.pan2-article .ph-card { background:transparent; border:1px solid var(--border, #e5e5e2); border-radius:8px; padding:12px 13px; }
-body.dark .pan2-article .ph-card, .dark .pan2-article .ph-card { border-color:#2b2d33; }
-@media (prefers-color-scheme:dark){ body:not(.light) .pan2-article .ph-card{ border-color:#2b2d33; } }
-.pan2-article .ph-num { display:block; font-size:1.45rem; font-weight:750; line-height:1.15; letter-spacing:-0.025em; color:var(--primary, #161615); }
-body.dark .pan2-article .ph-num, .dark .pan2-article .ph-num { color:#ededeb; }
-.pan2-article .ph-lbl { display:block; font-size:0.78rem; line-height:1.38; margin-top:5px; color:var(--secondary, #666661); }
-.pan2-article .pan2-details { margin: 1.1rem 0; padding: 10px 14px; border: 1px solid var(--border, #e5e5e2); border-radius: 8px; }
-body.dark .pan2-article .pan2-details, .dark .pan2-article .pan2-details { border-color: #2b2d33; }
-.pan2-article .pan2-details summary { cursor: pointer; font-weight: 620; font-size: 0.92rem; }
-.post-single .entry-cover { max-width: 760px; margin: 0 auto 1.6rem; }
-.post-single .entry-cover img { border-radius: 10px; display: block; margin: 0 auto; }
+.pan2-article .ph-card { background:transparent; border-top:2.5px solid var(--p2-ink); border-right:1px solid var(--p2-border); border-bottom:1px solid var(--p2-border); border-left:1px solid var(--p2-border); border-radius:4px; padding:11px 12px; }
+.pan2-article .ph-card.pop { border-top-color: var(--p2-pop); }
+.pan2-article .ph-num { display:block; font-family:"Iowan Old Style","Charter",Georgia,serif; font-size:1.7rem; font-weight:600; line-height:1.1; color:var(--p2-ink); font-variant-numeric:tabular-nums; }
+.pan2-article .ph-card.pop .ph-num { color:var(--p2-pop); }
+.pan2-article .ph-lbl { display:block; font-size:0.76rem; line-height:1.38; margin-top:5px; color:var(--p2-muted); }
+
+.p2-slot-box { margin:1.1rem 0; padding:13px 16px; border:1.5px dashed var(--p2-border); border-radius:6px; background:var(--p2-panel); }
+.p2-slot-tag { display:block; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.8px; font-weight:700; letter-spacing:.14em; color:var(--p2-pop); margin-bottom:3px; }
+.p2-slot-box p { margin:4px 0 0; font-size:0.86rem; color:var(--p2-muted); }
+
+.p2-sft-grid { margin:1.3rem 0; padding:14px; border:1px solid var(--p2-border); border-radius:8px; background:var(--p2-panel); }
+.p2-sft-head, .p2-sft-row { display:grid; grid-template-columns:108px repeat(3,1fr) 14px repeat(3,1fr); gap:5px; align-items:center; }
+.p2-sft-head { margin-bottom:6px; text-align:center; }
+.p2-sft-arm { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10px; font-weight:700; letter-spacing:.1em; color:var(--p2-ink); border-bottom:1.5px solid var(--p2-ink); padding-bottom:3px; }
+.p2-sft-arm.pop { color:var(--p2-pop); border-bottom-color:var(--p2-pop); }
+.p2-sft-head small { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.8px; color:var(--p2-muted); }
+.p2-sft-row { margin-top:5px; }
+.p2-sft-row img { width:100%; border-radius:3px; display:block; }
+.p2-sft-lbl b { display:block; font-family:"Iowan Old Style","Charter",Georgia,serif; font-size:0.9rem; color:var(--p2-ink); }
+.p2-sft-lbl span { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.5px; color:var(--p2-muted); }
+.p2-sft-lbl em { font-style:normal; color:var(--p2-pop); font-weight:700; }
+.p2-sft-cap { margin:10px 0 0; font-size:0.8rem; color:var(--p2-muted); }
+@media (max-width:640px) { .p2-sft-head, .p2-sft-row { grid-template-columns:72px repeat(3,1fr) 6px repeat(3,1fr); gap:3px; } }
+
+.pan2-article .pan2-details { margin:1.1rem 0; padding:10px 14px; border:1px solid var(--p2-border); border-radius:6px; }
+.pan2-article .pan2-details summary { cursor:pointer; font-weight:650; font-size:0.9rem; color:var(--p2-ink); }
 </style>

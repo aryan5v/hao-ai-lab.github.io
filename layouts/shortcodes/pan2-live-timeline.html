@@ -1,115 +1,123 @@
 <div class="p2live" id="pan2-live-clock">
   <div class="p2l-head">
     <div>
-      <div class="p2l-title">Live Preview Wall-Clock Timeline (1× GB200 · FastVAE-1 0.2.0a2 + NVFP4)</div>
-      <div class="p2l-sub">Single shared wall clock comparing Live Off (3.12 s final) vs Live On (3.25 s final, +3.9% overhead, 0/74 observed final diffs).</div>
+      <div class="p2l-eye">LIVE PREVIEW RACE · ALWAYS-ON SINGLE WALL CLOCK (1× GB200)</div>
+      <div class="p2l-title">What a User Actually Sees While Waiting 3.2 Seconds</div>
     </div>
-    <div class="p2l-ctrls">
-      <button type="button" class="p2l-btn" id="p2l-run">▶ Run 3.4 s Clock</button>
-      <span class="p2l-clk" id="p2l-clk">0.00 s</span>
+    <span class="p2l-clk" id="p2l-clk">0.00 s</span>
+  </div>
+
+  <div class="p2l-cards">
+    <div class="p2l-card">
+      <div class="p2l-chead"><strong>Live Off</strong><span id="p2l-st-off">Waiting (blank screen)…</span></div>
+      <div class="p2l-screen off" id="p2l-scr-off"><span id="p2l-txt-off">Blank until 3.12 s</span></div>
+      <div class="p2l-track"><div class="p2l-bar g" id="p2l-b-off"></div></div>
+    </div>
+    <div class="p2l-card pop">
+      <div class="p2l-chead pop"><strong>Live On (FastVAE-1)</strong><span id="p2l-st-on">Streaming live stages…</span></div>
+      <div class="p2l-screen on" id="p2l-scr-on"><span id="p2l-txt-on">Call 1 preview at ~0.9 s</span></div>
+      <div class="p2l-track"><div class="p2l-bar a" id="p2l-b-on"></div></div>
     </div>
   </div>
 
-  <div class="p2l-rows">
-    <div class="p2l-row">
-      <div class="p2l-lbl"><strong>Live Off</strong><small>blank until final frame</small></div>
-      <div class="p2l-track">
-        <div class="p2l-bar g" id="p2l-b-off"></div>
-        <div class="p2l-mark" style="left:91.8%;" title="Final 704×1248 frame ready at 3.12 s"><span>Final 3.12 s</span></div>
-      </div>
-    </div>
-    <div class="p2l-row">
-      <div class="p2l-lbl accent"><strong>Live On (0.2.0a2)</strong><small>shared CUDA stream</small></div>
-      <div class="p2l-track">
-        <div class="p2l-bar a" id="p2l-b-on"></div>
-        <div class="p2l-mark" style="left:26.5%;" title="First low-res preview (~0.9 s)"><span>Preview ~0.9 s</span></div>
-        <div class="p2l-mark hi" style="left:35.3%;" title="First visible motion at 1.20 s (312×176 @ 24 fps)"><span>Motion 1.2 s</span></div>
-        <div class="p2l-mark" style="left:95.6%;" title="Final 704×1248 frame ready at 3.25 s"><span>Final 3.25 s</span></div>
-      </div>
-    </div>
+  <div class="p2l-stages">
+    <div class="p2l-st" id="p2l-m1"><b>~0.9 s</b><span>First layout preview (312×176)</span></div>
+    <div class="p2l-st" id="p2l-m2"><b>1.2 s</b><span>Full-motion 24 fps stream — judge physics early</span></div>
+    <div class="p2l-st" id="p2l-m3"><b>3.25 s</b><span>Final 704×1248 frame (+3.9% vs 3.12 s, 0/74 diffs)</span></div>
   </div>
-
-  <div class="p2l-status" id="p2l-status">Press <strong>Run 3.4 s Clock</strong> to watch Live Off vs Live On move forward together on one wall clock (no backward jumps; respects reduced motion).</div>
 </div>
 
 <style>
 .p2live {
-  --l-bg: #ffffff; --l-panel: #f7f7f5; --l-border: #e5e5e2;
-  --l-fg: #161615; --l-muted: #5c5c57; --l-accent: #1e5f5a; --l-g: #8c8c86;
-  background: var(--l-bg); border: 1px solid var(--l-border); border-radius: 10px;
-  padding: 15px 16px; margin: 1.3rem 0; color: var(--l-fg);
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif);
+  --l-bg:#ffffff; --l-panel:#f7f7f5; --l-border:#d8d8d4; --l-fg:#111111; --l-muted:#666666; --l-pop:#E8400C; --l-g:#8a8a84;
+  background:var(--l-bg); border:1px solid var(--l-border); border-radius:8px; padding:15px 16px; margin:1.3rem 0;
+  color:var(--l-fg); font-family:var(--font-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
 }
 body.dark .p2live, .dark .p2live {
-  --l-bg: #16171a; --l-panel: #1d1e22; --l-border: #2b2d33;
-  --l-fg: #ededeb; --l-muted: #9a9a94; --l-accent: #4db6ac; --l-g: #6d7078;
+  --l-bg:#141518; --l-panel:#1c1d22; --l-border:#2d3038; --l-fg:#ededeb; --l-muted:#9a9a94; --l-pop:#FF5A26; --l-g:#6d7078;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme:dark) {
   body:not(.light) .p2live {
-    --l-bg: #16171a; --l-panel: #1d1e22; --l-border: #2b2d33;
-    --l-fg: #ededeb; --l-muted: #9a9a94; --l-accent: #4db6ac; --l-g: #6d7078;
+    --l-bg:#141518; --l-panel:#1c1d22; --l-border:#2d3038; --l-fg:#ededeb; --l-muted:#9a9a94; --l-pop:#FF5A26; --l-g:#6d7078;
   }
 }
-.p2l-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-.p2l-title { font-size: 13.5px; font-weight: 650; }
-.p2l-sub { font-size: 11.5px; color: var(--l-muted); margin-top: 2px; }
-.p2l-ctrls { display:flex; align-items:center; gap:8px; }
-.p2l-btn { background: var(--l-fg); color: var(--l-bg); border: 1px solid var(--l-fg); border-radius: 6px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-.p2l-clk { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; color: var(--l-accent); }
-.p2l-rows { display:flex; flex-direction:column; gap:18px; padding: 14px 0 8px; }
-.p2l-row { display:grid; grid-template-columns: 138px 1fr; gap:12px; align-items:center; }
-@media (max-width: 600px) { .p2l-row { grid-template-columns: 1fr; gap: 6px; } }
-.p2l-lbl strong { display:block; font-size: 11.8px; }
-.p2l-lbl.accent strong { color: var(--l-accent); }
-.p2l-lbl small { display:block; font-size: 10.2px; color: var(--l-muted); }
-.p2l-track { position: relative; height: 14px; background: var(--l-panel); border: 1px solid var(--l-border); border-radius: 5px; }
-.p2l-bar { height: 100%; width: 0%; border-radius: 4px; }
-.p2l-bar.g { background: var(--l-g); }
-.p2l-bar.a { background: var(--l-accent); }
-.p2l-mark { position:absolute; top:-4px; bottom:-4px; width: 2px; background: var(--l-fg); opacity: 0.55; }
-.p2l-mark.hi { background: var(--l-accent); opacity: 1; }
-.p2l-mark span { position:absolute; top:-16px; transform:translateX(-50%); white-space:nowrap; font-size:9.8px; font-weight:600; color: var(--l-muted); }
-.p2l-mark.hi span { color: var(--l-accent); }
-.p2l-status { margin-top: 10px; font-size: 11.5px; color: var(--l-muted); border-top: 1px solid var(--l-border); padding-top: 8px; }
+.p2l-head { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.p2l-eye { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.8px; letter-spacing:.14em; color:var(--l-pop); font-weight:700; }
+.p2l-title { font-family:"Iowan Old Style","Charter",Georgia,serif; font-size:1.1rem; font-weight:600; margin-top:2px; }
+.p2l-clk { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:1.15rem; font-weight:700; color:var(--l-pop); font-variant-numeric:tabular-nums; }
+.p2l-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:620px) { .p2l-cards { grid-template-columns:1fr; } }
+.p2l-card { background:var(--l-panel); border:1px solid var(--l-border); border-radius:6px; padding:10px; }
+.p2l-card.pop { border-color:var(--l-pop); }
+.p2l-chead { display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:8px; font-size:11.5px; }
+.p2l-chead.pop strong { color:var(--l-pop); }
+.p2l-chead span { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10px; color:var(--l-muted); }
+.p2l-screen { height:52px; border-radius:5px; border:1px dashed var(--l-border); display:flex; align-items:center; justify-content:center; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:10.5px; color:var(--l-muted); transition:background .25s ease, color .25s ease, border-color .25s ease; }
+.p2l-screen.ready { background:var(--l-fg); color:var(--l-bg); border-style:solid; border-color:var(--l-fg); font-weight:650; }
+.p2l-screen.live-1 { background:rgba(232,64,12,.10); color:var(--l-pop); border-style:solid; border-color:rgba(232,64,12,.45); font-weight:600; }
+.p2l-screen.live-2 { background:rgba(232,64,12,.20); color:var(--l-pop); border-style:solid; border-color:var(--l-pop); font-weight:700; }
+.p2l-screen.live-3 { background:var(--l-pop); color:#fff; border-style:solid; border-color:var(--l-pop); font-weight:700; }
+.p2l-track { height:7px; background:var(--l-bg); border:1px solid var(--l-border); border-radius:4px; overflow:hidden; margin-top:8px; }
+.p2l-bar { height:100%; width:0%; border-radius:3px; }
+.p2l-bar.g { background:var(--l-g); }
+.p2l-bar.a { background:var(--l-pop); }
+.p2l-stages { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:11px; }
+@media (max-width:620px) { .p2l-stages { grid-template-columns:1fr; } }
+.p2l-st { border-top:2px solid var(--l-border); padding-top:6px; font-size:11px; color:var(--l-muted); transition:border-color .2s ease, color .2s ease; }
+.p2l-st b { display:block; font-family:"SF Mono",Menlo,Consolas,monospace; color:var(--l-fg); margin-bottom:2px; }
+.p2l-st.hit { border-top-color:var(--l-pop); color:var(--l-fg); }
+.p2l-st.hit b { color:var(--l-pop); }
 </style>
 
 <script>
 (function(){
-  const btn = document.getElementById('p2l-run');
   const clk = document.getElementById('p2l-clk');
-  const bOff = document.getElementById('p2l-b-off');
-  const bOn = document.getElementById('p2l-b-on');
-  const st = document.getElementById('p2l-status');
-  if (!btn) return;
-  const MAX_T = 3.40;
-  let raf = null, t0 = 0;
+  if (!clk) return;
+  const bOff = document.getElementById('p2l-b-off'), bOn = document.getElementById('p2l-b-on');
+  const sOff = document.getElementById('p2l-scr-off'), sOn = document.getElementById('p2l-scr-on');
+  const tOff = document.getElementById('p2l-txt-off'), tOn = document.getElementById('p2l-txt-on');
+  const stOff = document.getElementById('p2l-st-off'), stOn = document.getElementById('p2l-st-on');
+  const m1 = document.getElementById('p2l-m1'), m2 = document.getElementById('p2l-m2'), m3 = document.getElementById('p2l-m3');
 
-  function renderAt(t) {
-    clk.textContent = `${t.toFixed(2)} s`;
-    bOff.style.width = `${(Math.min(t, 3.12) / MAX_T * 100).toFixed(1)}%`;
-    bOn.style.width  = `${(Math.min(t, 3.25) / MAX_T * 100).toFixed(1)}%`;
-    if (t < 0.90) st.textContent = '0.00–0.90 s: Denoising call 1 running on both arms...';
-    else if (t < 1.20) st.textContent = '~0.90 s: First low-res preview (312×176) appears on Live On while Live Off is still blank.';
-    else if (t < 3.12) st.textContent = '1.20 s: First visible 24 fps motion streaming on Live On via the shared CUDA stream; Live Off still waiting.';
-    else if (t < 3.25) st.textContent = '3.12 s: Live Off finishes final 704×1248 frame; Live On finishes 130 ms later (+3.9%).';
-    else st.textContent = '3.25 s: Both final 704×1248 frames complete (0/74 observed final diffs across paired runs; 0 allocator flushes across 148-clip soaks).';
+  const RUN_T = 3.40, HOLD_T = 1.60, CYCLE = RUN_T + HOLD_T;
+
+  function render(t) {
+    const tc = Math.min(t, RUN_T);
+    clk.textContent = `${tc.toFixed(2)} s`;
+    bOff.style.width = `${(Math.min(tc, 3.12) / RUN_T * 100).toFixed(1)}%`;
+    bOn.style.width  = `${(Math.min(tc, 3.25) / RUN_T * 100).toFixed(1)}%`;
+
+    if (tc < 3.12) {
+      sOff.className = 'p2l-screen off'; tOff.textContent = 'Blank screen (still waiting…)'; stOff.textContent = 'Denoising…';
+    } else {
+      sOff.className = 'p2l-screen ready'; tOff.textContent = 'Final 704×1248 frame ready ✓'; stOff.textContent = 'Done (3.12 s)';
+    }
+
+    if (tc < 0.90) {
+      sOn.className = 'p2l-screen on'; tOn.textContent = 'Call 1 running…'; stOn.textContent = 'Starting…';
+    } else if (tc < 1.20) {
+      sOn.className = 'p2l-screen live-1'; tOn.textContent = 'Stage 1 · Scene layout visible (312×176)'; stOn.textContent = 'First preview';
+    } else if (tc < 3.25) {
+      sOn.className = 'p2l-screen live-2'; tOn.textContent = 'Stage 2 · Live 24 fps motion streaming ▶'; stOn.textContent = 'Motion at 1.2 s';
+    } else {
+      sOn.className = 'p2l-screen live-3'; tOn.textContent = 'Stage 3 · Final 704×1248 frame ready ✓'; stOn.textContent = 'Done (3.25 s)';
+    }
+
+    m1.classList.toggle('hit', tc >= 0.90);
+    m2.classList.toggle('hit', tc >= 1.20);
+    m3.classList.toggle('hit', tc >= 3.25);
   }
 
-  btn.addEventListener('click', () => {
-    if (raf) cancelAnimationFrame(raf);
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      renderAt(MAX_T);
-      return;
-    }
-    t0 = performance.now();
-    btn.textContent = 'Running…';
-    function tick(now) {
-      const t = Math.min(MAX_T, (now - t0) / 1000);
-      renderAt(t);
-      if (t < MAX_T) raf = requestAnimationFrame(tick);
-      else btn.textContent = '↻ Replay 3.4 s Clock';
-    }
-    raf = requestAnimationFrame(tick);
-  });
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    render(RUN_T);
+    return;
+  }
+  const t0 = performance.now();
+  function loop(now) {
+    const dt = ((now - t0) / 1000) % CYCLE;
+    render(dt);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315" role="img" aria-labelledby="t d">
+<title id="t">Physics-IQ Verified and MSE benchmark comparison</title>
+<desc id="d">Seed-42 fixed-plan Physics-IQ benchmark across 198 clips. 4-step 11.66 GB PAN2-Flash NVFP4 scores 42.57 Verified (+0.70 over 8-step FastPAN2 at 41.87) and cuts pixel MSE from 0.00493 to 0.00464.</desc>
+<style>
+  :root {
+    --iso-surface: #ffffff;
+    --iso-ink: #111111;
+    --iso-muted: #666666;
+    --iso-top: #ffffff;
+    --iso-left: #f5f5f3;
+    --iso-right: #e8e8e5;
+    --iso-edge: #222222;
+    --iso-etch: #c5c5c0;
+    --iso-grid: #ecece8;
+    --iso-accent: #E8400C;
+    --iso-acc-top: #fff2ed;
+    --iso-acc-left: #fde0d6;
+    --iso-acc-right: #fac5b3;
+    --iso-acc-edge: #E8400C;
+    --iso-leader: #999992;
+    --iso-bar-base: #d4d4cf;
+    --iso-bar-mid: #555552;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --iso-surface: #121316;
+      --iso-ink: #ededeb;
+      --iso-muted: #9e9e98;
+      --iso-top: #26282f;
+      --iso-left: #1e2026;
+      --iso-right: #17181d;
+      --iso-edge: #7c808b;
+      --iso-etch: #414550;
+      --iso-grid: #23252c;
+      --iso-accent: #FF5A26;
+      --iso-acc-top: #382019;
+      --iso-acc-left: #2c1913;
+      --iso-acc-right: #22120d;
+      --iso-acc-edge: #FF5A26;
+      --iso-leader: #666974;
+      --iso-bar-base: #3a3d46;
+      --iso-bar-mid: #9a9da6;
+    }
+  }
+  .f-top   { fill: var(--iso-top); stroke: var(--iso-edge); stroke-width: 1.05; stroke-linejoin: round; }
+  .f-left  { fill: var(--iso-left); stroke: none; }
+  .f-right { fill: var(--iso-right); stroke: none; }
+  .f-edge  { fill: none; stroke: var(--iso-edge); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+  .f-etch  { fill: none; stroke: var(--iso-etch); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+  .f-etch-fill { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 0.9; stroke-linejoin: round; }
+  .f-dash  { fill: none; stroke: var(--iso-edge); stroke-width: 0.95; stroke-dasharray: 3.5 3; stroke-linecap: round; }
+
+  .a-top   { fill: var(--iso-acc-top); stroke: var(--iso-acc-edge); stroke-width: 1.15; stroke-linejoin: round; }
+  .a-left  { fill: var(--iso-acc-left); stroke: none; }
+  .a-right { fill: var(--iso-acc-right); stroke: none; }
+  .a-edge  { fill: none; stroke: var(--iso-acc-edge); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+  .a-etch  { fill: none; stroke: var(--iso-acc-edge); stroke-width: 0.85; stroke-opacity: 0.55; stroke-linecap: round; }
+  .a-bus   { fill: none; stroke: var(--iso-acc-edge); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+
+  .bus     { fill: none; stroke: var(--iso-edge); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .leader  { fill: none; stroke: var(--iso-leader); stroke-width: 0.9; stroke-dasharray: 2.5 2.5; }
+  .anchor  { fill: var(--iso-surface); stroke: var(--iso-edge); stroke-width: 1.05; }
+  .anchor-a{ fill: var(--iso-surface); stroke: var(--iso-acc-edge); stroke-width: 1.15; }
+  .grid    { stroke: var(--iso-grid); stroke-width: 1; }
+  .axis    { stroke: var(--iso-edge); stroke-width: 1.05; }
+  .panel-box { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 1; }
+
+  .bar-base { fill: var(--iso-bar-base); }
+  .bar-mid  { fill: var(--iso-bar-mid); }
+  .bar-pop  { fill: var(--iso-accent); }
+  .bar-ink  { fill: var(--iso-ink); }
+
+  text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif; }
+  .t-eyebrow { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .t-title   { fill: var(--iso-ink); font-family: "Iowan Old Style", "Charter", Georgia, serif; font-size: 16px; font-weight: 600; }
+  .t-sub     { fill: var(--iso-muted); font-size: 10.5px; }
+  .t-name    { fill: var(--iso-ink); font-size: 11px; font-weight: 650; }
+  .t-name-a  { fill: var(--iso-accent); font-size: 11px; font-weight: 650; }
+  .t-val     { fill: var(--iso-muted); font-size: 9.8px; }
+  .t-mono    { fill: var(--iso-ink); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; }
+  .t-mono-a  { fill: var(--iso-accent); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  .t-mono-m  { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.2px; }
+</style>
+  <text class="t-eyebrow" x="18" y="18">PHYSICS-IQ · 198 VIDEOS · SEED-42 FIXED-PLAN</text>
+  <text class="t-title" x="18" y="38">Half the Calls, 5.8× Smaller DiT, Higher Physics-IQ Than FastPAN2</text>
+
+  <text class="t-mono" x="188" y="72">Physics-IQ Verified (higher is better ↑)</text>
+  <text class="t-mono" x="540" y="72">Pixel MSE (lower is better ↓)</text>
+
+  <line class="axis" x1="188" x2="188" y1="84" y2="278"/>
+  <line class="f-dash" x1="311.36" x2="311.36" y1="84" y2="278" opacity="0.5"/>
+  <line class="axis" x1="540" x2="540" y1="84" y2="278"/>
+
+  
+    <text class="t-name" x="178" y="106" text-anchor="end">PAN 2 + LoRA SFT (50s)</text>
+    <rect class="bar-mid" x="188" y="94" width="199.22" height="17" rx="2"/>
+    <text class="t-mono" x="393.22" y="106">44.25</text>
+
+    <rect class="bar-mid" x="540" y="94" width="60.52" height="17" rx="2"/>
+    <text class="t-mono" x="606.52" y="106">0.00389</text>
+    <text class="t-name" x="178" y="144" text-anchor="end">Base PAN 2 (50s)</text>
+    <rect class="bar-base" x="188" y="132" width="183.6" height="17" rx="2"/>
+    <text class="t-mono" x="377.6" y="144">43.76</text>
+
+    <rect class="bar-base" x="540" y="132" width="95.2" height="17" rx="2"/>
+    <text class="t-mono" x="641.2" y="144">0.00440</text>
+    <text class="t-name" x="178" y="182" text-anchor="end">FastPAN2 (8s, 29.2B)</text>
+    <rect class="bar-base" x="188" y="170" width="123.36" height="17" rx="2"/>
+    <text class="t-mono" x="317.36" y="182">41.87</text>
+
+    <rect class="bar-base" x="540" y="170" width="131.24" height="17" rx="2"/>
+    <text class="t-mono" x="677.24" y="182">0.00493</text>
+    <text class="t-name" x="178" y="220" text-anchor="end">PAN2-Flash BF16 (4s)</text>
+    <rect class="bar-mid" x="188" y="208" width="137.06" height="17" rx="2"/>
+    <text class="t-mono" x="331.06" y="220">42.30</text>
+
+    <rect class="bar-mid" x="540" y="208" width="118.32" height="17" rx="2"/>
+    <text class="t-mono" x="664.32" y="220">0.00474</text>
+    <text class="t-name-a" x="178" y="258" text-anchor="end">PAN2-Flash NVFP4 (4s)</text>
+    <rect class="bar-pop" x="188" y="246" width="145.67" height="17" rx="2"/>
+    <text class="t-mono-a" x="339.67" y="258">42.57</text>
+
+    <rect class="bar-pop" x="540" y="246" width="111.52" height="17" rx="2"/>
+    <text class="t-mono-a" x="657.52" y="258">0.00464</text>
+
+  <text class="t-mono-m" x="188" y="295">38</text>
+  <text class="t-mono-m" x="311.36" y="295" text-anchor="middle">FastPAN2 (41.87)</text>
+  <text class="t-mono-m" x="443" y="295" text-anchor="end">46</text>
+  <text class="t-val" x="18" y="310">VBench native12 (7-dim): Flash BF16 75.01 · NVFP4 74.90 (−29.7 GiB/GPU) · PLE (160 clips): BF16 0.4158 vs NVFP4 0.4144 (within 0.0014).</text>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325" role="img" aria-labelledby="t d">
+<title id="t">4x GB200 end-to-end latency and NVFP4 stage breakdown</title>
+<desc id="d">Combined 4x GB200 latency comparison (FastPAN2 vs PAN2-Flash BF16 and NVFP4 across 5s, 10s, and 15s clips) alongside exact NVFP4 stage breakdown (DiT, 4-GPU parallel Wan2.2 VAE, compiled Qwen3.5, hoisted refiner and pinned C2C D2H).</desc>
+<style>
+  :root {
+    --iso-surface: #ffffff;
+    --iso-ink: #111111;
+    --iso-muted: #666666;
+    --iso-top: #ffffff;
+    --iso-left: #f5f5f3;
+    --iso-right: #e8e8e5;
+    --iso-edge: #222222;
+    --iso-etch: #c5c5c0;
+    --iso-grid: #ecece8;
+    --iso-accent: #E8400C;
+    --iso-acc-top: #fff2ed;
+    --iso-acc-left: #fde0d6;
+    --iso-acc-right: #fac5b3;
+    --iso-acc-edge: #E8400C;
+    --iso-leader: #999992;
+    --iso-bar-base: #d4d4cf;
+    --iso-bar-mid: #555552;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --iso-surface: #121316;
+      --iso-ink: #ededeb;
+      --iso-muted: #9e9e98;
+      --iso-top: #26282f;
+      --iso-left: #1e2026;
+      --iso-right: #17181d;
+      --iso-edge: #7c808b;
+      --iso-etch: #414550;
+      --iso-grid: #23252c;
+      --iso-accent: #FF5A26;
+      --iso-acc-top: #382019;
+      --iso-acc-left: #2c1913;
+      --iso-acc-right: #22120d;
+      --iso-acc-edge: #FF5A26;
+      --iso-leader: #666974;
+      --iso-bar-base: #3a3d46;
+      --iso-bar-mid: #9a9da6;
+    }
+  }
+  .f-top   { fill: var(--iso-top); stroke: var(--iso-edge); stroke-width: 1.05; stroke-linejoin: round; }
+  .f-left  { fill: var(--iso-left); stroke: none; }
+  .f-right { fill: var(--iso-right); stroke: none; }
+  .f-edge  { fill: none; stroke: var(--iso-edge); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+  .f-etch  { fill: none; stroke: var(--iso-etch); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+  .f-etch-fill { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 0.9; stroke-linejoin: round; }
+  .f-dash  { fill: none; stroke: var(--iso-edge); stroke-width: 0.95; stroke-dasharray: 3.5 3; stroke-linecap: round; }
+
+  .a-top   { fill: var(--iso-acc-top); stroke: var(--iso-acc-edge); stroke-width: 1.15; stroke-linejoin: round; }
+  .a-left  { fill: var(--iso-acc-left); stroke: none; }
+  .a-right { fill: var(--iso-acc-right); stroke: none; }
+  .a-edge  { fill: none; stroke: var(--iso-acc-edge); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+  .a-etch  { fill: none; stroke: var(--iso-acc-edge); stroke-width: 0.85; stroke-opacity: 0.55; stroke-linecap: round; }
+  .a-bus   { fill: none; stroke: var(--iso-acc-edge); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+
+  .bus     { fill: none; stroke: var(--iso-edge); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .leader  { fill: none; stroke: var(--iso-leader); stroke-width: 0.9; stroke-dasharray: 2.5 2.5; }
+  .anchor  { fill: var(--iso-surface); stroke: var(--iso-edge); stroke-width: 1.05; }
+  .anchor-a{ fill: var(--iso-surface); stroke: var(--iso-acc-edge); stroke-width: 1.15; }
+  .grid    { stroke: var(--iso-grid); stroke-width: 1; }
+  .axis    { stroke: var(--iso-edge); stroke-width: 1.05; }
+  .panel-box { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 1; }
+
+  .bar-base { fill: var(--iso-bar-base); }
+  .bar-mid  { fill: var(--iso-bar-mid); }
+  .bar-pop  { fill: var(--iso-accent); }
+  .bar-ink  { fill: var(--iso-ink); }
+
+  text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif; }
+  .t-eyebrow { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .t-title   { fill: var(--iso-ink); font-family: "Iowan Old Style", "Charter", Georgia, serif; font-size: 16px; font-weight: 600; }
+  .t-sub     { fill: var(--iso-muted); font-size: 10.5px; }
+  .t-name    { fill: var(--iso-ink); font-size: 11px; font-weight: 650; }
+  .t-name-a  { fill: var(--iso-accent); font-size: 11px; font-weight: 650; }
+  .t-val     { fill: var(--iso-muted); font-size: 9.8px; }
+  .t-mono    { fill: var(--iso-ink); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; }
+  .t-mono-a  { fill: var(--iso-accent); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  .t-mono-m  { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.2px; }
+</style>
+  <text class="t-eyebrow" x="18" y="18">4× GB200 SERVING · 704×1248 @ 24 FPS · 54 dB AGREEMENT</text>
+  <text class="t-title" x="18" y="38">3.5× Real Time End-to-End, With Every Millisecond Accounted For</text>
+
+  <!-- Left legend -->
+  <text class="t-mono" x="24" y="66">A · End-to-End Speed (vs FastPAN2)</text>
+  <rect class="bar-base" x="24"  y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="37"  y="83">FastPAN2 (8s)</text>
+  <rect class="bar-mid"  x="122" y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="135" y="83">Flash BF16</text>
+  <rect class="bar-pop"  x="208" y="75" width="9" height="9" rx="1.5"/><text class="t-name-a" x="221" y="83">Flash NVFP4</text>
+  <line class="axis" x1="72" x2="72" y1="96" y2="288"/>
+  
+    <text class="t-name"   x="62" y="120" text-anchor="end">5 s</text>
+    <text class="t-mono-a" x="62" y="134" text-anchor="end">2.06×</text>
+    <rect class="bar-base" x="72" y="104"      width="85.55" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="162.55" y="113.5">2.95s</text>
+    <rect class="bar-mid"  x="72" y="119" width="44.95" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="121.95" y="128.5">1.55s</text>
+    <rect class="bar-pop"  x="72" y="134" width="41.47" height="12" rx="1.5"/>
+    <text class="t-mono-a" x="118.47" y="143.5">1.43s</text>
+    <text class="t-name"   x="62" y="186" text-anchor="end">10 s</text>
+    <text class="t-mono-a" x="62" y="200" text-anchor="end">1.88×</text>
+    <rect class="bar-base" x="72" y="170"      width="156.31" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="233.31" y="179.5">5.39s</text>
+    <rect class="bar-mid"  x="72" y="185" width="97.73" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="174.73" y="194.5">3.37s</text>
+    <rect class="bar-pop"  x="72" y="200" width="82.94" height="12" rx="1.5"/>
+    <text class="t-mono-a" x="159.94" y="209.5">2.86s</text>
+    <text class="t-name"   x="62" y="252" text-anchor="end">15 s</text>
+    <text class="t-mono-a" x="62" y="266" text-anchor="end">1.72×</text>
+    <rect class="bar-base" x="72" y="236"      width="237.8" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="314.8" y="245.5">8.20s</text>
+    <rect class="bar-mid"  x="72" y="251" width="161.82" height="12" rx="1.5"/>
+    <text class="t-mono-m" x="238.82" y="260.5">5.58s</text>
+    <rect class="bar-pop"  x="72" y="266" width="138.62" height="12" rx="1.5"/>
+    <text class="t-mono-a" x="215.62" y="275.5">4.78s</text>
+
+  <line class="grid" x1="414" x2="414" y1="54" y2="296"/>
+
+  <!-- Right legend -->
+  <text class="t-mono" x="434" y="66">B · Flash NVFP4 Stage Breakdown</text>
+  <rect class="bar-pop"  x="434" y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="447" y="83">DiT (4s)</text>
+  <rect class="bar-ink"  x="504" y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="517" y="83">4-GPU VAE</text>
+  <rect class="bar-mid"  x="588" y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="601" y="83">Qwen</text>
+  <rect class="bar-base" x="646" y="75" width="9" height="9" rx="1.5"/><text class="t-val" x="659" y="83">Ref+D2H</text>
+  <line class="axis" x1="468" x2="468" y1="96" y2="288"/>
+  
+    <text class="t-name" x="458" y="130" text-anchor="end">5 s</text>
+    <rect class="bar-pop"  x="468"     y="116" width="46.51"  height="20" rx="1.5"/>
+    <rect class="bar-ink"  x="514.51" y="116" width="8.4"  height="20"/>
+    <rect class="bar-mid"  x="522.91" y="116" width="6.64"  height="20"/>
+    <rect class="bar-base" x="529.56" y="116" width="1.89" height="20" rx="1.5"/>
+    <text class="t-mono-a" x="538.45" y="129.5">1.43s</text>
+    <text class="t-name" x="458" y="196" text-anchor="end">10 s</text>
+    <rect class="bar-pop"  x="468"     y="182" width="99.13"  height="20" rx="1.5"/>
+    <rect class="bar-ink"  x="567.13" y="182" width="17.12"  height="20"/>
+    <rect class="bar-mid"  x="584.25" y="182" width="6.82"  height="20"/>
+    <rect class="bar-base" x="591.07" y="182" width="3.48" height="20" rx="1.5"/>
+    <text class="t-mono-a" x="601.54" y="195.5">2.86s</text>
+    <text class="t-name" x="458" y="262" text-anchor="end">15 s</text>
+    <rect class="bar-pop"  x="468"     y="248" width="173.01"  height="20" rx="1.5"/>
+    <rect class="bar-ink"  x="641.01" y="248" width="25.83"  height="20"/>
+    <rect class="bar-mid"  x="666.84" y="248" width="6.82"  height="20"/>
+    <rect class="bar-base" x="673.66" y="248" width="5.06" height="20" rx="1.5"/>
+    <text class="t-mono-a" x="685.72" y="261.5">4.78s</text>
+
+  <text class="t-val" x="18" y="314">Base PAN 2 (100 fwd) on the same 4× GB200 node: 56.25 s (5 s) / 161.83 s (10 s) / 320.79 s (15 s) → Flash NVFP4 is 39–67× faster at −43 GB VRAM/GPU.</text>
+</svg>

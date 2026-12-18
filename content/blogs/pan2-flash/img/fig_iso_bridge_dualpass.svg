@@ -1,39 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="t d">
-<title id="t">Isometric drawing of one resident Inkling backbone used twice with the 261M Encoder Bridge</title>
-<desc id="d">Isometric technical drawing showing Inkling-2-Mini used twice: Pass 1 runs with planning LoRA attached to generate scene plan W; Pass 2 detaches LoRA with a fresh KV cache and taps four frozen layers (-31, -19, -7, -1) into a character-interval span aligner and 8-layer 261M bridge (0.52 GB) feeding PAN2-Flash's frozen refiner, saving 15.35 GB versus Qwen3.5 9B.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="327" viewBox="0 0 760 327" role="img" aria-labelledby="t d">
+<title id="t">One resident backbone used twice with the 261M Encoder Bridge</title>
+<desc id="d">Animated isometric diagram of one resident Inkling/Wren backbone: Pass 1 docks the planner LoRA to emit scene plan W; Pass 2 lifts LoRA off with cleared KV cache and sends four frozen layers through span alignment and a 0.52 GB bridge into the frozen refiner.</desc>
 <style>
   :root {
     --iso-surface: #ffffff;
-    --iso-ink: #161615;
-    --iso-muted: #5c5c57;
+    --iso-ink: #111111;
+    --iso-muted: #666666;
     --iso-top: #ffffff;
-    --iso-left: #f4f4f1;
-    --iso-right: #e8e8e4;
-    --iso-edge: #4e4e49;
-    --iso-etch: #bfbfb8;
-    --iso-accent: #1e5f5a;
-    --iso-acc-top: #eaf4f3;
-    --iso-acc-left: #d5eae8;
-    --iso-acc-right: #b8dad6;
-    --iso-acc-edge: #1e5f5a;
-    --iso-leader: #9a9a93;
+    --iso-left: #f5f5f3;
+    --iso-right: #e8e8e5;
+    --iso-edge: #222222;
+    --iso-etch: #c5c5c0;
+    --iso-grid: #ecece8;
+    --iso-accent: #E8400C;
+    --iso-acc-top: #fff2ed;
+    --iso-acc-left: #fde0d6;
+    --iso-acc-right: #fac5b3;
+    --iso-acc-edge: #E8400C;
+    --iso-leader: #999992;
+    --iso-bar-base: #d4d4cf;
+    --iso-bar-mid: #555552;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --iso-surface: #141517;
+      --iso-surface: #121316;
       --iso-ink: #ededeb;
       --iso-muted: #9e9e98;
-      --iso-top: #282b32;
-      --iso-left: #202329;
-      --iso-right: #181a1f;
-      --iso-edge: #7b7f89;
-      --iso-etch: #434752;
-      --iso-accent: #4db6ac;
-      --iso-acc-top: #213a38;
-      --iso-acc-left: #192f2d;
-      --iso-acc-right: #122322;
-      --iso-acc-edge: #4db6ac;
-      --iso-leader: #5c606a;
+      --iso-top: #26282f;
+      --iso-left: #1e2026;
+      --iso-right: #17181d;
+      --iso-edge: #7c808b;
+      --iso-etch: #414550;
+      --iso-grid: #23252c;
+      --iso-accent: #FF5A26;
+      --iso-acc-top: #382019;
+      --iso-acc-left: #2c1913;
+      --iso-acc-right: #22120d;
+      --iso-acc-edge: #FF5A26;
+      --iso-leader: #666974;
+      --iso-bar-base: #3a3d46;
+      --iso-bar-mid: #9a9da6;
     }
   }
   .f-top   { fill: var(--iso-top); stroke: var(--iso-edge); stroke-width: 1.05; stroke-linejoin: round; }
@@ -42,7 +48,7 @@
   .f-edge  { fill: none; stroke: var(--iso-edge); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
   .f-etch  { fill: none; stroke: var(--iso-etch); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
   .f-etch-fill { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 0.9; stroke-linejoin: round; }
-  .f-dash  { fill: none; stroke: var(--iso-edge); stroke-width: 1.0; stroke-dasharray: 3.5 3; stroke-linecap: round; }
+  .f-dash  { fill: none; stroke: var(--iso-edge); stroke-width: 0.95; stroke-dasharray: 3.5 3; stroke-linecap: round; }
 
   .a-top   { fill: var(--iso-acc-top); stroke: var(--iso-acc-edge); stroke-width: 1.15; stroke-linejoin: round; }
   .a-left  { fill: var(--iso-acc-left); stroke: none; }
@@ -51,68 +57,89 @@
   .a-etch  { fill: none; stroke: var(--iso-acc-edge); stroke-width: 0.85; stroke-opacity: 0.55; stroke-linecap: round; }
   .a-bus   { fill: none; stroke: var(--iso-acc-edge); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
 
-  .bus     { fill: none; stroke: var(--iso-edge); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+  .bus     { fill: none; stroke: var(--iso-edge); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
   .leader  { fill: none; stroke: var(--iso-leader); stroke-width: 0.9; stroke-dasharray: 2.5 2.5; }
   .anchor  { fill: var(--iso-surface); stroke: var(--iso-edge); stroke-width: 1.05; }
   .anchor-a{ fill: var(--iso-surface); stroke: var(--iso-acc-edge); stroke-width: 1.15; }
+  .grid    { stroke: var(--iso-grid); stroke-width: 1; }
+  .axis    { stroke: var(--iso-edge); stroke-width: 1.05; }
+  .panel-box { fill: var(--iso-left); stroke: var(--iso-etch); stroke-width: 1; }
 
-  text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; }
-  .t-title { fill: var(--iso-ink); font-size: 13px; font-weight: 650; }
-  .t-sub   { fill: var(--iso-muted); font-size: 10.5px; }
-  .t-name  { fill: var(--iso-ink); font-size: 10.8px; font-weight: 650; }
-  .t-name-a{ fill: var(--iso-accent); font-size: 10.8px; font-weight: 650; }
-  .t-val   { fill: var(--iso-muted); font-size: 9.7px; }
+  .bar-base { fill: var(--iso-bar-base); }
+  .bar-mid  { fill: var(--iso-bar-mid); }
+  .bar-pop  { fill: var(--iso-accent); }
+  .bar-ink  { fill: var(--iso-ink); }
+
+  text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif; }
+  .t-eyebrow { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .t-title   { fill: var(--iso-ink); font-family: "Iowan Old Style", "Charter", Georgia, serif; font-size: 16px; font-weight: 600; }
+  .t-sub     { fill: var(--iso-muted); font-size: 10.5px; }
+  .t-name    { fill: var(--iso-ink); font-size: 11px; font-weight: 650; }
+  .t-name-a  { fill: var(--iso-accent); font-size: 11px; font-weight: 650; }
+  .t-val     { fill: var(--iso-muted); font-size: 9.8px; }
+  .t-mono    { fill: var(--iso-ink); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; }
+  .t-mono-a  { fill: var(--iso-accent); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  .t-mono-m  { fill: var(--iso-muted); font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.2px; }
 </style>
-  <text class="t-title" x="18" y="24">Encoder Bridge: One Resident Backbone Used Twice (Plan, Then Encode)</text>
-  <text class="t-sub" x="18" y="40">4 frozen layer taps (−31, −19, −7, −1) → span alignment → 0.52 GB bridge (−15.35 GB vs Qwen3.5 9B)</text>
+<style>
+  @keyframes isoLoraCycle {
+    0%, 35%   { transform: translateY(8.33px); opacity: 1; }
+    50%, 88%  { transform: translateY(0px); opacity: 0.48; }
+    100%      { transform: translateY(8.33px); opacity: 1; }
+  }
+  .lora-float { animation: isoLoraCycle 4.8s cubic-bezier(.2,.8,.2,1) infinite; }
+  @media (prefers-reduced-motion: reduce) { .lora-float { animation: none; transform: translateY(0px); opacity: 0.85; } }
+</style>
+  <text class="t-eyebrow" x="18" y="18">ENCODER BRIDGE · −15.35 GB WEIGHTS</text>
+  <text class="t-title" x="18" y="38">One Resident Backbone Used Twice: Plan, Then Encode</text>
 
-  <path class="a-bus" d="M182.44 219.57L193.97 226.23L283.38 174.62L303.57 186.27M171.62 221.66L187.48 230.81L279.06 177.95L294.92 187.1M160.81 223.74L181 235.39L274.73 181.28L286.27 187.94M149.99 225.82L174.51 239.97L270.4 184.61L277.61 188.77"/>
-  <path class="a-bus" d="M354.04 227.07L385.77 245.38L460.76 202.09"/>
-  <path class="bus"   d="M529.97 238.72L558.82 255.37L638.13 209.58"/>
-  <path class="f-left" d="M613.86 239.56L614 240.17L614.41 240.73L615.06 241.22L661.2 267.86L662.05 268.24L663.03 268.47L664.09 268.55L664.09 238.58L663.03 238.5L662.05 238.26L661.2 237.89L615.06 211.25L614.41 210.76L614 210.19L613.86 209.58Z"/>
-  <path class="f-right" d="M664.09 268.55L665.14 268.47L666.13 268.24L666.97 267.86L713.12 241.22L713.76 240.73L714.17 240.17L714.31 239.56L714.31 209.58L714.17 210.19L713.76 210.76L713.12 211.25L666.97 237.89L666.13 238.26L665.14 238.5L664.09 238.58Z"/>
-  <path class="f-edge" d="M613.86 239.56L614 240.17L614.41 240.73L615.06 241.22L661.2 267.86L662.05 268.24L663.03 268.47L664.09 268.55L665.14 268.47L666.13 268.24L666.97 267.86L713.12 241.22L713.76 240.73L714.17 240.17L714.31 239.56M613.86 239.56L613.86 209.58M664.09 268.55L664.09 238.58M714.31 239.56L714.31 209.58"/>
-  <path class="f-top" d="M613.86 209.58L614 210.19L614.41 210.76L615.06 211.25L661.2 237.89L662.05 238.26L663.03 238.5L664.09 238.58L665.14 238.5L666.13 238.26L666.97 237.89L713.12 211.25L713.76 210.76L714.17 210.19L714.31 209.58L714.17 208.97L713.76 208.41L713.12 207.92L666.97 181.28L666.13 180.9L665.14 180.67L664.09 180.59L663.03 180.67L662.05 180.9L661.2 181.28L615.06 207.92L614.41 208.41L614 208.97L613.86 209.58Z"/>
-  <path class="f-etch" d="M619.38 237.06L619.38 220.41M630.2 243.3L630.2 226.65M641.01 249.55L641.01 232.9M651.83 255.79L651.83 239.14"/>
-  <path class="a-left" d="M432.16 231.23L432.3 231.84L432.71 232.41L433.36 232.9L496.81 269.53L497.65 269.9L498.64 270.14L499.69 270.22L499.69 233.58L498.64 233.5L497.65 233.27L496.81 232.9L433.36 196.26L432.71 195.77L432.3 195.21L432.16 194.6Z"/>
-  <path class="a-right" d="M499.69 270.22L500.75 270.14L501.73 269.9L502.58 269.53L557.37 237.89L558.02 237.4L558.43 236.83L558.57 236.23L558.57 199.59L558.43 200.2L558.02 200.77L557.37 201.26L502.58 232.9L501.73 233.27L500.75 233.5L499.69 233.58Z"/>
-  <path class="a-edge" d="M432.16 231.23L432.3 231.84L432.71 232.41L433.36 232.9L496.81 269.53L497.65 269.9L498.64 270.14L499.69 270.22L500.75 270.14L501.73 269.9L502.58 269.53L557.37 237.89L558.02 237.4L558.43 236.83L558.57 236.23M432.16 231.23L432.16 194.6M499.69 270.22L499.69 233.58M558.57 236.23L558.57 199.59"/>
-  <path class="a-top" d="M432.16 194.6L432.3 195.21L432.71 195.77L433.36 196.26L496.81 232.9L497.65 233.27L498.64 233.5L499.69 233.58L500.75 233.5L501.73 233.27L502.58 232.9L557.37 201.26L558.02 200.77L558.43 200.2L558.57 199.59L558.43 198.98L558.02 198.41L557.37 197.93L493.92 161.29L493.08 160.92L492.09 160.68L491.04 160.6L489.98 160.68L489 160.92L488.15 161.29L433.36 192.93L432.71 193.42L432.3 193.99L432.16 194.6Z"/>
-  <path class="a-etch" d="M436.24 227.9L436.24 204.59M443.88 232.31L443.88 209M451.53 236.73L451.53 213.41M459.17 241.14L459.17 217.83M466.81 245.55L466.81 222.24M474.45 249.96L474.45 226.65M482.1 254.38L482.1 231.06M489.74 258.79L489.74 235.48"/>
-  <path class="f-left" d="M264.88 217.91L265.02 218.52L265.43 219.09L266.08 219.57L323.76 252.88L324.6 253.25L325.59 253.49L326.64 253.57L326.64 230.25L325.59 230.17L324.6 229.94L323.76 229.56L266.08 196.26L265.43 195.77L265.02 195.21L264.88 194.6Z"/>
-  <path class="f-right" d="M326.64 253.57L327.7 253.49L328.68 253.25L329.53 252.88L378.56 224.57L379.21 224.08L379.61 223.51L379.75 222.9L379.75 199.59L379.61 200.2L379.21 200.77L378.56 201.26L329.53 229.56L328.68 229.94L327.7 230.17L326.64 230.25Z"/>
-  <path class="f-edge" d="M264.88 217.91L265.02 218.52L265.43 219.09L266.08 219.57L323.76 252.88L324.6 253.25L325.59 253.49L326.64 253.57L327.7 253.49L328.68 253.25L329.53 252.88L378.56 224.57L379.21 224.08L379.61 223.51L379.75 222.9M264.88 217.91L264.88 194.6M326.64 253.57L326.64 230.25M379.75 222.9L379.75 199.59"/>
-  <path class="f-top" d="M264.88 194.6L265.02 195.21L265.43 195.77L266.08 196.26L323.76 229.56L324.6 229.94L325.59 230.17L326.64 230.25L327.7 230.17L328.68 229.94L329.53 229.56L378.56 201.26L379.21 200.77L379.61 200.2L379.75 199.59L379.61 198.98L379.21 198.41L378.56 197.93L320.88 164.62L320.03 164.25L319.05 164.01L317.99 163.93L316.94 164.01L315.95 164.25L315.11 164.62L266.08 192.93L265.43 193.42L265.02 193.99L264.88 194.6Z"/>
-  <path class="f-etch-fill" d="M316.55 172.12L335.3 182.94L320.88 191.27L302.13 180.44ZM338.18 184.61L351.16 192.1L336.74 200.42L323.76 192.93Z"/>
-  <path class="a-top" d="M294.92 184.61L329.53 204.59L313.67 213.75L279.06 193.76Z"/>
-  <path class="f-left" d="M45.69 201.26L45.83 201.87L46.24 202.43L46.88 202.92L133.41 252.88L134.25 253.25L135.24 253.49L136.29 253.57L136.29 210.27L135.24 210.19L134.25 209.96L133.41 209.58L46.88 159.63L46.24 159.14L45.83 158.57L45.69 157.96Z"/>
-  <path class="f-right" d="M136.29 253.57L137.35 253.49L138.33 253.25L139.18 252.88L193.97 221.24L194.62 220.75L195.03 220.18L195.17 219.57L195.17 176.28L195.03 176.89L194.62 177.46L193.97 177.95L139.18 209.58L138.33 209.96L137.35 210.19L136.29 210.27Z"/>
-  <path class="f-edge" d="M45.69 201.26L45.83 201.87L46.24 202.43L46.88 202.92L133.41 252.88L134.25 253.25L135.24 253.49L136.29 253.57L137.35 253.49L138.33 253.25L139.18 252.88L193.97 221.24L194.62 220.75L195.03 220.18L195.17 219.57M45.69 201.26L45.69 157.96M136.29 253.57L136.29 210.27M195.17 219.57L195.17 176.28"/>
-  <path class="f-top" d="M45.69 157.96L45.83 158.57L46.24 159.14L46.88 159.63L133.41 209.58L134.25 209.96L135.24 210.19L136.29 210.27L137.35 210.19L138.33 209.96L139.18 209.58L193.97 177.95L194.62 177.46L195.03 176.89L195.17 176.28L195.03 175.67L194.62 175.1L193.97 174.62L107.45 124.66L106.61 124.29L105.62 124.05L104.57 123.97L103.51 124.05L102.53 124.29L101.68 124.66L46.88 156.3L46.24 156.79L45.83 157.35L45.69 157.96Z"/>
-  <path class="f-etch" d="M52.65 197.93L127.64 241.22M52.65 188.77L127.64 232.06M52.65 179.61L127.64 222.9M52.65 170.45L127.64 213.75"/>
-  <path class="f-dash" d="M117.55 165.46L117.55 157.13"/>
-  <path class="f-left" d="M71.22 152.97L71.33 153.43L71.63 153.85L72.12 154.22L122.59 183.36L123.23 183.64L123.96 183.81L124.76 183.87L124.76 172.22L123.96 172.16L123.23 171.98L122.59 171.7L72.12 142.56L71.63 142.2L71.33 141.77L71.22 141.31Z"/>
-  <path class="f-right" d="M124.76 183.87L125.55 183.81L126.28 183.64L126.92 183.36L162.97 162.54L163.46 162.18L163.76 161.75L163.87 161.29L163.87 149.64L163.76 150.09L163.46 150.52L162.97 150.89L126.92 171.7L126.28 171.98L125.55 172.16L124.76 172.22Z"/>
-  <path class="f-edge" d="M71.22 152.97L71.33 153.43L71.63 153.85L72.12 154.22L122.59 183.36L123.23 183.64L123.96 183.81L124.76 183.87L125.55 183.81L126.28 183.64L126.92 183.36L162.97 162.54L163.46 162.18L163.76 161.75L163.87 161.29M71.22 152.97L71.22 141.31M124.76 183.87L124.76 172.22M163.87 161.29L163.87 149.64"/>
-  <path class="f-top" d="M71.22 141.31L71.33 141.77L71.63 142.2L72.12 142.56L122.59 171.7L123.23 171.98L123.96 172.16L124.76 172.22L125.55 172.16L126.28 171.98L126.92 171.7L162.97 150.89L163.46 150.52L163.76 150.09L163.87 149.64L163.76 149.18L163.46 148.75L162.97 148.39L112.5 119.25L111.86 118.97L111.13 118.79L110.33 118.73L109.54 118.79L108.81 118.97L108.17 119.25L72.12 140.06L71.63 140.43L71.33 140.85L71.22 141.31Z"/>
+  <path class="a-bus" d="M182.44 225.24L193.97 231.9L283.38 180.28L303.57 191.94M171.62 227.32L187.48 236.48L279.06 183.61L294.92 192.77M160.81 229.4L181 241.06L274.73 186.94L286.27 193.6M149.99 231.48L174.51 245.64L270.4 190.27L277.61 194.43"/>
+  <path class="a-bus" d="M354.04 232.73L385.77 251.05L460.76 207.76"/>
+  <path class="bus"   d="M529.97 244.39L558.82 261.04L638.13 215.25"/>
+  <path class="f-left" d="M613.86 245.22L614 245.83L614.41 246.4L615.06 246.89L661.2 273.53L662.05 273.9L663.03 274.14L664.09 274.22L664.09 244.25L663.03 244.17L662.05 243.93L661.2 243.56L615.06 216.91L614.41 216.43L614 215.86L613.86 215.25Z"/>
+  <path class="f-right" d="M664.09 274.22L665.14 274.14L666.13 273.9L666.97 273.53L713.12 246.89L713.76 246.4L714.17 245.83L714.31 245.22L714.31 215.25L714.17 215.86L713.76 216.43L713.12 216.91L666.97 243.56L666.13 243.93L665.14 244.17L664.09 244.25Z"/>
+  <path class="f-edge" d="M613.86 245.22L614 245.83L614.41 246.4L615.06 246.89L661.2 273.53L662.05 273.9L663.03 274.14L664.09 274.22L665.14 274.14L666.13 273.9L666.97 273.53L713.12 246.89L713.76 246.4L714.17 245.83L714.31 245.22M613.86 245.22L613.86 215.25M664.09 274.22L664.09 244.25M714.31 245.22L714.31 215.25"/>
+  <path class="f-top" d="M613.86 215.25L614 215.86L614.41 216.43L615.06 216.91L661.2 243.56L662.05 243.93L663.03 244.17L664.09 244.25L665.14 244.17L666.13 243.93L666.97 243.56L713.12 216.91L713.76 216.43L714.17 215.86L714.31 215.25L714.17 214.64L713.76 214.07L713.12 213.58L666.97 186.94L666.13 186.57L665.14 186.33L664.09 186.25L663.03 186.33L662.05 186.57L661.2 186.94L615.06 213.58L614.41 214.07L614 214.64L613.86 215.25Z"/>
+  <path class="f-etch" d="M619.38 242.72L619.38 226.07M630.2 248.97L630.2 232.32M641.01 255.21L641.01 238.56M651.83 261.46L651.83 244.8"/>
+  <path class="a-left" d="M432.16 236.9L432.3 237.5L432.71 238.07L433.36 238.56L496.81 275.19L497.65 275.57L498.64 275.8L499.69 275.88L499.69 239.25L498.64 239.17L497.65 238.93L496.81 238.56L433.36 201.93L432.71 201.44L432.3 200.87L432.16 200.26Z"/>
+  <path class="a-right" d="M499.69 275.88L500.75 275.8L501.73 275.57L502.58 275.19L557.37 243.56L558.02 243.07L558.43 242.5L558.57 241.89L558.57 205.26L558.43 205.87L558.02 206.43L557.37 206.92L502.58 238.56L501.73 238.93L500.75 239.17L499.69 239.25Z"/>
+  <path class="a-edge" d="M432.16 236.9L432.3 237.5L432.71 238.07L433.36 238.56L496.81 275.19L497.65 275.57L498.64 275.8L499.69 275.88L500.75 275.8L501.73 275.57L502.58 275.19L557.37 243.56L558.02 243.07L558.43 242.5L558.57 241.89M432.16 236.9L432.16 200.26M499.69 275.88L499.69 239.25M558.57 241.89L558.57 205.26"/>
+  <path class="a-top" d="M432.16 200.26L432.3 200.87L432.71 201.44L433.36 201.93L496.81 238.56L497.65 238.93L498.64 239.17L499.69 239.25L500.75 239.17L501.73 238.93L502.58 238.56L557.37 206.92L558.02 206.43L558.43 205.87L558.57 205.26L558.43 204.65L558.02 204.08L557.37 203.59L493.92 166.96L493.08 166.58L492.09 166.35L491.04 166.27L489.98 166.35L489 166.58L488.15 166.96L433.36 198.6L432.71 199.08L432.3 199.65L432.16 200.26Z"/>
+  <path class="a-etch" d="M436.24 233.56L436.24 210.25M443.88 237.98L443.88 214.67M451.53 242.39L451.53 219.08M459.17 246.8L459.17 223.49M466.81 251.22L466.81 227.9M474.45 255.63L474.45 232.32M482.1 260.04L482.1 236.73M489.74 264.45L489.74 241.14"/>
+  <path class="f-left" d="M264.88 223.57L265.02 224.18L265.43 224.75L266.08 225.24L323.76 258.54L324.6 258.92L325.59 259.15L326.64 259.23L326.64 235.92L325.59 235.84L324.6 235.6L323.76 235.23L266.08 201.93L265.43 201.44L265.02 200.87L264.88 200.26Z"/>
+  <path class="f-right" d="M326.64 259.23L327.7 259.15L328.68 258.92L329.53 258.54L378.56 230.23L379.21 229.75L379.61 229.18L379.75 228.57L379.75 205.26L379.61 205.87L379.21 206.43L378.56 206.92L329.53 235.23L328.68 235.6L327.7 235.84L326.64 235.92Z"/>
+  <path class="f-edge" d="M264.88 223.57L265.02 224.18L265.43 224.75L266.08 225.24L323.76 258.54L324.6 258.92L325.59 259.15L326.64 259.23L327.7 259.15L328.68 258.92L329.53 258.54L378.56 230.23L379.21 229.75L379.61 229.18L379.75 228.57M264.88 223.57L264.88 200.26M326.64 259.23L326.64 235.92M379.75 228.57L379.75 205.26"/>
+  <path class="f-top" d="M264.88 200.26L265.02 200.87L265.43 201.44L266.08 201.93L323.76 235.23L324.6 235.6L325.59 235.84L326.64 235.92L327.7 235.84L328.68 235.6L329.53 235.23L378.56 206.92L379.21 206.43L379.61 205.87L379.75 205.26L379.61 204.65L379.21 204.08L378.56 203.59L320.88 170.29L320.03 169.92L319.05 169.68L317.99 169.6L316.94 169.68L315.95 169.92L315.11 170.29L266.08 198.6L265.43 199.08L265.02 199.65L264.88 200.26Z"/>
+  <path class="f-etch-fill" d="M316.55 177.78L335.3 188.61L320.88 196.93L302.13 186.11ZM338.18 190.27L351.16 197.76L336.74 206.09L323.76 198.6Z"/>
+  <path class="a-top" d="M294.92 190.27L329.53 210.25L313.67 219.41L279.06 199.43Z"/>
+  <path class="f-left" d="M45.69 206.92L45.83 207.53L46.24 208.1L46.88 208.59L133.41 258.54L134.25 258.92L135.24 259.15L136.29 259.23L136.29 215.94L135.24 215.86L134.25 215.62L133.41 215.25L46.88 165.29L46.24 164.81L45.83 164.24L45.69 163.63Z"/>
+  <path class="f-right" d="M136.29 259.23L137.35 259.15L138.33 258.92L139.18 258.54L193.97 226.9L194.62 226.42L195.03 225.85L195.17 225.24L195.17 181.95L195.03 182.55L194.62 183.12L193.97 183.61L139.18 215.25L138.33 215.62L137.35 215.86L136.29 215.94Z"/>
+  <path class="f-edge" d="M45.69 206.92L45.83 207.53L46.24 208.1L46.88 208.59L133.41 258.54L134.25 258.92L135.24 259.15L136.29 259.23L137.35 259.15L138.33 258.92L139.18 258.54L193.97 226.9L194.62 226.42L195.03 225.85L195.17 225.24M45.69 206.92L45.69 163.63M136.29 259.23L136.29 215.94M195.17 225.24L195.17 181.95"/>
+  <path class="f-top" d="M45.69 163.63L45.83 164.24L46.24 164.81L46.88 165.29L133.41 215.25L134.25 215.62L135.24 215.86L136.29 215.94L137.35 215.86L138.33 215.62L139.18 215.25L193.97 183.61L194.62 183.12L195.03 182.55L195.17 181.95L195.03 181.34L194.62 180.77L193.97 180.28L107.45 130.33L106.61 129.95L105.62 129.72L104.57 129.64L103.51 129.72L102.53 129.95L101.68 130.33L46.88 161.96L46.24 162.45L45.83 163.02L45.69 163.63Z"/>
+  <path class="f-etch" d="M52.65 203.59L127.64 246.89M52.65 194.43L127.64 237.73M52.65 185.28L127.64 228.57M52.65 176.12L127.64 219.41"/>
+  <path class="f-dash" d="M117.55 171.12L117.55 161.13"/>
+  <g class="lora-float"><path class="f-left" d="M71.22 156.97L71.33 157.43L71.63 157.85L72.12 158.22L122.59 187.36L123.23 187.64L123.96 187.81L124.76 187.87L124.76 176.22L123.96 176.16L123.23 175.98L122.59 175.7L72.12 146.56L71.63 146.2L71.33 145.77L71.22 145.31Z"/>
+  <path class="f-right" d="M124.76 187.87L125.55 187.81L126.28 187.64L126.92 187.36L162.97 166.54L163.46 166.18L163.76 165.75L163.87 165.29L163.87 153.64L163.76 154.09L163.46 154.52L162.97 154.89L126.92 175.7L126.28 175.98L125.55 176.16L124.76 176.22Z"/>
+  <path class="f-edge" d="M71.22 156.97L71.33 157.43L71.63 157.85L72.12 158.22L122.59 187.36L123.23 187.64L123.96 187.81L124.76 187.87L125.55 187.81L126.28 187.64L126.92 187.36L162.97 166.54L163.46 166.18L163.76 165.75L163.87 165.29M71.22 156.97L71.22 145.31M124.76 187.87L124.76 176.22M163.87 165.29L163.87 153.64"/>
+  <path class="f-top" d="M71.22 145.31L71.33 145.77L71.63 146.2L72.12 146.56L122.59 175.7L123.23 175.98L123.96 176.16L124.76 176.22L125.55 176.16L126.28 175.98L126.92 175.7L162.97 154.89L163.46 154.52L163.76 154.09L163.87 153.64L163.76 153.18L163.46 152.75L162.97 152.39L112.5 123.25L111.86 122.97L111.13 122.79L110.33 122.73L109.54 122.79L108.81 122.97L108.17 123.25L72.12 144.06L71.63 144.43L71.33 144.85L71.22 145.31Z"/>
+  </g>
   
-  
-  <path class="leader" d="M117.55 145.47L117.55 81"/>
-  <circle class="anchor" cx="117.55" cy="145.47" r="2.3"/>
-  <text class="t-name" x="93.55" y="66" text-anchor="start">1 Backbone, 2 Passes</text>
-  <text class="t-val"  x="93.55" y="78" text-anchor="start">LoRA ON plan → OFF fresh KV</text>
-  <path class="leader" d="M322.32 197.09L322.32 81"/>
-  <circle class="anchor" cx="322.32" cy="197.09" r="2.3"/>
-  <text class="t-name" x="322.32" y="66" text-anchor="middle">Char-Span Aligner</text>
-  <text class="t-val"  x="322.32" y="78" text-anchor="middle">" roll"+"s" → " rolls"</text>
-  <path class="leader" d="M495.36 197.09L495.36 81"/>
-  <circle class="anchor-a" cx="495.36" cy="197.09" r="2.3"/>
-  <text class="t-name-a" x="479.36" y="66" text-anchor="middle">261M Bridge (8 Layers)</text>
-  <text class="t-val"  x="479.36" y="78" text-anchor="middle">0.52 GB · −15.35 GB</text>
-  <path class="leader" d="M664.09 209.58L664.09 81"/>
-  <circle class="anchor" cx="664.09" cy="209.58" r="2.3"/>
-  <text class="t-name" x="686.09" y="66" text-anchor="end">Frozen Refiner</text>
-  <text class="t-val"  x="686.09" y="78" text-anchor="end">4096-d · zero DiT retrain</text>
+  <path class="leader" d="M117.55 149.47L117.55 85"/>
+  <circle class="anchor" cx="117.55" cy="149.47" r="2.3"/>
+  <text class="t-name" x="93.55" y="70" text-anchor="start">1 Backbone, 2 Passes</text>
+  <text class="t-val"  x="93.55" y="82" text-anchor="start">Plan (LoRA ON) → Encode (OFF)</text>
+  <path class="leader" d="M322.32 202.76L322.32 85"/>
+  <circle class="anchor" cx="322.32" cy="202.76" r="2.3"/>
+  <text class="t-name" x="322.32" y="70" text-anchor="middle">Char-Span Aligner</text>
+  <text class="t-val"  x="322.32" y="82" text-anchor="middle">" roll"+"s" → " rolls"</text>
+  <path class="leader" d="M495.36 202.76L495.36 85"/>
+  <circle class="anchor-a" cx="495.36" cy="202.76" r="2.3"/>
+  <text class="t-name-a" x="479.36" y="70" text-anchor="middle">261M Bridge (8 Layers)</text>
+  <text class="t-val"  x="479.36" y="82" text-anchor="middle">0.52 GB · −15.35 GB</text>
+  <path class="leader" d="M664.09 215.25L664.09 85"/>
+  <circle class="anchor" cx="664.09" cy="215.25" r="2.3"/>
+  <text class="t-name" x="686.09" y="70" text-anchor="end">Frozen Refiner</text>
+  <text class="t-val"  x="686.09" y="82" text-anchor="end">4096-d · zero DiT retrain</text>
 
-  <text class="t-val" x="18" y="310">Weight win: −15.35 GB vs Qwen3.5 9B · Current runtime: 568–667 ms PyTorch fallback vs 322–385 ms Qwen pending causal_conv1d.</text>
+  <text class="t-val" x="18" y="317">Weight win: −15.35 GB vs Qwen3.5 9B · Current PyTorch runtime: 568–667 ms vs 322–385 ms Qwen pending causal_conv1d.</text>
 </svg>
