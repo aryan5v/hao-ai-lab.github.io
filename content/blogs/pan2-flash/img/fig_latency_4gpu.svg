@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="t d">
 <title id="t">End-to-end 4x GB200 latency across 5 s, 10 s and 15 s clips</title>
-<desc id="d">PAN2-Swift 4-step NVFP4 renders 5 s in 1.43 s (3.5x RT, 2.06x vs FastPAN2), 10 s in 2.86 s (3.5x RT, 1.88x vs FastPAN2), and 15 s in 4.78 s (3.1x RT, 1.72x vs FastPAN2) on 4x GB200.</desc>
+<desc id="d">PAN2-Flash 4-step NVFP4 renders 5 s in 1.43 s (3.5x RT, 2.06x vs FastPAN2), 10 s in 2.86 s (3.5x RT, 1.88x vs FastPAN2), and 15 s in 4.78 s (3.1x RT, 1.72x vs FastPAN2) on 4x GB200.</desc>
 <style>
   .bg{fill:#ffffff} .panel{fill:#f7f7f5;stroke:#e4e4e0;stroke-width:1}
   .t1{fill:#161615} .t2{fill:#5c5c57} .t3{fill:#85857f}
@@ -20,8 +20,8 @@
 <rect class="bg" width="760" height="360"/>
 <text class="t1" x="24" y="26" font-size="13.5" font-weight="650">End-to-end speed on 4× GB200 (704×1248, 24 fps)</text>
 <rect class="g1" x="24" y="42" width="10" height="10" rx="2"/><text class="t2" x="39" y="50.5" font-size="11">FastPAN2 (29.2B, 8-step, sp=0.90)</text>
-<rect class="g3" x="248" y="42" width="10" height="10" rx="2"/><text class="t2" x="263" y="50.5" font-size="11">PAN2-Swift 4-Step BF16 (sp=0.50)</text>
-<rect class="accent" x="476" y="42" width="10" height="10" rx="2"/><text class="t1" x="491" y="50.5" font-size="11" font-weight="600">PAN2-Swift 4-Step NVFP4 (11.66 GB)</text>
+<rect class="g3" x="248" y="42" width="10" height="10" rx="2"/><text class="t2" x="263" y="50.5" font-size="11">PAN2-Flash 4-Step BF16 (sp=0.50)</text>
+<rect class="accent" x="476" y="42" width="10" height="10" rx="2"/><text class="t1" x="491" y="50.5" font-size="11" font-weight="600">PAN2-Flash 4-Step NVFP4 (11.66 GB)</text>
 
 <!-- Grid: x=142 is 0s, 52px per second -> 10s at 662 -->
 <line class="grid" x1="142.0" x2="142.0" y1="68" y2="316"/>

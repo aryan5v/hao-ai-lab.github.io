@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="t d">
-<title id="t">PAN2-Swift 4-step NVFP4 on 4x GB200: stage breakdown</title>
+<title id="t">PAN2-Flash 4-step NVFP4 on 4x GB200: stage breakdown</title>
 <desc id="d">5 s: 1.43 s (DiT 1.06 s, VAE 0.19 s, text 0.15 s, prep+D2H 0.04 s). 10 s: 2.86 s (DiT 2.25 s, VAE 0.39 s, text 0.15 s, prep+D2H 0.08 s). 15 s: 4.78 s (DiT 3.93 s, VAE 0.59 s, text 0.15 s, prep+D2H 0.12 s).</desc>
 <style>
   .bg{fill:#ffffff} .panel{fill:#f7f7f5;stroke:#e4e4e0;stroke-width:1}
@@ -15,7 +15,7 @@
   }
 </style>
 <rect class="bg" width="760" height="250"/>
-<text class="t1" x="24" y="26" font-size="13.5" font-weight="650">PAN2-Swift 4-step NVFP4 on 4× GB200: stage breakdown (seconds)</text>
+<text class="t1" x="24" y="26" font-size="13.5" font-weight="650">PAN2-Flash 4-step NVFP4 on 4× GB200: stage breakdown (seconds)</text>
 <rect class="accent" x="24" y="42" width="10" height="10" rx="2"/><text class="t2" x="39" y="50.5" font-size="11">DiT (4 calls, NVFP4, sp=0.50)</text>
 <rect class="g3" x="206" y="42" width="10" height="10" rx="2"/><text class="t2" x="221" y="50.5" font-size="11">4-GPU parallel Wan2.2 VAE</text>
 <rect class="stone" x="394" y="42" width="10" height="10" rx="2"/><text class="t2" x="409" y="50.5" font-size="11">Compiled Qwen3.5 text</text>
