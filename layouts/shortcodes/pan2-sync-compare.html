@@ -1,0 +1,339 @@
+{{- $id := .Get "id" | default "pan2-cmp" -}}
+{{- $mode := .Get "mode" | default "hero" -}}
+<div class="p2c-wrap" id="{{ $id }}" data-mode="{{ $mode }}">
+  <div class="p2c-head">
+    <div class="p2c-tabs" role="tablist"></div>
+    <div class="p2c-right-meta"><span class="p2c-badge" data-role="badge"></span></div>
+  </div>
+
+  <div class="p2c-grid">
+    <figure class="p2c-pane">
+      <figcaption class="p2c-cap">
+        <strong data-role="left-title"></strong>
+        <span data-role="left-sub"></span>
+      </figcaption>
+      <div class="p2c-stage">
+        <video class="p2c-vid" data-side="left" muted playsinline preload="metadata"></video>
+      </div>
+    </figure>
+    <figure class="p2c-pane">
+      <figcaption class="p2c-cap accent">
+        <strong data-role="right-title"></strong>
+        <span data-role="right-sub"></span>
+      </figcaption>
+      <div class="p2c-stage">
+        <video class="p2c-vid" data-side="right" muted playsinline preload="metadata"></video>
+      </div>
+    </figure>
+  </div>
+
+  <div class="p2c-bar">
+    <button type="button" class="p2c-btn primary" data-act="toggle" aria-label="Play or pause both videos">▶ Play</button>
+    <button type="button" class="p2c-btn" data-act="restart" aria-label="Restart from frame 0">↺</button>
+    <input type="range" class="p2c-scrub" min="0" max="1000" value="0" step="1" aria-label="Synchronized timeline scrubber">
+    <span class="p2c-time" data-role="time">0.00 s · f 000</span>
+    <div class="p2c-speeds" role="group" aria-label="Playback speed">
+      <button type="button" class="p2c-spd" data-rate="0.25">0.25×</button>
+      <button type="button" class="p2c-spd" data-rate="0.5">0.5×</button>
+      <button type="button" class="p2c-spd active" data-rate="1">1×</button>
+    </div>
+    <button type="button" class="p2c-btn p2c-zoom-btn" data-act="zoom" style="display:none;" aria-pressed="false">2× Inspect</button>
+    <label class="p2c-rm"><input type="checkbox" data-act="reduced-motion"> Reduced motion</label>
+  </div>
+
+  <div class="p2c-foot">
+    <div class="p2c-watch" data-role="watch"></div>
+    <div class="p2c-prompt" data-role="prompt"></div>
+    <div class="p2c-prov" data-role="prov"></div>
+  </div>
+</div>
+
+<style>
+.p2c-wrap {
+  --c-bg: #ffffff; --c-panel: #f7f7f5; --c-border: #e5e5e2;
+  --c-fg: #161615; --c-muted: #5c5c57; --c-accent: #1e5f5a; --c-warn: #a34730;
+  background: var(--c-bg); border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 14px; margin: 1.35rem 0; color: var(--c-fg);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif);
+}
+body.dark .p2c-wrap, .dark .p2c-wrap {
+  --c-bg: #16171a; --c-panel: #1d1e22; --c-border: #2b2d33;
+  --c-fg: #ededeb; --c-muted: #9a9a94; --c-accent: #4db6ac; --c-warn: #e07b61;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light) .p2c-wrap {
+    --c-bg: #16171a; --c-panel: #1d1e22; --c-border: #2b2d33;
+    --c-fg: #ededeb; --c-muted: #9a9a94; --c-accent: #4db6ac; --c-warn: #e07b61;
+  }
+}
+.p2c-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.p2c-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.p2c-tabs button {
+  background: transparent; color: var(--c-muted); border: 1px solid var(--c-border);
+  border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 550; cursor: pointer;
+}
+.p2c-tabs button:hover { color: var(--c-fg); border-color: var(--c-muted); }
+.p2c-tabs button.active { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
+.p2c-tabs button.warn.active { background: var(--c-warn); color: #fff; border-color: var(--c-warn); }
+.p2c-badge { font-size: 10.5px; font-weight: 600; color: var(--c-muted); background: var(--c-panel); border: 1px solid var(--c-border); border-radius: 5px; padding: 3px 8px; }
+.p2c-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+@media (max-width: 680px) { .p2c-grid { grid-template-columns: 1fr; } }
+.p2c-pane { margin: 0; background: var(--c-panel); border: 1px solid var(--c-border); border-radius: 8px; overflow: hidden; }
+.p2c-cap { padding: 7px 10px; border-bottom: 1px solid var(--c-border); display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.p2c-cap strong { font-size: 11.5px; font-weight: 650; color: var(--c-fg); }
+.p2c-cap.accent strong { color: var(--c-accent); }
+.p2c-cap span { font-size: 10.5px; color: var(--c-muted); }
+.p2c-stage { position: relative; overflow: hidden; background: #0d0e10; aspect-ratio: 16 / 9; }
+.p2c-vid { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s ease; transform-origin: 50% 55%; }
+.p2c-wrap.zoomed .p2c-vid { transform: scale(2.05); cursor: crosshair; }
+.p2c-bar { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:10px; padding: 7px 9px; background: var(--c-panel); border: 1px solid var(--c-border); border-radius: 7px; }
+.p2c-btn { background: transparent; color: var(--c-fg); border: 1px solid var(--c-border); border-radius: 5px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.p2c-btn.primary { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); min-width: 72px; }
+.p2c-btn[aria-pressed="true"] { background: var(--c-accent); color: #fff; border-color: var(--c-accent); }
+.p2c-scrub { flex: 1 1 130px; accent-color: var(--c-accent); cursor: pointer; }
+.p2c-time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--c-muted); min-width: 96px; text-align: right; }
+.p2c-speeds { display:flex; gap:3px; }
+.p2c-spd { background: transparent; color: var(--c-muted); border: 1px solid var(--c-border); border-radius: 4px; padding: 3px 6px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+.p2c-spd.active { background: var(--c-accent); color: #fff; border-color: var(--c-accent); }
+.p2c-rm { font-size: 10.8px; color: var(--c-muted); display:flex; align-items:center; gap:4px; margin-left: auto; cursor: pointer; user-select: none; }
+.p2c-foot { margin-top: 9px; font-size: 12px; line-height: 1.48; color: var(--c-muted); display:flex; flex-direction:column; gap:4px; }
+.p2c-watch { color: var(--c-fg); }
+.p2c-prompt { font-style: italic; font-size: 11.5px; }
+.p2c-prov { font-size: 10.8px; opacity: 0.85; border-top: 1px dashed var(--c-border); padding-top: 5px; margin-top: 2px; }
+</style>
+
+<script>
+(function(){
+  const root = document.getElementById("{{ $id }}");
+  if (!root) return;
+  const mode = root.dataset.mode;
+
+  const DATASETS = {
+    hero: {
+      autoplay: true,
+      allowZoom: false,
+      badge: "Separate 1× GB200 demo · labels outside frames",
+      items: [
+        {
+          tab: "Billiards contact (seed 2027)",
+          leftTitle: "Standard PAN 2 (50 steps · Qwen · Wan)",
+          leftSub: "188.2 s gen+decode · 98.7 GB VRAM",
+          rightTitle: "PAN2-Flash Compact (4 calls NVFP4 · Bridge · FastVAE-1 Core)",
+          rightSub: "3.19 s denoise + 53 ms decode · 40.7 GB VRAM*",
+          leftSrc: "media/06_contact_base.mp4", leftPoster: "media/06_contact_base_poster.jpg",
+          rightSrc: "media/06_contact_flash.mp4", rightPoster: "media/06_contact_flash_poster.jpg",
+          watch: "<strong>What to watch:</strong> Watch the yellow ball and contact timing. The white cue ball should strike the blue ball cleanly while the yellow ball stays stationary.",
+          prompt: "Prompt: \"A white billiard ball rolls into a stationary blue ball on green felt. The blue ball moves away after contact. A third yellow ball stays still. Locked overhead camera.\"",
+          prov: "*1× GB200 demo provenance: Flash arm uses 4-step NVFP4 DiT + FastVAE-1 0.2.0a2 Core + precomputed Inkling bridge features (offline_features=true) from an earlier pre-R13 Inkling planning adapter (LoRA off during encoding). Timers are not directly comparable end-to-end because bridge encoding ran offline; matched 4× GB200 end-to-end timings (1.43 s vs 2.95 s FastPAN2 vs 56.25 s Base) are in Table 1."
+        }
+      ]
+    },
+    systems: {
+      autoplay: false,
+      allowZoom: false,
+      badge: "1× GB200 synchronized A/B · 0.25× slow replay",
+      items: [
+        {
+          tab: "1 · Tabletop Robotics (win)",
+          leftTitle: "Standard PAN 2 (50 steps · Qwen · Wan)",
+          leftSub: "189.1 s gen+decode · 98.7 GB VRAM",
+          rightTitle: "PAN2-Flash Compact (4 calls NVFP4 · Bridge · FastVAE-1 Core)",
+          rightSub: "3.22 s denoise + 53 ms decode · 40.7 GB VRAM*",
+          leftSrc: "media/07_robotics_base.mp4", leftPoster: "media/07_robotics_base_poster.jpg",
+          rightSrc: "media/07_robotics_flash.mp4", rightPoster: "media/07_robotics_flash_poster.jpg",
+          watch: "<strong>What to watch:</strong> Slow to 0.5× and check gripper contact on the blue cube, release into the white tray, and whether the orange cube on the left stays put.",
+          prompt: "Prompt: \"A small tabletop robot gripper picks up a blue cube, puts it in the white tray on the right and opens its fingers. The orange cube on the left stays where it is.\"",
+          prov: "*Same 1× GB200 demo provenance: precomputed Inkling bridge features + pre-R13 Inkling planning adapter + 4-step NVFP4 DiT + FastVAE-1 0.2.0a2 Core."
+        },
+        {
+          tab: "2 · Billiard Contact (win)",
+          leftTitle: "Standard PAN 2 (50 steps · Qwen · Wan)",
+          leftSub: "188.2 s gen+decode · 98.7 GB VRAM",
+          rightTitle: "PAN2-Flash Compact (4 calls NVFP4 · Bridge · FastVAE-1 Core)",
+          rightSub: "3.19 s denoise + 53 ms decode · 40.7 GB VRAM*",
+          leftSrc: "media/06_contact_base.mp4", leftPoster: "media/06_contact_base_poster.jpg",
+          rightSrc: "media/06_contact_flash.mp4", rightPoster: "media/06_contact_flash_poster.jpg",
+          watch: "<strong>What to watch:</strong> Scrub to ~2.2 s at 0.25× to inspect white-to-blue momentum transfer and verify the yellow ball remains motionless.",
+          prompt: "Prompt: \"A white billiard ball rolls into a stationary blue ball on green felt. The blue ball moves away after contact. A third yellow ball stays still. Locked overhead camera.\"",
+          prov: "*Same 1× GB200 demo provenance as Tab 1; independent plans generated by each arm's planner."
+        },
+        {
+          tab: "3 · Difficult Case: Occlusion",
+          warn: true,
+          leftTitle: "Standard PAN 2 (50 steps · Qwen · Wan)",
+          leftSub: "Bus passes BEHIND pot (follows prompt)",
+          rightTitle: "PAN2-Flash Compact (4 calls NVFP4 · Bridge · FastVAE-1 Core)",
+          rightSub: "Bus passes IN FRONT of pot (spatial failure)",
+          leftSrc: "media/01_occlusion_base.mp4", leftPoster: "media/01_occlusion_base_poster.jpg",
+          rightSrc: "media/01_occlusion_flash.mp4", rightPoster: "media/01_occlusion_flash_poster.jpg",
+          watch: "<strong>Difficult case (honest failure):</strong> The prompt asks for the yellow toy bus to disappear <em>behind</em> the flowerpot. Standard PAN 2 obeys the occlusion; the compact Flash stack drives the bus <em>in front</em> of the pot — directly illustrating why compositional preposition sensitivity (\"behind\" vs \"in front of\") is our main open gap on the NVFP4 bridge path.",
+          prompt: "Prompt: \"A small yellow toy bus drives from left to right behind a wide flowerpot, disappears completely, and comes out the other side. Keep the camera still.\"",
+          prov: "*Included alongside wins so readers can inspect both strengths and failure modes under identical 1× GB200 demo conditions."
+        }
+      ]
+    },
+    decoder: {
+      autoplay: false,
+      allowZoom: true,
+      badge: "Exact same final latent · native 1248×704 · CRF-18 H.264",
+      items: [
+        {
+          tab: "1 · Moving Hand & Wicker Basket",
+          leftTitle: "Stock Wan2.2 VAE Decoder (1.11 GB BF16)",
+          leftSub: "779 ms decode · same final latent",
+          rightTitle: "FastVAE-1 0.2.0a2 Core (86 MB BF16)",
+          rightSub: "54 ms decode (14.4×) · same final latent",
+          leftSrc: "media/dec_03_order_wan.mp4", leftPoster: "media/dec_03_order_wan_poster.jpg",
+          rightSrc: "media/dec_03_order_fastvae.mp4", rightPoster: "media/dec_03_order_fastvae_poster.jpg",
+          watch: "<strong>What to inspect (try 2× Inspect + pause at ~2.0 s):</strong> Both videos decode the <em>exact same</em> 48-channel PAN2-Flash latent with identical crop, color conversion, and CRF-18 encoding. Pause on the moving fingers, wicker weave, and outer frame border — you can see Core v2's slight border softness (which E35 boundary masking later improved by +2.68 dB PSNR and −54% LPIPS).",
+          prompt: "Controlled latent from 03_order (seed 731): \"On a white counter, a hand puts a red apple into a wicker basket, then places a lime beside the basket.\"",
+          prov: "Exact same-latent decoder control (03_order_731_flash/wan_control.mp4 vs video.mp4). Note: this clip shows shipped FastVAE-1 0.2.0a2 Core (33.40 dB median); E35 Long (36.08 dB) routing-mask & 1-pass vs 2-pass crops will be added before publication."
+        },
+        {
+          tab: "2 · Toy Bus & Foliage Edges",
+          leftTitle: "Stock Wan2.2 VAE Decoder (1.11 GB BF16)",
+          leftSub: "779 ms decode · same final latent",
+          rightTitle: "FastVAE-1 0.2.0a2 Core (86 MB BF16)",
+          rightSub: "54 ms decode (14.4×) · same final latent",
+          leftSrc: "media/dec_01_occlusion_wan.mp4", leftPoster: "media/dec_01_occlusion_wan_poster.jpg",
+          rightSrc: "media/dec_01_occlusion_fastvae.mp4", rightPoster: "media/dec_01_occlusion_fastvae_poster.jpg",
+          watch: "<strong>What to inspect (try 2× Inspect):</strong> Pause on the small flowers, leaf edges, and window frames of the yellow bus to compare high-frequency texture retention between 1.11 GB Wan and 86 MB FastVAE-1 Core on the identical latent.",
+          prompt: "Controlled latent from 01_occlusion (seed 731): yellow toy bus passing a potted flowering plant.",
+          prov: "Exact same-latent decoder control (01_occlusion_731_flash/wan_control.mp4 vs video.mp4), re-encoded with identical H.264 CRF-18 settings."
+        }
+      ]
+    }
+  };
+
+  const cfg = DATASETS[mode];
+  if (!cfg) return;
+
+  const vL = root.querySelector('video[data-side="left"]');
+  const vR = root.querySelector('video[data-side="right"]');
+  const scrub = root.querySelector('.p2c-scrub');
+  const timeEl = root.querySelector('[data-role="time"]');
+  const btnToggle = root.querySelector('[data-act="toggle"]');
+  const btnRestart = root.querySelector('[data-act="restart"]');
+  const btnZoom = root.querySelector('[data-act="zoom"]');
+  const rmCheck = root.querySelector('[data-act="reduced-motion"]');
+  const tabsEl = root.querySelector('.p2c-tabs');
+  root.querySelector('[data-role="badge"]').textContent = cfg.badge;
+  if (cfg.allowZoom) btnZoom.style.display = 'inline-block';
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rmCheck.checked = prefersReduced;
+
+  let curIdx = 0;
+  let rate = 1;
+  let raf = null;
+
+  function setPlayState(playing) {
+    btnToggle.textContent = playing ? '⏸ Pause' : '▶ Play';
+  }
+  function pauseBoth() {
+    vL.pause(); vR.pause();
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    setPlayState(false);
+  }
+  function syncLoop() {
+    const dur = Math.max(0.01, Math.min(vL.duration || 5, vR.duration || 5));
+    const t = vL.currentTime || 0;
+    if (Math.abs((vR.currentTime || 0) - t) > 0.045) vR.currentTime = t;
+    scrub.value = Math.round((t / dur) * 1000);
+    timeEl.textContent = `${t.toFixed(2)} s · f ${String(Math.min(121, Math.round(t * 24))).padStart(3, '0')}`;
+    if (!vL.paused) raf = requestAnimationFrame(syncLoop);
+  }
+  function playBoth() {
+    if (rmCheck.checked) return;
+    vL.playbackRate = rate; vR.playbackRate = rate;
+    vR.currentTime = vL.currentTime;
+    Promise.all([vL.play().catch(() => {}), vR.play().catch(() => {})]).then(() => {
+      setPlayState(!vL.paused);
+      if (!vL.paused) raf = requestAnimationFrame(syncLoop);
+    });
+  }
+
+  vL.addEventListener('ended', () => {
+    if (cfg.autoplay && !rmCheck.checked) {
+      vL.currentTime = 0; vR.currentTime = 0; playBoth();
+    } else {
+      pauseBoth();
+    }
+  });
+
+  function loadItem(idx, allowAuto) {
+    pauseBoth();
+    curIdx = idx;
+    const it = cfg.items[idx];
+    tabsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
+    root.querySelector('[data-role="left-title"]').textContent = it.leftTitle;
+    root.querySelector('[data-role="left-sub"]').textContent = it.leftSub;
+    root.querySelector('[data-role="right-title"]').textContent = it.rightTitle;
+    root.querySelector('[data-role="right-sub"]').textContent = it.rightSub;
+    root.querySelector('[data-role="watch"]').innerHTML = it.watch;
+    root.querySelector('[data-role="prompt"]').textContent = it.prompt;
+    root.querySelector('[data-role="prov"]').textContent = it.prov;
+    vL.poster = it.leftPoster; vR.poster = it.rightPoster;
+    vL.src = it.leftSrc; vR.src = it.rightSrc;
+    vL.load(); vR.load();
+    scrub.value = 0; timeEl.textContent = '0.00 s · f 000';
+    if (allowAuto && cfg.autoplay && !rmCheck.checked) {
+      let ready = 0;
+      const tryStart = () => { if (++ready === 2) playBoth(); };
+      vL.addEventListener('canplay', tryStart, { once: true });
+      vR.addEventListener('canplay', tryStart, { once: true });
+    }
+  }
+
+  cfg.items.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = it.tab;
+    if (it.warn) b.classList.add('warn');
+    b.addEventListener('click', () => loadItem(i, false));
+    tabsEl.appendChild(b);
+  });
+
+  btnToggle.addEventListener('click', () => {
+    if (rmCheck.checked) { rmCheck.checked = false; }
+    if (vL.paused) playBoth(); else pauseBoth();
+  });
+  btnRestart.addEventListener('click', () => {
+    vL.currentTime = 0; vR.currentTime = 0; scrub.value = 0;
+    timeEl.textContent = '0.00 s · f 000';
+    if (!rmCheck.checked) playBoth();
+  });
+  scrub.addEventListener('input', () => {
+    const dur = Math.max(0.01, Math.min(vL.duration || 5, vR.duration || 5));
+    const t = (Number(scrub.value) / 1000) * dur;
+    vL.currentTime = t; vR.currentTime = t;
+    timeEl.textContent = `${t.toFixed(2)} s · f ${String(Math.min(121, Math.round(t * 24))).padStart(3, '0')}`;
+  });
+  root.querySelectorAll('.p2c-spd').forEach((b) => {
+    b.addEventListener('click', () => {
+      rate = Number(b.dataset.rate);
+      root.querySelectorAll('.p2c-spd').forEach((x) => x.classList.toggle('active', x === b));
+      vL.playbackRate = rate; vR.playbackRate = rate;
+    });
+  });
+  btnZoom.addEventListener('click', () => {
+    const on = !root.classList.contains('zoomed');
+    root.classList.toggle('zoomed', on);
+    btnZoom.setAttribute('aria-pressed', String(on));
+  });
+  // Allow moving zoom focal point symmetrically on both panels
+  root.querySelectorAll('.p2c-stage').forEach((st) => {
+    st.addEventListener('mousemove', (e) => {
+      if (!root.classList.contains('zoomed')) return;
+      const r = st.getBoundingClientRect();
+      const px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      const py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      vL.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+      vR.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+    });
+  });
+  rmCheck.addEventListener('change', () => { if (rmCheck.checked) pauseBoth(); });
+
+  loadItem(0, true);
+})();
+</script>

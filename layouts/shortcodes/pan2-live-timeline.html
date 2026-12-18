@@ -1,0 +1,115 @@
+<div class="p2live" id="pan2-live-clock">
+  <div class="p2l-head">
+    <div>
+      <div class="p2l-title">Live Preview Wall-Clock Timeline (1× GB200 · FastVAE-1 0.2.0a2 + NVFP4)</div>
+      <div class="p2l-sub">Single shared wall clock comparing Live Off (3.12 s final) vs Live On (3.25 s final, +3.9% overhead, 0/74 observed final diffs).</div>
+    </div>
+    <div class="p2l-ctrls">
+      <button type="button" class="p2l-btn" id="p2l-run">▶ Run 3.4 s Clock</button>
+      <span class="p2l-clk" id="p2l-clk">0.00 s</span>
+    </div>
+  </div>
+
+  <div class="p2l-rows">
+    <div class="p2l-row">
+      <div class="p2l-lbl"><strong>Live Off</strong><small>blank until final frame</small></div>
+      <div class="p2l-track">
+        <div class="p2l-bar g" id="p2l-b-off"></div>
+        <div class="p2l-mark" style="left:91.8%;" title="Final 704×1248 frame ready at 3.12 s"><span>Final 3.12 s</span></div>
+      </div>
+    </div>
+    <div class="p2l-row">
+      <div class="p2l-lbl accent"><strong>Live On (0.2.0a2)</strong><small>shared CUDA stream</small></div>
+      <div class="p2l-track">
+        <div class="p2l-bar a" id="p2l-b-on"></div>
+        <div class="p2l-mark" style="left:26.5%;" title="First low-res preview (~0.9 s)"><span>Preview ~0.9 s</span></div>
+        <div class="p2l-mark hi" style="left:35.3%;" title="First visible motion at 1.20 s (312×176 @ 24 fps)"><span>Motion 1.2 s</span></div>
+        <div class="p2l-mark" style="left:95.6%;" title="Final 704×1248 frame ready at 3.25 s"><span>Final 3.25 s</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p2l-status" id="p2l-status">Press <strong>Run 3.4 s Clock</strong> to watch Live Off vs Live On move forward together on one wall clock (no backward jumps; respects reduced motion).</div>
+</div>
+
+<style>
+.p2live {
+  --l-bg: #ffffff; --l-panel: #f7f7f5; --l-border: #e5e5e2;
+  --l-fg: #161615; --l-muted: #5c5c57; --l-accent: #1e5f5a; --l-g: #8c8c86;
+  background: var(--l-bg); border: 1px solid var(--l-border); border-radius: 10px;
+  padding: 15px 16px; margin: 1.3rem 0; color: var(--l-fg);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif);
+}
+body.dark .p2live, .dark .p2live {
+  --l-bg: #16171a; --l-panel: #1d1e22; --l-border: #2b2d33;
+  --l-fg: #ededeb; --l-muted: #9a9a94; --l-accent: #4db6ac; --l-g: #6d7078;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light) .p2live {
+    --l-bg: #16171a; --l-panel: #1d1e22; --l-border: #2b2d33;
+    --l-fg: #ededeb; --l-muted: #9a9a94; --l-accent: #4db6ac; --l-g: #6d7078;
+  }
+}
+.p2l-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.p2l-title { font-size: 13.5px; font-weight: 650; }
+.p2l-sub { font-size: 11.5px; color: var(--l-muted); margin-top: 2px; }
+.p2l-ctrls { display:flex; align-items:center; gap:8px; }
+.p2l-btn { background: var(--l-fg); color: var(--l-bg); border: 1px solid var(--l-fg); border-radius: 6px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.p2l-clk { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; color: var(--l-accent); }
+.p2l-rows { display:flex; flex-direction:column; gap:18px; padding: 14px 0 8px; }
+.p2l-row { display:grid; grid-template-columns: 138px 1fr; gap:12px; align-items:center; }
+@media (max-width: 600px) { .p2l-row { grid-template-columns: 1fr; gap: 6px; } }
+.p2l-lbl strong { display:block; font-size: 11.8px; }
+.p2l-lbl.accent strong { color: var(--l-accent); }
+.p2l-lbl small { display:block; font-size: 10.2px; color: var(--l-muted); }
+.p2l-track { position: relative; height: 14px; background: var(--l-panel); border: 1px solid var(--l-border); border-radius: 5px; }
+.p2l-bar { height: 100%; width: 0%; border-radius: 4px; }
+.p2l-bar.g { background: var(--l-g); }
+.p2l-bar.a { background: var(--l-accent); }
+.p2l-mark { position:absolute; top:-4px; bottom:-4px; width: 2px; background: var(--l-fg); opacity: 0.55; }
+.p2l-mark.hi { background: var(--l-accent); opacity: 1; }
+.p2l-mark span { position:absolute; top:-16px; transform:translateX(-50%); white-space:nowrap; font-size:9.8px; font-weight:600; color: var(--l-muted); }
+.p2l-mark.hi span { color: var(--l-accent); }
+.p2l-status { margin-top: 10px; font-size: 11.5px; color: var(--l-muted); border-top: 1px solid var(--l-border); padding-top: 8px; }
+</style>
+
+<script>
+(function(){
+  const btn = document.getElementById('p2l-run');
+  const clk = document.getElementById('p2l-clk');
+  const bOff = document.getElementById('p2l-b-off');
+  const bOn = document.getElementById('p2l-b-on');
+  const st = document.getElementById('p2l-status');
+  if (!btn) return;
+  const MAX_T = 3.40;
+  let raf = null, t0 = 0;
+
+  function renderAt(t) {
+    clk.textContent = `${t.toFixed(2)} s`;
+    bOff.style.width = `${(Math.min(t, 3.12) / MAX_T * 100).toFixed(1)}%`;
+    bOn.style.width  = `${(Math.min(t, 3.25) / MAX_T * 100).toFixed(1)}%`;
+    if (t < 0.90) st.textContent = '0.00–0.90 s: Denoising call 1 running on both arms...';
+    else if (t < 1.20) st.textContent = '~0.90 s: First low-res preview (312×176) appears on Live On while Live Off is still blank.';
+    else if (t < 3.12) st.textContent = '1.20 s: First visible 24 fps motion streaming on Live On via the shared CUDA stream; Live Off still waiting.';
+    else if (t < 3.25) st.textContent = '3.12 s: Live Off finishes final 704×1248 frame; Live On finishes 130 ms later (+3.9%).';
+    else st.textContent = '3.25 s: Both final 704×1248 frames complete (0/74 observed final diffs across paired runs; 0 allocator flushes across 148-clip soaks).';
+  }
+
+  btn.addEventListener('click', () => {
+    if (raf) cancelAnimationFrame(raf);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      renderAt(MAX_T);
+      return;
+    }
+    t0 = performance.now();
+    btn.textContent = 'Running…';
+    function tick(now) {
+      const t = Math.min(MAX_T, (now - t0) / 1000);
+      renderAt(t);
+      if (t < MAX_T) raf = requestAnimationFrame(tick);
+      else btn.textContent = '↻ Replay 3.4 s Clock';
+    }
+    raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
